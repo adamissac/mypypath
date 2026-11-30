@@ -24,8 +24,6 @@ try {
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   assert.equal(await page.locator('html').getAttribute('data-course'),'data');
   await page.waitForTimeout(300); // allow the course palette transition to settle
-  assert.equal(await page.locator('.home-summit__mountain').count(),0);
-  assert.equal(await page.locator('.home-summit__moon').evaluate(e=>getComputedStyle(e).animationName),'none');
   const token=page.locator('.hero-live-highlight .tok-fn').first();
   if(await token.count()) assert.equal(await token.evaluate(el=>getComputedStyle(el).color),theme==='light'?'rgb(121, 75, 145)':'rgb(237, 213, 255)');
   const gradients=await page.evaluate(()=>[...document.querySelectorAll('*')].filter(el=>['',':before',':after'].some(p=>getComputedStyle(el,p||null).backgroundImage.includes('gradient('))).length);

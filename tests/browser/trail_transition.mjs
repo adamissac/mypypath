@@ -57,7 +57,7 @@ try {
     await page.keyboard.press('Escape');
     assert.equal(await dialog.isVisible(), false);
 
-    // Accepting: straight to Unit 11, no launch, and the hero shows the moon.
+    // Accepting: straight to Unit 11, no launch.
     await page.locator('[data-trail-jump="2"]').click();
     await page.getByRole('button', { name: 'Continue to Python for Data' }).click();
     await page.waitForTimeout(250);
@@ -66,14 +66,10 @@ try {
     assert.equal(await page.locator('.path-stop-card.is-active').getAttribute('data-stop-index'), '10');
     await page.evaluate(() => window.PyPathTrail.scrollToProgress(0.8));
     assert.equal(await dialog.isVisible(), false, 'an accepted journey scrolls normally');
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await page.waitForTimeout(150);
-    assert.equal(await page.locator('.home-summit__moon').isVisible(), true);
-    assert.equal(await page.locator('.home-summit__art').count(), 0, 'mountain image must leave the DOM');
     await page.locator('[data-trail-jump="1"]').click();
     await page.waitForTimeout(150);
-    assert.equal(await page.locator('.home-summit__mountain').count(), 1);
-    console.log(`${width}px (${reducedMotion}): ask, decline, Escape, accept, moon/mountain passed`);
+    assert.equal(await page.locator('html').getAttribute('data-course'), null, 'back on Foundations');
+    console.log(`${width}px (${reducedMotion}): ask, decline, Escape, accept, back passed`);
     await context.close();
   }
 

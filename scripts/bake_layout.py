@@ -716,7 +716,6 @@ def version_course_assets(html: str) -> str:
                 'assets/i18n/languages.json',
                 'assets/i18n/en.json',
                 'assets/js/home-tour.js',
-                'assets/js/summit-3d.js',
                 # The data course cockpit (data.html only).
                 'assets/css/cockpit.css',
                 'assets/css/summit-deck.css',

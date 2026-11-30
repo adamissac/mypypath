@@ -283,22 +283,21 @@ rebuild; SEO-002's unit descriptions sat that way for six weeks. Change
 so on a clean tree it should print nothing. The unit card icons for both
 courses come from `scripts/unit-icons.cjs`.
 
-## The home hero is one scene, and its stops are generated
+## The home hero is the name over the range
 
-The hero is full bleed: words centred in the sky, the summit floating over a
-ridge line across the window, sized from the window height so the whole
-island is on the first screen (`tests/browser/hero.mjs`). The ten numbered
-stops on the mountain are links written by `node scripts/build-hero-stops.mjs`
-from `summit-art.svg`'s own coordinates and `courses.json`; never hand-edit the
-`hero-stops` region. Moving a stop in the art means re-running it, and
-`tests/home-hero.test.js` fails until you do.
+Full bleed and quiet: "PyPath" large and centred in the sky, one line ("Two
+courses. One winding trail through Python.") and two buttons, and a ridge
+line across the bottom of the window. The owner asked for the floating
+island to go, so there is no artwork, no stop links and no `summit-3d.js`
+on the home page; the trail below is the map. `summit-art.svg` is still
+used on the sign-in pages.
 
-This layout is the owner's choice after trying the alternatives. Turned down,
-in order: words beside the mountain, words above it, giant "Learn / Python."
-type with the art faded behind (b2563c4, reverted), a live code editor, a
-bento grid of product tiles, two course panels, and three plain text-only
-heroes ("too bland"). Keep the full mountain; do not redesign the hero
-unless asked.
+The owner tried and turned down, in order: words beside the mountain, words
+above it, giant "Learn / Python." type with the art faded behind (b2563c4,
+reverted), a live code editor, a bento grid of product tiles, two course
+panels, three plain text-only heroes ("too bland"), and the floating island
+itself. Do not redesign the hero unless asked. `tests/home-hero.test.js`
+holds the structure; `node tests/browser/hero.mjs` measures fit.
 
 ## Checks
 

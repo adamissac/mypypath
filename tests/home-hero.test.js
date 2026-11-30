@@ -1,45 +1,29 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { execFileSync } from 'node:child_process';
-import { stopPositions } from '../scripts/build-hero-stops.mjs';
+import { JSDOM } from 'jsdom';
 
-/* The home hero's unit stops are links laid over the circles drawn in
- * summit-art.svg. They are generated from the art and courses.json so they
- * can never point at empty sky or at the wrong unit. */
+/* The home hero is the name over the range: PyPath centred in the sky, one
+ * line and two buttons, and the ridge line along the bottom. The owner asked
+ * for the floating island to go; these hold that shape. Layout and fit are
+ * measured in a real browser by tests/browser/hero.mjs. */
 
 const html = fs.readFileSync('index.html', 'utf8');
-const courses = JSON.parse(fs.readFileSync('assets/data/courses.json', 'utf8')).courses;
+const doc = new JSDOM(html).window.document;
+const hero = doc.querySelector('.home-hero');
 
-describe('the hero stops', () => {
-  it('are current with the artwork and the course list', () => {
-    expect(() => execFileSync('node', ['scripts/build-hero-stops.mjs', '--check'], { stdio: 'pipe' })).not.toThrow();
+describe('the home hero', () => {
+  it('is the name over the range, with no floating island or stops', () => {
+    expect(hero.classList.contains('home-hero--scene')).toBe(true);
+    expect(hero.querySelector('.home-hero__ridges')).not.toBeNull();
+    expect(html).not.toMatch(/home-summit|home-stops|summit-3d\.js|hero-stops:begin/);
   });
 
-  it('are ten, inside the drawing, in climbing order', () => {
-    const stops = stopPositions(fs.readFileSync('assets/img/summit-art.svg', 'utf8'));
-    expect(stops).toHaveLength(10);
-    for (const s of stops) {
-      expect(s.left).toBeGreaterThan(5); expect(s.left).toBeLessThan(95);
-      expect(s.top).toBeGreaterThan(5); expect(s.top).toBeLessThan(95);
-    }
-    // The summit, unit 10, is the highest stop.
-    expect(Math.min(...stops.map((s) => s.top))).toBe(stops[9].top);
-  });
-
-  it('each link to its own unit and say which one', () => {
-    const links = [...html.matchAll(/<a class="home-stop[^"]*" href="([^"]+)"[^>]*><span class="home-stop__label"><b>Unit (\d+)<\/b> ([^<]+)<\/span><\/a>/g)];
-    expect(links).toHaveLength(10);
-    links.forEach(([, href, n, title], i) => {
-      expect(href).toBe(`/units/unit-${i + 1}.html`);
-      expect(Number(n)).toBe(i + 1);
-      expect(title.replace(/&amp;/g, '&')).toBe(courses[0].units[i].title);
-      expect(fs.existsSync(href.slice(1))).toBe(true);
-    });
-  });
-
-  it('sit in a labelled navigation region, and the old side-by-side layout is gone', () => {
-    expect(html).toMatch(/<nav class="home-stops" aria-label="Python Foundations units">/);
-    expect(html).toMatch(/<section class="home-hero home-hero--scene"/);
-    expect(html).not.toMatch(/home-hero__content/);
+  it('says PyPath, one line, and offers both ways in', () => {
+    expect(doc.querySelectorAll('h1')).toHaveLength(1);
+    expect(hero.querySelector('h1.home-brand').textContent.trim()).toBe('PyPath');
+    expect(hero.querySelector('.home-hero__headline').textContent.trim()).toBe('Two courses. One winding trail through Python.');
+    expect(hero.querySelector('.home-hero__lead')).toBeNull();
+    const links = [...hero.querySelectorAll('.home-cta-row a')].map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['/courses.html', '/units/unit-1/what-is-python.html']);
   });
 });
