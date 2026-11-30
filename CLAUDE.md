@@ -248,6 +248,16 @@ change one side alone and `tests/recommend-parity.test.js` or
   (see the note at the top of `events.js`).
 - The retraining procedure lives in `.claude/skills/pypath-ml/`.
 
+## The Python for Data pages are generated
+
+`data.html`, `courses.html` and everything under `data/` are written by
+`npm run build:data-course`. A fix made only in the HTML is undone by the next
+rebuild; SEO-002's unit descriptions sat that way for six weeks. Change
+`scripts/build-data-course.cjs` (or its content modules) and rebuild.
+`npm run check:data-course` rebuilds and fails if anything committed differs,
+so on a clean tree it should print nothing. The unit card icons for both
+courses come from `scripts/unit-icons.cjs`.
+
 ## Checks
 
 - `npm test` — unit tests (vitest)
