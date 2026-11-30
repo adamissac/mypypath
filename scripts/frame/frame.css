@@ -1,0 +1,43 @@
+/* Tailwind input for assets/css/frame.css. Build with `npm run build:frame`.
+ *
+ * PyPath has no build step on deploy, so this file is compiled here and the
+ * output is committed, the same way the trail and the skills taxonomy are.
+ * tests/frame-css.test.js fails if the committed file is stale.
+ *
+ * Only Ariakit's ak-frame utilities are used: one radius and padding scale for
+ * every card, tile and field on the student pages and the teacher dashboard,
+ * with nested surfaces deriving a concentric radius from their parent instead
+ * of each picking its own. No preflight and no other Tailwind utilities: the
+ * site's own sheets still own everything else, so nothing here can restyle a
+ * page that does not opt in with an ak-frame class.
+ */
+@import "tailwindcss/theme" theme(reference);
+@import "@ariakit/tailwind";
+
+/* Scan the pages and the scripts that render markup, nothing else. */
+@source not "../../node_modules";
+@source "../../*.html";
+@source "../../assets/js/*.js";
+
+@theme {
+  /* The navy band at the top of the teacher dashboard. */
+  --radius-hero: 1.5rem;
+  --spacing-hero: 2rem;
+
+  /* The sign-in and sign-up card, which frames the brand panel. */
+  --radius-panel: 1.75rem;
+  --spacing-panel: 0.5rem;
+
+  /* A top-level card: a dashboard section, a progress panel, a question. */
+  --radius-card: 1.25rem;
+  --spacing-card: 1.5rem;
+
+  /* Something listed inside a card: a unit, an assignment, a setting. */
+  --radius-tile: 1rem;
+  --spacing-tile: 0.875rem;
+
+  /* Inputs, selects and small controls. */
+  --radius-field: 0.75rem;
+}
+
+@tailwind utilities source(none);

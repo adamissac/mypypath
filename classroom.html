@@ -20,7 +20,8 @@
     <link rel="stylesheet" href="/assets/css/gate.css?v=cce9b151ad" />
     <link rel="stylesheet" href="/assets/css/lesson-progress.css?v=7144c97895" />
     <link rel="stylesheet" href="/assets/css/admin.css?v=88c06f7b2e" />
-    <link rel="stylesheet" href="/assets/css/classroom.css?v=1c79c539fe" />
+    <link rel="stylesheet" href="/assets/css/classroom.css?v=7706314be7" />
+    <link rel="stylesheet" href="/assets/css/frame.css?v=e0d3915b5b" />
 
 <script defer src="/assets/js/theme.js"></script>
     <script defer src="/assets/js/icons.js"></script>
@@ -35,7 +36,7 @@
     <script defer src="/assets/js/classroom-policy.js"></script>
     <script defer src="/assets/js/question-types.js"></script>
     <script defer src="/assets/js/quiz-bank.js"></script>
-    <script defer src="/assets/js/question-render.js?v=8102b987b0"></script>
+    <script defer src="/assets/js/question-render.js?v=c0232a9393"></script>
     <script defer src="/assets/js/reflection-check.js"></script>
     <script defer src="/assets/js/concept-check.js"></script>
     <script defer src="/assets/js/checker-gen.js"></script>
@@ -217,7 +218,7 @@
           <!-- The class header band: which class, how to get students in, how
                it is going, and where to jump. The one bold surface on the page;
                everything below it is quieter. -->
-          <div class="cr-hero">
+          <div class="cr-hero ak-frame ak-frame-hero/hero max-sm:ak-frame-p-6">
           <p class="cr-hero__name" data-cr-hero-name></p>
           <div class="cr-bar">
             <div class="cr-bar__left">
@@ -279,7 +280,7 @@
 
           <!-- A short map of the page for a teacher's first visits. Open until
                they fold it away, then remembered closed on that browser. -->
-          <details class="cr-guide" data-cr-guide open>
+          <details class="cr-guide ak-frame ak-frame-card/card" data-cr-guide open>
             <summary>How this page works</summary>
             <ol class="cr-guide__steps">
               <li><strong>Get students in.</strong> Give them the join code above.
@@ -313,7 +314,7 @@
                is stuck is the only thing here that can actually be acted on.
                ============================================================ -->
           <!-- A: needs attention, pinned first -->
-          <section class="cr-attention" aria-labelledby="cr-attention-h">
+          <section class="cr-attention ak-frame ak-frame-card/card" aria-labelledby="cr-attention-h">
             <h2 id="cr-attention-h">
               Needs attention
               <button type="button" class="cr-info" data-cr-info="trust"
@@ -343,7 +344,7 @@
           <!-- A2: per-skill evidence. Counts of logged attempts, not a
                model score and never a list of students; rendered by
                class-skill-gaps.js from the same summaries as the table above. -->
-          <section class="cr-gaps" data-cr-gaps aria-labelledby="cr-gaps-h" hidden>
+          <section class="cr-gaps ak-frame ak-frame-card/card" data-cr-gaps aria-labelledby="cr-gaps-h" hidden>
             <h2 id="cr-gaps-h">Where the class is stuck</h2>
             <p class="cr-gaps__lead">
               Skills where students have tried the graded exercises and not got
@@ -491,7 +492,7 @@
           <!-- Unit test results: every student's best mark on every test, in
                one table. Read from the same summaries as the roster, so it
                costs no reads of its own. -->
-          <section class="cr-results" aria-labelledby="cr-results-h">
+          <section class="cr-results ak-frame ak-frame-card/card" aria-labelledby="cr-results-h">
             <h2 id="cr-results-h">
               Unit test results
               <button type="button" class="cr-info" data-cr-info="testResults"
@@ -524,7 +525,7 @@
             <p class="cr-zone__lede">What you have asked the class to do, by when,
             and who has done it.</p>
             <!-- Assignments: what was asked for, and by when -->
-            <section class="cr-assign" aria-labelledby="cr-assign-h">
+            <section class="cr-assign ak-frame ak-frame-card/card" aria-labelledby="cr-assign-h">
             <h2 id="cr-assign-h">
             Assignments
             <button type="button" class="cr-info" data-cr-info="assignmentLate"
@@ -554,12 +555,12 @@
             <input id="cr-assign-due" name="dueAt" type="date" required />
             </p>
 
-            <fieldset class="cr-assign__targets">
+            <fieldset class="cr-assign__targets ak-frame ak-frame-tile/tile">
             <legend>Whole units</legend>
             <div class="cr-assign__units" data-cr-assign-units></div>
             </fieldset>
 
-            <fieldset class="cr-assign__targets">
+            <fieldset class="cr-assign__targets ak-frame ak-frame-tile/tile">
             <legend>Or single lessons</legend>
             <p class="cr-field">
             <label for="cr-assign-lesson-unit">Lessons in</label>
@@ -573,7 +574,7 @@
                  the assignment model already owns dueAt, lateness and the
                  widen-unlocks-first ordering, and a second copy of those would
                  eventually disagree with this one about what "late" means. -->
-            <fieldset class="cr-assign__targets cr-quiz">
+            <fieldset class="cr-assign__targets cr-quiz ak-frame ak-frame-tile/tile">
             <legend>Or a quiz</legend>
             <p class="cr-field">
             <label for="cr-quiz-unit">Questions about</label>
@@ -837,7 +838,7 @@
             <p class="cr-zone__lede">Certificates, co-teachers and exports. Things
             you need once a term rather than once a lesson.</p>
 
-            <details class="cr-fold" data-cr-fold="certs">
+            <details class="cr-fold ak-frame ak-frame-tile" data-cr-fold="certs">
               <summary>
                 <span class="cr-fold__name">Certificates</span>
                 <span class="cr-fold__count" data-cr-certs-count hidden></span>
@@ -859,7 +860,7 @@
               </section>
             </details>
 
-            <details class="cr-fold" data-cr-fold="share">
+            <details class="cr-fold ak-frame ak-frame-tile" data-cr-fold="share">
               <summary>
                 <span class="cr-fold__name">Share this class</span>
                 <span class="cr-fold__count" data-cr-teachers-count hidden></span>
@@ -897,7 +898,7 @@
               </section>
             </details>
 
-            <details class="cr-fold" data-cr-fold="reports">
+            <details class="cr-fold ak-frame ak-frame-tile" data-cr-fold="reports">
               <summary>
                 <span class="cr-fold__name">Export and reports</span>
               </summary>

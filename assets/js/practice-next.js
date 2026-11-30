@@ -64,7 +64,7 @@
     var list = section.querySelector('[data-pn-list]');
     list.innerHTML = '';
     recs.slice(0, SHOW).forEach(function (r, i) {
-      var li = el('li', 'pn-item pn-item--' + r.reason_code);
+      var li = el('li', 'pn-item ak-frame ak-frame-tile/tile pn-item--' + r.reason_code);
       var head = el('div', 'pn-item__head');
       head.appendChild(el('span', 'pn-item__n', String(i + 1)));
       var title = el('h3', 'pn-item__title');

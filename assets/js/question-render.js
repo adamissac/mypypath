@@ -39,7 +39,7 @@
 
   function fieldset(question, index) {
     var set = document.createElement('fieldset');
-    set.className = 'quiz-q__set';
+    set.className = 'quiz-q__set ak-frame ak-frame-card/card';
     var legend = document.createElement('legend');
     legend.className = 'quiz-q__prompt';
     legend.textContent = (index + 1) + '. ' + legendText(question);
@@ -233,7 +233,7 @@
     function draw() {
       list.innerHTML = '';
       order.forEach(function (itemIndex, position) {
-        var row = el('li', 'quiz-order__row');
+        var row = el('li', 'quiz-order__row ak-frame ak-frame-tile/1 ak-frame-border');
         row.draggable = true;
         row.addEventListener('dragstart', function (event) {
           dragging = position;
@@ -262,7 +262,7 @@
         [['Move up', -1], ['Move down', 1]].forEach(function (pair) {
           // Arrows rather than ^ and v, which read as letters. The label below
           // is what assistive tech announces either way.
-          var button = el('button', 'quiz-order__move', pair[1] < 0 ? '\u2191' : '\u2193');
+          var button = el('button', 'quiz-order__move ak-frame ak-frame-tile/1', pair[1] < 0 ? '\u2191' : '\u2193');
           button.type = 'button';
           button.setAttribute('aria-label', pair[0] + ': ' + items[itemIndex]);
           button.disabled = (pair[1] < 0 && position === 0)

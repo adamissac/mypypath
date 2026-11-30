@@ -435,8 +435,8 @@ describe('what the lock screen does not claim', () => {
   it('tells the teacher the same thing where they choose the setting', () => {
     const html = fs.readFileSync('classroom.html', 'utf8');
     const core = fs.readFileSync('assets/js/classroom-core.js', 'utf8');
-    const section = html.slice(html.indexOf('<section class="cr-access"'),
-      html.indexOf('<section class="cr-solutions"'));
+    const section = html.slice(html.indexOf('<section class="cr-access'),
+      html.indexOf('<section class="cr-solutions'));
     expect(section.replace(/\s+/g, ' ')).toMatch(/The lesson is not shown to them/);
     expect(section.replace(/\s+/g, ' ')).toMatch(/does not put the material beyond reach/);
     expect(core).toMatch(/the lesson itself is not shown/);

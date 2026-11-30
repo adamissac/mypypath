@@ -73,7 +73,7 @@ describe('folding never hides someone waiting', () => {
   });
 
   it('uses details, so the folds work without script', () => {
-    expect(html).toMatch(/<details class="cr-fold"/);
+    expect(html).toMatch(/<details class="cr-fold[" ]/);
   });
 
   it('opens the folds for print, and puts them back', () => {

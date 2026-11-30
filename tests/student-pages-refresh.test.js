@@ -69,7 +69,7 @@ describe('the sign-in panel is decoration only', () => {
   for (const page of ['login.html', 'signup.html']) {
     it(`${page}: hidden from assistive tech, with an empty alt`, () => {
       const html = read(page);
-      expect(html).toMatch(/<aside class="auth-aside" aria-hidden="true">/);
+      expect(html).toMatch(/<aside class="auth-aside[^"]*" aria-hidden="true">/);
       expect(html).toMatch(/<img class="auth-aside__art" src="\/assets\/img\/summit-art\.svg(\?v=[0-9a-f]+)?" alt=""/);
     });
   }

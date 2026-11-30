@@ -778,7 +778,7 @@ function paintAssignBuilder() {
 
   if (units && !units.children.length) {
     for (let u = 1; u <= total; u += 1) {
-      const label = el('label', 'cr-check');
+      const label = el('label', 'cr-check ak-frame ak-frame-field/2');
       const box = el('input');
       box.type = 'checkbox';
       box.value = String(u);
@@ -805,7 +805,7 @@ function paintAssignLessons(unit) {
   host.innerHTML = '';
   const lessons = ((manifest && manifest.lessons) || []).filter((l) => l.unit === Number(unit));
   for (const lesson of lessons) {
-    const label = el('label', 'cr-check');
+    const label = el('label', 'cr-check ak-frame ak-frame-field/2');
     const box = el('input');
     box.type = 'checkbox';
     box.value = lesson.path;
@@ -872,7 +872,7 @@ function paintTestGate() {
   if (!host.children.length) {
     const total = (CURRICULUM && CURRICULUM.TOTAL_UNITS) || 10;
     for (let u = 1; u <= total; u += 1) {
-      const label = el('label', 'cr-check');
+      const label = el('label', 'cr-check ak-frame ak-frame-field/2');
       const box = el('input');
       box.type = 'checkbox';
       box.value = String(u);
@@ -981,7 +981,7 @@ function paintAccess() {
 
   const total = (CURRICULUM && CURRICULUM.TOTAL_UNITS) || 10;
   for (let u = 1; u <= total; u += 1) {
-    const label = el('label', 'cr-check');
+    const label = el('label', 'cr-check ak-frame ak-frame-field/2');
     const box = el('input');
     box.type = 'checkbox';
     box.value = String(u);

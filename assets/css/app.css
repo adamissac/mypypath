@@ -96,11 +96,13 @@
   column-gap: clamp(2rem, 5vw, 4rem);
   align-items: start;
   max-width: 66rem;
-  margin-top: clamp(1.5rem, 4vw, 3rem);
-  margin-bottom: clamp(2rem, 5vw, 4rem);
-  padding: clamp(1rem, 2vw, 1.25rem) clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.25rem);
+  /* Radius and the .5rem bezel round the brand panel come from ak-frame
+     (ak-frame-panel/panel in the markup); the panel's own radius is derived
+     from this one, so the two curves stay concentric. Only the form side
+     needs more room than the bezel, so only those two edges are set here. */
+  margin: clamp(1.5rem, 4vw, 3rem) auto clamp(2rem, 5vw, 4rem);
+  padding: var(--ak-frame-padding) clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem) var(--ak-frame-padding);
   border: 1px solid var(--border, #d0e4ef);
-  border-radius: 1.75rem;
   background: var(--panel, #ffffff);
 }
 .page-login .auth-page > :not(.auth-aside),
@@ -119,9 +121,6 @@
   justify-content: flex-end;
   gap: .6rem;
   min-height: 30rem;
-  margin: 0;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: 1.25rem;
   color: #ffffff;
   background: var(--app-ink);
   overflow: hidden;
@@ -164,14 +163,13 @@
   .page-signup .auth-page {
     grid-template-columns: minmax(0, 1fr);
     max-width: 32rem;
-    padding: 1rem 1.25rem 2rem;
+    padding: var(--ak-frame-padding) var(--ak-frame-padding) 2rem;
   }
   .page-login .auth-page > :not(.auth-aside),
-  .page-signup .auth-page > :not(.auth-aside) { grid-column: 1; }
+  .page-signup .auth-page > :not(.auth-aside) { grid-column: 1; padding-inline: .75rem; }
   .auth-aside {
     grid-row: auto;
     min-height: 0;
-    padding: 1.25rem 1.4rem;
   }
   .auth-aside__art { display: none; }
   .page-login .auth-page > h1,
@@ -203,10 +201,9 @@
 .page-progress .sw,
 .page-progress .pn,
 .page-progress #progress-body {
+  /* Padding and radius: ak-frame-card/card in the markup. */
   margin: 0;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
   border: 1px solid var(--border, #d0e4ef);
-  border-radius: var(--app-radius);
   background: var(--panel, #ffffff);
   box-shadow: none;
 }
@@ -220,7 +217,6 @@
   letter-spacing: -0.01em;
   color: var(--pp-ink, var(--app-ink));
 }
-.page-progress .sw-item { border-radius: .9rem; }
 
 /* The course card: the count as the headline figure. */
 .page-progress .progress-headline {
@@ -244,8 +240,7 @@
   gap: .9rem;
 }
 .page-progress .progress-unit {
-  padding: 1rem 1.1rem;
-  border-radius: 1rem;
+  /* Padding and radius: ak-frame-tile/tile, set by progress-page.js. */
   background: var(--panel, #ffffff);
   transition: border-color 150ms ease, background-color 150ms ease;
 }
@@ -284,9 +279,8 @@
 .page-account #account-form,
 .page-account #account-alias-form,
 .page-account .class-section {
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  /* Padding and radius: ak-frame-card/card in the markup. */
   border: 1px solid var(--border, #d0e4ef);
-  border-radius: var(--app-radius);
   background: var(--panel, #ffffff);
 }
 .page-account .class-section > h2 {
@@ -328,9 +322,8 @@
 }
 .page-quiz .ut-intro,
 .page-unit-test .ut-intro {
-  padding: clamp(1.4rem, 3vw, 2.25rem);
+  /* Padding and radius: ak-frame-card/8 in the markup (card/card on a phone). */
   border: 1px solid var(--border, #d0e4ef);
-  border-radius: var(--app-radius);
   background: var(--panel, #ffffff);
   box-shadow: none;
 }
@@ -360,10 +353,9 @@
 /* Each question is a fieldset. Drawn as a card, with the legend floated into
    it as the card's heading rather than notched into the border. */
 .page-quiz #quiz-questions .quiz-q__set {
+  /* Padding and radius: ak-frame-card/card, set by question-render.js. */
   margin: 0 0 1rem;
-  padding: 1.25rem 1.4rem 1.4rem;
   border: 1px solid var(--border, #d0e4ef);
-  border-radius: var(--app-radius);
   background: var(--panel, #ffffff);
 }
 .page-quiz #quiz-questions .quiz-q__prompt {
@@ -385,7 +377,6 @@
   min-height: 44px;
   padding: .45rem .9rem;
   border: 1.5px solid var(--border, #d0e4ef);
-  border-radius: 999px;
   font: inherit;
   font-size: .9rem;
   font-weight: 700;
@@ -393,6 +384,10 @@
   background: var(--panel, #ffffff);
   cursor: pointer;
 }
+.page-quiz .quiz-match__chip,
+.page-quiz .quiz-match__place { border-radius: 999px; }
+/* The move buttons sit 4px inside their row, so ak-frame gives them the row's
+   radius less that gap; as pills their corners stood outside the row's. */
 .page-quiz .quiz-match__chip:hover,
 .page-quiz .quiz-match__place:hover,
 .page-quiz .quiz-order__move:not(:disabled):hover {
@@ -404,7 +399,7 @@
   border-color: var(--app-ink);
   background: var(--app-ink);
 }
-.page-quiz .quiz-order__move { min-width: 44px; padding: .3rem; }
+.page-quiz .quiz-order__move { min-width: 44px; padding: var(--ak-frame-padding); }
 .page-quiz .quiz-match__pick,
 .page-quiz .quiz-blank__input {
   min-height: 44px;
@@ -416,8 +411,9 @@
   background: var(--panel, #ffffff);
 }
 .page-quiz .quiz-blank__input { min-height: 2.2rem; }
-.page-quiz .quiz-order__row,
 .page-quiz .quiz-choice { border-radius: .8rem; }
+/* ak-frame zeroes a frame's margin, so the rows are spaced by their list. */
+.page-quiz .quiz-order { display: grid; gap: .4rem; }
 .page-quiz .quiz-order__code,
 .page-quiz .quiz-blank {
   border-radius: .7rem;

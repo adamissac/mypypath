@@ -38,7 +38,7 @@
       if (!done && firstIncomplete === null) firstIncomplete = n;
 
       var li = document.createElement('li');
-      li.className = 'progress-unit' + (done ? ' completed' : '');
+      li.className = 'progress-unit ak-frame ak-frame-tile/tile' + (done ? ' completed' : '');
 
       var link = document.createElement('a');
       link.className = 'route progress-unit__link';
@@ -151,7 +151,7 @@
           totalDone += row.done;
           totalLessons += row.total;
           var item = document.createElement('li');
-          item.className = 'progress-unit';
+          item.className = 'progress-unit ak-frame ak-frame-tile/tile';
           var link = document.createElement('a');
           link.className = 'route';
           link.href = '/data/unit-' + n + '.html';

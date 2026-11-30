@@ -701,6 +701,8 @@ def version_course_assets(html: str) -> str:
                 # Shared refinement for the everyday student pages (sign in,
                 # progress, account, quiz, unit test, settings).
                 'assets/css/app.css',
+                # Ariakit ak-frame geometry, compiled by scripts/build-frame-css.mjs.
+                'assets/css/frame.css',
                 'assets/css/unit-test.css',
                 'assets/css/admin.css',
                 'assets/img/data-moon.svg',

@@ -191,6 +191,29 @@ sheet loads last, so a correct-looking rule in `style.css` or `pypath-fast.css`
 is inert against it. Change that block; do not stack another override behind
 it. `REVIEW/lesson-spacing-and-pacing.md` describes the whole layout.
 
+## Card geometry is Ariakit's ak-frame, compiled and committed
+
+Cards, tiles and the hero band on the student pages and the teacher dashboard
+take their radius and padding from Ariakit's `ak-frame` utilities, so a box
+nested close inside another gets a concentric radius instead of its own guess.
+Tokens (`hero`, `panel`, `card`, `tile`, `field`) live in
+`scripts/frame/frame.css`; `npm run build:frame` compiles it with Tailwind v4
+into `assets/css/frame.css`, which is committed because Vercel runs no build.
+`tests/frame-css.test.js` fails if the committed file is stale.
+
+- **Add an `ak-frame` class, run `npm run build:frame`.** Otherwise the class
+  does nothing in production and the test says so.
+- **Do not also set `padding` or `border-radius` on a frame in another sheet.**
+  `app.css` loads after `frame.css` and would win silently. Remove the old
+  declaration instead.
+- **`ak-frame` sets `margin` too** (to the frame margin, zero). A frame's
+  spacing from its siblings has to come from the parent's `gap` or a rule that
+  outranks `.ak-frame`; see the end of `classroom.css`.
+- **Borders that draw a frame's edge use `ak-frame-border`**, so the radius
+  maths counts them.
+- The build strips what `@ariakit/tailwind` emits globally, notably
+  `:root { color-scheme: light dark }`, which would override the site's theme.
+
 ## Two cascade traps this codebase has already sprung twice
 
 `pypath-theme.css` and `home-path.css` load **after** `style.css`, so a

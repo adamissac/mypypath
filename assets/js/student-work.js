@@ -96,7 +96,7 @@ function dueWords(dueAt, state, now) {
 /* One row. The parts are listed by name because "Unit 3" and "Loops and
    conditionals" are what a student was told to do, and a path is not. */
 function row(assignment, status, now) {
-  const item = el('li', 'sw-item sw-item--' + status.state);
+  const item = el('li', 'sw-item ak-frame ak-frame-tile/tile sw-item--' + status.state);
 
   const head = el('div', 'sw-item__head');
   head.appendChild(el('h3', 'sw-item__title', assignment.title));
