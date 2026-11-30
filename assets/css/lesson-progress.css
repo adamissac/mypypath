@@ -403,47 +403,38 @@
    lesson-progress.js, or authored into progress.html and curriculum.html --
    so a teacher meets one component rather than three that nearly match. */
 .teacher-view-note {
+  /* Drawn as the same navy band as the top of the teacher dashboard, so a
+     teacher meets one "this is your view" surface across the site rather than
+     an alert strip. --pp-ink is navy in Foundations and deep violet in Python
+     for Data, so each course gets its own band from the tokens it already
+     sets. It was a 7% accent wash with a 4px stripe, which read as a warning
+     and looked nothing like the rest of the teacher tools. */
+  --tvn-bg: var(--pp-ink, #0c4566);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.75rem 1.4rem;
+  gap: 0.75rem 1.25rem;
   margin: 20px 0 26px;
-  padding: 1rem 1.35rem;
-  border: 1px solid var(--border, #cfe3f2);
-  border-radius: 14px;
-  /* A tint of the page's own accent, because the note was var(--panel) on
-     var(--bg) with the same radius and the same shadow as the unit cards
-     below it -- the only thing separating a notice from a card was a 4px
-     stripe. Mixed from --accent and --panel rather than written out, so dark
-     mode and the purple data course each get their own tint from the tokens
-     they already set, instead of an override apiece. */
-  --tvn-tint: 7%;
-  background: color-mix(in srgb, var(--accent, #2f7ea8) var(--tvn-tint), var(--panel, #fff));
-  border-color: color-mix(in srgb, var(--accent, #2f7ea8) 24%, var(--border, #cfe3f2));
-  /* The stripe is an inset shadow rather than border-left. A left border
-     keeps its full 4px right up to the point where the 14px radius turns
-     away from it, so it ended in a square cut against a rounded corner and
-     read as a rendering fault in both top and bottom corners. An inset
-     shadow is clipped by border-radius, so the stripe curves with it. */
-  box-shadow:
-    inset 4px 0 0 var(--accent, #2f7ea8),
-    var(--shadow, 0 4px 20px rgba(12, 69, 102, 0.07));
+  padding: 1.1rem 1.25rem;
+  border: 0;
+  border-radius: 1.25rem;
+  color: #ffffff;
+  background:
+    radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, var(--pp-line, #0ea5e9) 38%, transparent) 0%, transparent 58%),
+    var(--tvn-bg);
+  box-shadow: 0 18px 36px -22px color-mix(in srgb, var(--tvn-bg) 80%, transparent);
 }
 
-/* The badge carries the meaning of the whole bar -- "you are looking at this
-   as somebody else" -- so it is an eye rather than a decorative dot. */
+/* The eye says "you are looking at this as somebody else". */
 .teacher-view-note__badge {
   display: grid;
   place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: 50%;
-  /* The panel colour, not #fff: in dark mode --pp-line-ink is #7dd3fc, and a
-     white eye on it is 1.6:1. Against --panel it is the same glyph read as
-     ink on a light disc, which is what it already is in light mode. */
-  color: var(--panel, #fff);
-  background: var(--pp-line-ink);
-  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  color: #ffffff;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
 }
 
 .teacher-view-note__badge svg { width: 1.35rem; height: 1.35rem; }
@@ -458,30 +449,50 @@
   font-weight: 700;
   font-size: 1.08rem;
   line-height: 1.25;
-  letter-spacing: 0.01em;
-  color: var(--text-strong, #0c4566);
+  letter-spacing: -0.01em;
+  color: #ffffff;
 }
 
 .teacher-view-note p { margin: 0; }
-.teacher-view-note__body { color: var(--muted, #4a7390); line-height: 1.55; }
+.teacher-view-note__body { color: rgb(255 255 255 / 0.8); line-height: 1.55; }
 
 .teacher-view-note__actions { justify-self: end; }
-/* .btn-ghost is transparent, which on the tint above leaves the one thing
-   there is to do here as an outline drawn on the same wash as everything
-   around it. On the panel colour it reads as a control sitting on the bar. */
+/* A white pill on the band, the same as the dashboard hero's own buttons. */
 .teacher-view-note__actions .btn {
+  gap: 0.4rem;
   white-space: nowrap;
-  background: var(--panel, #fff);
-  border-color: color-mix(in srgb, var(--accent, #2f7ea8) 32%, var(--border, #cfe3f2));
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--tvn-bg);
+  background: #ffffff;
+  box-shadow: none;
+}
+.teacher-view-note__actions .btn::after {
+  content: "\2192";
+  transition: transform 180ms ease;
 }
 .teacher-view-note__actions .btn:hover {
-  border-color: var(--accent, #2f7ea8);
+  color: var(--tvn-bg);
+  background: color-mix(in srgb, var(--pp-line, #0ea5e9) 14%, #ffffff);
+}
+.teacher-view-note__actions .btn:hover::after { transform: translateX(3px); }
+.teacher-view-note__actions .btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }
 
-/* The same 7% of a light accent on white is a visible wash; on #152028 it is
-   almost nothing, so dark mode turns the one knob rather than restating the
-   rule. */
-[data-theme="dark"] .teacher-view-note { --tvn-tint: 13%; }
+/* In dark mode --pp-ink is the light text colour, so the band takes a deep
+   tint of the course accent on the dark panel instead. */
+[data-theme="dark"] .teacher-view-note {
+  --tvn-bg: color-mix(in srgb, var(--pp-line, #38bdf8) 24%, var(--panel, #152028));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+[data-theme="dark"] .teacher-view-note__actions .btn { color: #0b1a24; }
+
+@media (prefers-reduced-motion: reduce) {
+  .teacher-view-note__actions .btn::after { transition: none; }
+}
 
 /* progress.html is a 44rem column at every viewport width, so its copy of the
    note never has room for three columns and the query below -- which reads

@@ -59,7 +59,9 @@
       container.setAttribute('data-reveal-stagger', '');
       Array.from(container.children).forEach(function (el, i) {
         if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', 'up');
-        el.setAttribute('data-reveal-delay', String(i * 80));
+        // 40ms steps, capped: at 80ms a ten-card grid finished revealing 1.3s
+        // after it scrolled into view and read as a page still loading.
+        el.setAttribute('data-reveal-delay', String(Math.min(i * 40, 240)));
       });
     });
   }

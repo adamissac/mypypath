@@ -14,10 +14,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/css/style.css?v=4f1b5a9b32" />
     <link rel="stylesheet" href="/assets/css/pypath-fast.css?v=43b701ec67" />
-    <link rel="stylesheet" href="/assets/css/pypath-theme.css?v=e16c4db37f" />
+    <link rel="stylesheet" href="/assets/css/pypath-theme.css?v=657ff58819" />
     <link rel="stylesheet" href="/assets/css/auth.css?v=e7cf52ff8b" />
     <link rel="stylesheet" href="/assets/css/gate.css?v=cce9b151ad" />
-    <link rel="stylesheet" href="/assets/css/lesson-progress.css?v=7144c97895" />
+    <link rel="stylesheet" href="/assets/css/lesson-progress.css?v=5b83044191" />
 <script defer src="/assets/js/theme.js"></script>
     <script defer src="/assets/js/icons.js"></script>
 <script defer src="/assets/js/storage-keys.js"></script>
@@ -39,7 +39,7 @@
     <script defer src="/assets/js/concept-check.js"></script>
     <script defer src="/assets/js/checker-gen.js"></script>
     <script defer src="/assets/js/checker-ast.js"></script>
-    <script defer src="/assets/js/motion.js?v=a8cb5109dd"></script>
+    <script defer src="/assets/js/motion.js?v=5e172bd819"></script>
     <script defer src="/assets/js/core.js?v=d2ad588f38"></script>
     <script type="module" src="/assets/js/auth.js"></script>
     <script type="module" src="/assets/js/sync.js"></script>
@@ -182,9 +182,21 @@
 </section>
 <section class="course-main">
 <div class="container">
+<!-- Shown by role-nav.js for teacher accounts. An <aside>, not a <div>, so
+     the translation snapshot's div:nth-of-type selectors for the cards hold. -->
+<aside class="teacher-view-note" role="note" data-teacher-only hidden>
+<span class="teacher-view-note__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+<div class="teacher-view-note__text">
+<p class="teacher-view-note__title">Teacher view</p>
+<p class="teacher-view-note__body">Every unit is open to you, in any order, so you can preview a lesson before you set it.</p>
+</div>
+<p class="teacher-view-note__actions">
+<a class="btn btn-ghost btn-small route" href="/classroom.html">Open your classroom</a>
+</p>
+</aside>
 <div class="grid units-grid stagger">
 <a class="unit-card route" href="/data/unit-1.html">
-<div class="unit-ribbon">1</div>
+<div class="unit-card__top"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 10v10"/></svg></span><span class="unit-num">Unit 1</span></div>
 <h2 class="h3">Data in Plain Python</h2>
 <p>Read CSV files and summarise rows with plain Python lists and dictionaries.</p>
 <div class="unit-meta">
@@ -193,7 +205,7 @@
 </div>
 </a>
 <a class="unit-card route" href="/data/unit-2.html">
-<div class="unit-ribbon">2</div>
+<div class="unit-card__top"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m15 4 5 5-9 9H6v-5Z"/><path d="m12 7 5 5"/><path d="M4 21h16"/></svg></span><span class="unit-num">Unit 2</span></div>
 <h2 class="h3">Cleaning and Shaping</h2>
 <p>Fix missing values, wrong types and duplicate rows before you count anything.</p>
 <div class="unit-meta">
@@ -202,7 +214,7 @@
 </div>
 </a>
 <a class="unit-card route" href="/data/unit-3.html">
-<div class="unit-ribbon">3</div>
+<div class="unit-card__top"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span><span class="unit-num">Unit 3</span></div>
 <h2 class="h3">Arrays with numpy</h2>
 <p>Use numpy arrays to do maths on a whole column at once.</p>
 <div class="unit-meta">
@@ -211,7 +223,7 @@
 </div>
 </a>
 <a class="unit-card route" href="/data/unit-4.html">
-<div class="unit-ribbon">4</div>
+<div class="unit-card__top"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/><path d="M15 4v16"/></svg></span><span class="unit-num">Unit 4</span></div>
 <h2 class="h3">Series and DataFrames</h2>
 <p>Build pandas tables and pick out the rows and columns you need.</p>
 <div class="unit-meta">
@@ -220,7 +232,7 @@
 </div>
 </a>
 <a class="unit-card route" href="/data/unit-5.html">
-<div class="unit-ribbon">5</div>
+<div class="unit-card__top"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="unit-num">Unit 5</span></div>
 <h2 class="h3">Getting Data In</h2>
 <p>Load CSV and JSON files into pandas and check what arrived.</p>
 <div class="unit-meta">
@@ -229,7 +241,7 @@
 </div>
 </a>
 <a class="unit-card route" href="/data/unit-6.html">
-<div class="unit-ribbon">6</div>
+<div class="unit-card__top"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></svg></span><span class="unit-num">Unit 6</span></div>
 <h2 class="h3">Filtering and Deriving</h2>
 <p>Filter pandas rows with conditions and add columns that answer questions.</p>
 <div class="unit-meta">
@@ -238,7 +250,7 @@
 </div>
 </a>
 <a class="unit-card route" href="/data/unit-7.html">
-<div class="unit-ribbon">7</div>
+<div class="unit-card__top"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="unit-num">Unit 7</span></div>
 <h2 class="h3">Grouping and Aggregating</h2>
 <p>Group pandas rows by category to get counts, totals and averages.</p>
 <div class="unit-meta">
@@ -247,7 +259,7 @@
 </div>
 </a>
 <a class="unit-card route" href="/data/unit-8.html">
-<div class="unit-ribbon">8</div>
+<div class="unit-card__top"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span><span class="unit-num">Unit 8</span></div>
 <h2 class="h3">Combining Tables</h2>
 <p>Join two pandas tables on a shared column and reshape the result.</p>
 <div class="unit-meta">
@@ -256,7 +268,7 @@
 </div>
 </a>
 <a class="unit-card route" href="/data/unit-9.html">
-<div class="unit-ribbon">9</div>
+<div class="unit-card__top"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m3 17 5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></span><span class="unit-num">Unit 9</span></div>
 <h2 class="h3">Time Series</h2>
 <p>Turn text into pandas dates, then track totals by week or month.</p>
 <div class="unit-meta">
@@ -265,7 +277,7 @@
 </div>
 </a>
 <a class="unit-card route" href="/data/unit-10.html">
-<div class="unit-ribbon">10</div>
+<div class="unit-card__top"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 20v-9"/><path d="M12 20V5"/><path d="M19 20v-6"/><path d="M3 20h18"/></svg></span><span class="unit-num">Unit 10</span></div>
 <h2 class="h3">Visualising and Reporting</h2>
 <p>Pick the right chart and write up what your data shows.</p>
 <div class="unit-meta">

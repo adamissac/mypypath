@@ -475,11 +475,11 @@ html.reduced-motion.js-enabled [data-reveal] {
   transition: none !important;
 }
 
-.unit-card[data-reveal],
 .team-card[data-reveal],
 .content-section[data-reveal] {
   transition-duration: 560ms;
 }
+.unit-card[data-reveal] { transition-duration: 380ms; }
 
 .nav-pill {
   background: color-mix(in srgb, var(--pp-fog) 70%, transparent);
@@ -760,42 +760,171 @@ main .container,
   font-family: var(--pp-display);
 }
 
-.unit-card {
-  border-radius: 16px;
-  border: 1px solid color-mix(in srgb, var(--pp-ink) 8%, transparent);
-  background: color-mix(in srgb, var(--panel) 88%, var(--pp-fog));
-  box-shadow: none;
-  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-}
+/* ── Unit cards (both courses) ───────────────────────────
+   One card for Python Foundations and Python for Data. Everything is drawn
+   from the course tokens (--pp-line, --pp-line-ink, --pp-fog, --pp-ink), which
+   the data course remaps to violet, so the same rules give each path its own
+   colour.
 
-.unit-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--pp-line) 40%, transparent);
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--pp-ink) 7%, transparent);
+   Top row: the unit's topic icon in a tinted tile (scripts/unit-icons.cjs,
+   inline SVG, so there is nothing to load) and "Unit N" beside it. The
+   top-right corner is left free for the "Account required" badge gate.js adds.
+   The rows below are title, blurb and meta, with the blurb taking the slack so
+   every card's pills sit on the same line as its neighbours'. This replaces a
+   60px rotated number square hung off the corner, which clipped differently
+   on every card and drew its digit in the display face, where "1" reads as a
+   tick. */
+.units-grid .unit-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: stretch;
+  gap: .65rem;
+  padding: var(--unit-pad, 1.25rem);
+  border: 1px solid color-mix(in srgb, var(--pp-ink) 9%, transparent);
+  border-radius: 1.25rem;
+  background: var(--panel);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--pp-ink) 5%, transparent);
+  transition: transform 220ms var(--ease-out, ease), box-shadow 220ms ease, border-color 220ms ease;
 }
+.units-grid .unit-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--pp-line) 45%, transparent);
+  box-shadow: 0 16px 32px -14px color-mix(in srgb, var(--pp-ink) 28%, transparent);
+}
+.units-grid .unit-card:focus-visible {
+  outline: 3px solid var(--pp-line);
+  outline-offset: 3px;
+}
+/* style.css's sliding gradient bar and floating "View details" tag. The whole
+   card is the link; the lift and the icon say so. */
+.units-grid .unit-card::before { content: none; }
+.units-grid .unit-card:not(.is-gate-locked)::after { content: none; }
 
-.unit-ribbon {
-  background: color-mix(in srgb, var(--pp-line) 16%, transparent);
+.unit-card__top {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 2.75rem;
+}
+.unit-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .85rem;
   color: var(--pp-line-ink);
-  font-family: var(--pp-display);
-  font-weight: 750;
-  border-radius: 10px;
+  background: color-mix(in srgb, var(--pp-line) 13%, var(--panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pp-line) 22%, transparent);
+  transition: color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
 }
-
-.unit-card h3,
-.unit-card h2.h3 {
-  letter-spacing: -0.03em;
+.unit-icon svg { display: block; width: 1.35rem; height: 1.35rem; }
+.units-grid .unit-card:hover .unit-icon,
+.units-grid .unit-card:focus-visible .unit-icon {
+  color: #ffffff;
+  background: var(--pp-line-ink);
+  box-shadow: none;
 }
-
-.unit-card .pill {
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--pp-fog) 80%, transparent);
-  border: 0;
+.unit-num {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: var(--pp-muted);
 }
 
-[data-theme="dark"] .unit-card {
-  background: var(--panel);
+.units-grid .unit-card h3,
+.units-grid .unit-card h2.h3 {
+  margin: .15rem 0 0;
+  padding: 0;
+  font-family: var(--pp-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--pp-ink);
+}
+.units-grid .unit-card p {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.55;
+  color: var(--pp-muted);
+  background: none;
+}
+.units-grid .unit-card .unit-meta { gap: .35rem; margin: .2rem 0 0; }
+.units-grid .unit-card .pill {
+  padding: .28rem .55rem;
+  border: 0;
+  border-radius: 999px;
+  font-size: .74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--pp-ink-soft, var(--pp-muted));
+  background: color-mix(in srgb, var(--pp-fog) 85%, transparent);
+}
+/* The dot said nothing the pill shape does not; without it both pills fit
+   one line on a five-column row. */
+.units-grid .unit-card .pill .dot { display: none; }
+
+/* A finished unit: the tile turns green, the rest of the card stays as is. */
+.units-grid .unit-card.completed .unit-icon {
+  color: #15803d;
+  background: color-mix(in srgb, #16a34a 12%, var(--panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #16a34a 30%, transparent);
+}
+
+/* gate.js's "Account required" badge, redrawn as a lock on the icon row's
+   right-hand end. It was a text chip over the corner; on a 150px card that
+   chip covered the icon and the unit number. The words stay as the
+   generated content's alternative text, so a screen reader still hears them
+   (the first declaration is the fallback where that syntax is unknown). */
+.units-grid .unit-card.is-gate-locked::after {
+  content: "";
+  content: "" / "Account required";
+  position: absolute;
+  top: calc(var(--unit-pad, 1.25rem) + .45rem);
+  right: var(--unit-pad, 1.25rem);
+  bottom: auto;
+  left: auto;
+  width: 1.85rem;
+  height: 1.85rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  opacity: 1;
+  transform: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") 50% 50% / .9rem no-repeat,
+    color-mix(in srgb, var(--pp-fog) 85%, transparent);
+}
+.units-grid .unit-card.is-gate-locked .unit-icon {
+  color: var(--pp-muted);
+  background: color-mix(in srgb, var(--pp-fog) 70%, var(--panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pp-ink) 10%, transparent);
+}
+
+/* style.css keeps five columns down to 981px, which at 1024 left 150px of
+   text per card. Padding and gutter shrink with the window instead of at a
+   breakpoint, so a 1024 screen gets the room a 1280 one has. */
+.units-grid { gap: clamp(1rem, 1.6vw, 1.25rem); }
+.units-grid .unit-card { --unit-pad: clamp(1.05rem, 1.6vw, 1.25rem); }
+
+[data-theme="dark"] .units-grid .unit-card {
+  border-color: color-mix(in srgb, #ffffff 10%, transparent);
+}
+[data-theme="dark"] .unit-icon {
+  background: color-mix(in srgb, var(--pp-line) 18%, var(--panel));
+}
+[data-theme="dark"] .units-grid .unit-card:hover .unit-icon {
+  color: var(--panel);
+  background: var(--pp-line-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .units-grid .unit-card,
+  .unit-icon { transition: none; }
+  .units-grid .unit-card:hover { transform: none; }
 }
 
 /* ── Lesson / course layout ─────────────────────────────── */
@@ -1856,18 +1985,9 @@ main .container,
   border-radius: 2px;
 }
 
-/* The number ribbon sits over the card's top-right corner, 60px square and
-   rotated. A title long enough to reach it ("Data in Plain Python",
-   "Filtering and Deriving") ran underneath and lost its last letters, so a
-   card with a ribbon keeps its title clear of that corner. */
-.unit-card:has(.unit-ribbon) h3,
-.unit-card:has(.unit-ribbon) h2.h3 {
-  padding-right: 2.75rem;
-}
-
 /* Phone widths. style.css still asks for two columns below 980px, which at
-   375px leaves ~160px per card. The 60px rotated ribbon then sits on the
-   title. Theme loads last, so one column here wins without !important.
+   375px leaves ~160px per card, too narrow for a title and its icon row.
+   Theme loads last, so one column here wins without !important.
    Nothing in the JS ever adds .mobile-device, so that older 1-col rule is
    inert. */
 @media (max-width: 480px) {
@@ -1991,11 +2111,6 @@ html[data-course="data"] .lesson-finish__badge {
 
 html[data-course="data"] .unit-lock-screen.is-stage {
   background: var(--bg-elevated);
-}
-
-html[data-course="data"] .teacher-view-note__badge {
-  background: var(--pp-line-ink);
-  box-shadow: none;
 }
 
 html[data-course="data"] .skip-link:focus {

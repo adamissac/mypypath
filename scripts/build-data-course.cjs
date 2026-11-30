@@ -5,6 +5,7 @@
    rather than retyped, so a course-2 page loads exactly what a course-1 page
    loads. bake_layout.py re-bakes the header and footer afterwards. */
 const fs = require('fs');
+const { unitTop } = require('./unit-icons.cjs');
 const path = require('path');
 
 const C = require('./data-course-content.cjs');
@@ -400,7 +401,7 @@ function courseCards(courses) {
 
 function unitCards(course) {
   return course.units.map((u) => `<a class="unit-card route" href="/data/unit-${u.n}.html">
-<div class="unit-ribbon">${u.n}</div>
+${unitTop('data', u.n)}
 <h2 class="h3">${esc(u.title)}</h2>
 <p>${esc(u.stub ? 'Planned, not written yet.' : C[`unit${u.n}`].blurb)}</p>
 <div class="unit-meta">
@@ -418,6 +419,16 @@ function write(rel, contents) {
   fs.writeFileSync(full, contents, 'utf8');
 }
 
+/* A unit overview's meta description: its number, title and the same blurb its
+   card shows. SEO-002 (071e2c4) gave the ten pages these by editing the HTML,
+   so every rebuild put back the old one-line "Unit 1 of Python for Data: ..."
+   until it was moved here. tests/data-course-generator.test.js holds the two
+   together. */
+function unitDescription(unit) {
+  const blurb = unit.stub ? '' : ` ${C[`unit${unit.n}`].blurb}`;
+  return `Python for Data Unit ${unit.n}: ${unit.title}.${blurb}`;
+}
+
 const allCourses = JSON.parse(fs.readFileSync('assets/data/courses.json', 'utf8')).courses;
 let pages = 0;
 let checks = 0;
@@ -426,7 +437,7 @@ const manifest = { schemaVersion: 1, course: 'data', totalUnits: 10, lessons: []
 for (const unit of COURSE.units) {
   write(`data/unit-${unit.n}.html`,
     shell(`Python for Data \u2022 Unit ${unit.n} \u2022 ${unit.title}`,
-      `Unit ${unit.n} of Python for Data: ${unit.title}.`, unitPage(unit)));
+      unitDescription(unit), unitPage(unit)));
   pages++;
   if (unit.stub) continue;
 
@@ -534,6 +545,18 @@ write('data.html', shell('Python for Data • PyPath',
 ${cockpit(COURSE)}
 <section class="course-main">
 <div class="container">
+<!-- Shown by role-nav.js for teacher accounts. An <aside>, not a <div>, so
+     the translation snapshot's div:nth-of-type selectors for the cards hold. -->
+<aside class="teacher-view-note" role="note" data-teacher-only hidden>
+<span class="teacher-view-note__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+<div class="teacher-view-note__text">
+<p class="teacher-view-note__title">Teacher view</p>
+<p class="teacher-view-note__body">Every unit is open to you, in any order, so you can preview a lesson before you set it.</p>
+</div>
+<p class="teacher-view-note__actions">
+<a class="btn btn-ghost btn-small route" href="/classroom.html">Open your classroom</a>
+</p>
+</aside>
 <div class="grid units-grid stagger">
 ${unitCards(COURSE)}
 </div>
@@ -548,7 +571,9 @@ const pickerMain = fs.readFileSync(path.join(__dirname, 'templates/course-picker
 write('courses.html', shell('Courses \u2022 PyPath',
   'Two Python courses: Foundations, and Python for Data.', pickerMain)
   .replace('class="page page-unit"', 'class="page page-courses"')
-  .replace('</head>', '<link rel="stylesheet" href="/assets/css/courses.css" />\n</head>'));
+  // Ahead of the locale bootstrap, where the committed page has always had it:
+  // appended at </head> it landed after the bootstrap on every rebuild.
+  .replace(/(\s*)(<script data-i18n-bootstrap>|<\/head>)/, '\n<link rel="stylesheet" href="/assets/css/courses.css" />$1$2'));
 pages++;
 
 console.log(`wrote ${pages} pages and ${checks} check files`);
