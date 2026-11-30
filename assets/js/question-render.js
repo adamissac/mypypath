@@ -260,7 +260,9 @@
 
         var controls = el('div', 'quiz-order__moves');
         [['Move up', -1], ['Move down', 1]].forEach(function (pair) {
-          var button = el('button', 'quiz-order__move', pair[1] < 0 ? '^' : 'v');
+          // Arrows rather than ^ and v, which read as letters. The label below
+          // is what assistive tech announces either way.
+          var button = el('button', 'quiz-order__move', pair[1] < 0 ? '\u2191' : '\u2193');
           button.type = 'button';
           button.setAttribute('aria-label', pair[0] + ': ' + items[itemIndex]);
           button.disabled = (pair[1] < 0 && position === 0)

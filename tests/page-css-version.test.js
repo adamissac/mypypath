@@ -14,6 +14,13 @@ const SHEETS = [
   ['classroom.html', 'classroom.css'],
   ['account.html', 'classroom.css'],
   ['progress.html', 'progress.css'],
+  ['login.html', 'app.css'],
+  ['signup.html', 'app.css'],
+  ['progress.html', 'app.css'],
+  ['account.html', 'app.css'],
+  ['quiz.html', 'app.css'],
+  ['unit-test.html', 'app.css'],
+  ['settings.html', 'app.css'],
   ['unit-test.html', 'unit-test.css'],
   ['admin.html', 'admin.css'],
 ];

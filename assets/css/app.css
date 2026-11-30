@@ -1,0 +1,424 @@
+/* PyPath — the everyday student pages: sign in, sign up, My progress, Account,
+   a set quiz, a unit test, settings.
+
+   Loaded LAST on each of those pages, after the theme and the page's own
+   sheet, so it refines what is there rather than competing with it (the two
+   cascade traps in CLAUDE.md were both a correct rule loaded too early). Every
+   selector is scoped to a page's body class, so nothing here can reach a
+   lesson, the home page or the teacher dashboard.
+
+   Same palette and type as the rest of the site, more refined: one strong
+   ink surface per page at most, white cards with generous space, larger and
+   rounder controls, and the pill buttons the teacher dashboard uses. */
+
+:root {
+  --app-ink: #0c4566;
+  --app-ink-deep: #0a3a57;
+  --app-sky: #0ea5e9;
+  --app-radius: 1.25rem;
+}
+
+/* ------------------------------------------------------------ shared */
+
+.page-auth main,
+.page-progress main,
+.page-quiz main,
+.page-unit-test main,
+.page-settings main {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.page-auth main h1,
+.page-progress main h1,
+.page-quiz main h1,
+.page-unit-test main h1,
+.page-settings main h1 {
+  margin: 0 0 1.25rem;
+  font-family: var(--pp-display, inherit);
+  font-size: clamp(2.1rem, 4.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--pp-ink, var(--app-ink));
+}
+
+/* Inputs: taller, rounder, with a clear focus ring. */
+.page-auth .auth-form input:not([type='checkbox']):not([type='radio']),
+.page-auth .auth-form select,
+.page-auth #school-access input {
+  min-height: 3rem;
+  padding: .7rem .95rem;
+  border: 1.5px solid var(--border, #d0e4ef);
+  border-radius: .8rem;
+  background: var(--panel, #ffffff);
+  color: inherit;
+  font-size: 16px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.page-auth .auth-form input:not([type='checkbox']):not([type='radio']):focus-visible,
+.page-auth .auth-form select:focus-visible,
+.page-auth #school-access input:focus-visible {
+  outline: none;
+  border-color: var(--app-sky);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--app-sky) 22%, transparent);
+}
+.page-auth .auth-form label { margin-top: .35rem; font-size: .92rem; font-weight: 700; }
+
+/* Buttons: pills, a comfortable height, one weight. */
+.page-auth main .btn,
+.page-progress main .btn,
+.page-quiz main .btn,
+.page-unit-test main .btn {
+  min-height: 2.9rem;
+  padding-inline: 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.page-auth main .btn-small,
+.page-progress main .btn-small { min-height: 2.25rem; padding-inline: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-auth .auth-form input,
+  .page-auth .auth-form select { transition: none; }
+}
+
+/* ------------------------------------------------- sign in and sign up */
+
+/* One centred card: a navy brand panel on the left, the form on the right.
+   The panel is placed by the grid rather than by wrapping the form, so the
+   form's own markup -- which tests and scripts read by id -- is untouched. */
+.page-login .auth-page,
+.page-signup .auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  column-gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  max-width: 66rem;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1rem, 2vw, 1.25rem) clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.25rem);
+  border: 1px solid var(--border, #d0e4ef);
+  border-radius: 1.75rem;
+  background: var(--panel, #ffffff);
+}
+.page-login .auth-page > :not(.auth-aside),
+.page-signup .auth-page > :not(.auth-aside) { grid-column: 2; }
+.page-login .auth-page > h1,
+.page-signup .auth-page > h1 { margin-top: clamp(1rem, 3vw, 2.5rem); }
+
+.auth-aside {
+  grid-column: 1;
+  grid-row: 1 / span 40;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: .6rem;
+  min-height: 30rem;
+  margin: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 1.25rem;
+  color: #ffffff;
+  background: var(--app-ink);
+  overflow: hidden;
+}
+.auth-aside__art {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  margin: 0 auto auto;
+}
+.auth-aside__title {
+  margin: 1.5rem 0 0;
+  font-family: var(--pp-display, inherit);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+.auth-aside__body {
+  margin: 0;
+  max-width: 26rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #cde8f6;
+}
+
+.page-login .auth-form .btn-primary,
+.page-signup .auth-form .btn-primary { margin-top: .75rem; }
+.page-login .auth-providers,
+.page-signup .auth-providers { gap: .6rem; }
+.page-login .auth-providers .btn,
+.page-signup .auth-providers .btn {
+  width: 100%;
+  border: 1.5px solid var(--border, #d0e4ef);
+}
+
+@media (max-width: 900px) {
+  .page-login .auth-page,
+  .page-signup .auth-page {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 32rem;
+    padding: 1rem 1.25rem 2rem;
+  }
+  .page-login .auth-page > :not(.auth-aside),
+  .page-signup .auth-page > :not(.auth-aside) { grid-column: 1; }
+  .auth-aside {
+    grid-row: auto;
+    min-height: 0;
+    padding: 1.25rem 1.4rem;
+  }
+  .auth-aside__art { display: none; }
+  .auth-aside__title { margin: 0; font-size: 1.5rem; }
+  .auth-aside__body { font-size: .92rem; }
+}
+
+/* ---------------------------------------------------------- My progress */
+
+/* Wider, and in two columns where there is room: the work your teacher set
+   beside what to practise next, then the course itself, its units as a grid
+   of cards rather than a long single column. */
+.page-progress .progress-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 72rem;
+}
+.page-progress .progress-page > * { grid-column: 1 / -1; min-width: 0; }
+.page-progress .progress-page > .sw:not([hidden]) { grid-column: 1; }
+.page-progress .progress-page > .pn:not([hidden]) { grid-column: 2; }
+/* Either panel alone takes the full width rather than half a row. */
+.page-progress .progress-page:has(> .sw[hidden]) > .pn,
+.page-progress .progress-page:has(> .pn[hidden]) > .sw { grid-column: 1 / -1; }
+.page-progress .progress-page > h1 { margin-bottom: 0; }
+
+.page-progress .sw,
+.page-progress .pn,
+.page-progress #progress-body {
+  margin: 0;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--border, #d0e4ef);
+  border-radius: var(--app-radius);
+  background: var(--panel, #ffffff);
+  box-shadow: none;
+}
+.page-progress .sw h2,
+.page-progress .pn h2,
+.page-progress #progress-body > h2 {
+  margin: 0 0 .5rem;
+  font-family: var(--pp-display, inherit);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--pp-ink, var(--app-ink));
+}
+.page-progress .sw-item { border-radius: .9rem; }
+
+/* The course card: the count as the headline figure. */
+.page-progress .progress-headline {
+  margin: 0 0 .75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--muted, #4a7390);
+}
+/* The body face: the display face's zero reads as a flat oval at this size. */
+.page-progress #progress-count {
+  font-family: var(--pp-body, inherit);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--pp-ink, var(--app-ink));
+}
+.page-progress .progress-global { height: .7rem; border-radius: 999px; }
+
+.page-progress .progress-units {
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: .9rem;
+}
+.page-progress .progress-unit {
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: var(--panel, #ffffff);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.page-progress .progress-unit:hover { border-color: var(--app-sky); }
+.page-progress .progress-unit__meter { height: .5rem; }
+.page-progress .progress-unit.completed {
+  border-color: color-mix(in srgb, #16a34a 45%, var(--border, #d0e4ef));
+  background: color-mix(in srgb, #16a34a 6%, var(--panel, #ffffff));
+}
+
+@media (max-width: 900px) {
+  .page-progress .progress-page { grid-template-columns: minmax(0, 1fr); }
+  .page-progress .progress-page > .sw:not([hidden]),
+  .page-progress .progress-page > .pn:not([hidden]) { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-progress .progress-unit { transition: none; }
+}
+
+/* -------------------------------------------------------------- Account */
+
+/* Two columns on a wide screen: your details on the left, your class on the
+   right. Each block is a card. */
+.page-account .auth-page { max-width: 66rem; }
+.page-account #account-signed-in:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem 1.5rem;
+  align-items: start;
+}
+.page-account #account-signed-in > * { grid-column: 1; margin: 0; }
+.page-account #account-signed-in > .class-section {
+  grid-column: 2;
+  grid-row: 1 / span 6;
+}
+.page-account #account-form,
+.page-account #account-alias-form,
+.page-account .class-section {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--border, #d0e4ef);
+  border-radius: var(--app-radius);
+  background: var(--panel, #ffffff);
+}
+.page-account .class-section > h2 {
+  margin: 0 0 .75rem;
+  font-family: var(--pp-display, inherit);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--pp-ink, var(--app-ink));
+}
+.page-account #account-form .btn-primary,
+.page-account #account-alias-form .btn-primary { justify-self: start; margin-top: .5rem; }
+
+@media (max-width: 900px) {
+  .page-account .auth-page { max-width: 34rem; }
+  .page-account #account-signed-in:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .page-account #account-signed-in > .class-section { grid-column: 1; grid-row: auto; }
+}
+
+/* ------------------------------------------------ a set quiz, a unit test */
+
+/* The same centred column the unit test already has; the quiz page had no
+   width of its own and sat against the left edge of a wide container. */
+.page-quiz .quiz-page { max-width: 52rem; }
+
+/* The intro is the moment a student commits to the paper, so it is drawn as
+   one clear card with a large start button. */
+.page-quiz .eyebrow,
+.page-unit-test .eyebrow {
+  display: inline-block;
+  margin-bottom: .6rem;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--pp-ink, var(--app-ink));
+  background: var(--pp-fog, #e8f4fb);
+}
+.page-quiz .ut-intro,
+.page-unit-test .ut-intro {
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  border: 1px solid var(--border, #d0e4ef);
+  border-radius: var(--app-radius);
+  background: var(--panel, #ffffff);
+  box-shadow: none;
+}
+.page-quiz .ut-intro p,
+.page-unit-test .ut-intro p { font-size: 1rem; line-height: 1.65; }
+.page-quiz #quiz-start,
+.page-unit-test #ut-start {
+  min-height: 3.25rem;
+  padding-inline: 2rem;
+  font-size: 1.05rem;
+}
+.page-quiz .ut-result,
+.page-quiz #quiz-result,
+.page-unit-test .ut-result {
+  border-radius: var(--app-radius);
+}
+
+/* ------------------------------------------------------------- Settings */
+
+.page-settings main > section,
+.page-settings .settings-card {
+  border-radius: var(--app-radius);
+}
+
+/* ------------------------------------------------ quiz questions as cards */
+
+/* Each question is a fieldset. Drawn as a card, with the legend floated into
+   it as the card's heading rather than notched into the border. */
+.page-quiz #quiz-questions .quiz-q__set {
+  margin: 0 0 1rem;
+  padding: 1.25rem 1.4rem 1.4rem;
+  border: 1px solid var(--border, #d0e4ef);
+  border-radius: var(--app-radius);
+  background: var(--panel, #ffffff);
+}
+.page-quiz #quiz-questions .quiz-q__prompt {
+  float: left;
+  width: 100%;
+  margin: 0 0 .6rem;
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--pp-ink, var(--app-ink));
+}
+.page-quiz #quiz-questions .quiz-q__prompt + * { clear: both; }
+
+/* The controls inside a question, in the site's own rounded style. */
+.page-quiz .quiz-match__chip,
+.page-quiz .quiz-match__place,
+.page-quiz .quiz-order__move {
+  min-height: 44px;
+  padding: .45rem .9rem;
+  border: 1.5px solid var(--border, #d0e4ef);
+  border-radius: 999px;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--pp-ink, var(--app-ink));
+  background: var(--panel, #ffffff);
+  cursor: pointer;
+}
+.page-quiz .quiz-match__chip:hover,
+.page-quiz .quiz-match__place:hover,
+.page-quiz .quiz-order__move:not(:disabled):hover {
+  border-color: var(--app-sky);
+  background: var(--pp-fog, #e8f4fb);
+}
+.page-quiz .quiz-match__chip[aria-pressed="true"] {
+  color: #ffffff;
+  border-color: var(--app-ink);
+  background: var(--app-ink);
+}
+.page-quiz .quiz-order__move { min-width: 44px; padding: .3rem; }
+.page-quiz .quiz-match__pick,
+.page-quiz .quiz-blank__input {
+  min-height: 44px;
+  padding: .4rem .7rem;
+  border: 1.5px solid var(--border, #d0e4ef);
+  border-radius: .7rem;
+  font: inherit;
+  color: inherit;
+  background: var(--panel, #ffffff);
+}
+.page-quiz .quiz-blank__input { min-height: 2.2rem; }
+.page-quiz .quiz-order__row,
+.page-quiz .quiz-choice { border-radius: .8rem; }
+.page-quiz .quiz-order__code,
+.page-quiz .quiz-blank {
+  border-radius: .7rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.page-quiz #quiz-submit { min-height: 3.25rem; padding-inline: 2rem; font-size: 1.05rem; }
+/* Move up / Move down side by side, so a line of code is one row tall. */
+.page-quiz .quiz-order__moves { flex-direction: row; gap: .35rem; align-items: center; }
+.page-quiz .quiz-order__row { align-items: center; }

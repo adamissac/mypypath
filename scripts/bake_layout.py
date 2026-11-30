@@ -698,6 +698,9 @@ def version_course_assets(html: str) -> str:
                 'assets/css/quiz.css',
                 'assets/css/classroom.css',
                 'assets/css/progress.css',
+                # Shared refinement for the everyday student pages (sign in,
+                # progress, account, quiz, unit test, settings).
+                'assets/css/app.css',
                 'assets/css/unit-test.css',
                 'assets/css/admin.css',
                 'assets/img/data-moon.svg',
@@ -815,14 +818,22 @@ LANDING_TAGS = [
     re.compile(r'\s*<script[^>]*assets/js/check-ui\.js[^>]*></script>\s*'),
     re.compile(r'\s*<script[^>]*lesson-quiz\.js[^>]*></script>\s*'),
     re.compile(r'\s*<script[^>]*lesson-ui\.js[^>]*></script>\s*'),
-    re.compile(r'\s*<link[^>]*checks\.css[^>]*>\s*'),
 ]
+
+# checks.css styles the question kinds -- matching, ordering, fill-the-blank,
+# choose-several. Landings do not need it, but quiz.html draws exactly those
+# kinds for a teacher-set quiz; stripping it there left students answering
+# with bare browser controls (grey native buttons, 20px tap targets).
+CHECKS_CSS = re.compile(r'\s*<link[^>]*checks\.css[^>]*>\s*')
+NEEDS_QUESTION_STYLES = {'quiz.html'}
 
 
 def strip_editor_stack(html: str, path: Path) -> str:
     tags = list(RUNTIME_TAGS)
     if not is_lesson_page(path):
         tags.extend(LANDING_TAGS)
+        if path.name not in NEEDS_QUESTION_STYLES:
+            tags.append(CHECKS_CSS)
     for pat in tags:
         html = pat.sub('\n', html)
     return html
