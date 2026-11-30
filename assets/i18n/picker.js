@@ -29,16 +29,30 @@ export function startLanguagePicker() {
     shell.innerHTML =
       '<div class="language-dialog__scrim" data-language-scrim></div>' +
       '<section class="language-dialog__panel" role="document">' +
-        '<button class="language-dialog__close" type="button" data-language-close></button>' +
-        '<p class="language-dialog__eyebrow">PyPath</p>' +
-        '<h2 id="language-title" data-i18n="picker.title"></h2>' +
-        '<p class="language-dialog__description" data-i18n="picker.description"></p>' +
+        '<header class="language-dialog__head">' +
+          '<div class="language-dialog__heading">' +
+            '<p class="language-dialog__eyebrow">PyPath</p>' +
+            '<h2 id="language-title" data-i18n="picker.title"></h2>' +
+            '<p class="language-dialog__description" data-i18n="picker.description"></p>' +
+          '</div>' +
+          // An icon with its name kept as text for assistive tech. It was the
+          // words "Close language chooser" in a grey oval in the corner.
+          '<button class="language-dialog__close" type="button" data-language-close>' +
+            '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+            '<span class="language-dialog__close-label" data-i18n="picker.close"></span>' +
+          '</button>' +
+        '</header>' +
         '<label class="language-dialog__search-label" for="language-search" data-i18n="picker.search"></label>' +
-        '<input id="language-search" type="search" autocomplete="off" aria-controls="language-list" />' +
+        '<div class="language-dialog__search">' +
+          '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+          '<input id="language-search" type="search" autocomplete="off" spellcheck="false" aria-controls="language-list" />' +
+        '</div>' +
         '<p class="language-dialog__status" data-language-status aria-live="polite"></p>' +
         '<div id="language-list" class="language-dialog__list" role="listbox" aria-labelledby="language-title"></div>' +
         '<p class="language-dialog__error" data-language-error role="status" hidden></p>' +
-        '<button class="language-dialog__continue" type="button" data-language-continue></button>' +
+        '<footer class="language-dialog__foot">' +
+          '<button class="language-dialog__continue" type="button" data-language-continue></button>' +
+        '</footer>' +
       '</section>';
     document.body.appendChild(shell);
     return shell;
@@ -76,13 +90,26 @@ export function startLanguagePicker() {
       button.disabled = !['ready','partial'].includes(locale.status);
       var names = document.createElement('span');
       names.className = 'language-option__names';
-      names.textContent = locale.nativeName + (locale.nativeName === locale.englishName ? '' : ' · ' + locale.englishName);
+      var native = document.createElement('span');
+      native.className = 'language-option__native';
+      native.lang = locale.tag;
+      native.dir = locale.direction === 'rtl' ? 'rtl' : 'ltr';
+      native.textContent = locale.nativeName;
+      names.appendChild(native);
+      if (locale.nativeName !== locale.englishName) {
+        var englishName = document.createElement('span');
+        englishName.className = 'language-option__english';
+        englishName.textContent = locale.englishName;
+        names.appendChild(englishName);
+      }
       var availability = document.createElement('span');
       availability.className = 'language-option__availability';
-      availability.textContent = locale.status === 'partial' ? localized('picker.partial') : locale.status !== 'ready'
+      var label = locale.tag === active ? '\u2713' : locale.status === 'partial' ? localized('picker.partial') : locale.status !== 'ready'
         ? localized('picker.comingSoon')
-        : locale.tag === api.getSuggestedLocale() ? localized('picker.recommended')
-          : locale.tag === active ? '✓' : '';
+        : locale.tag === api.getSuggestedLocale() ? localized('picker.recommended') : '';
+      availability.textContent = label;
+      availability.hidden = !label;
+      if (locale.tag === active) availability.classList.add('is-current');
       button.appendChild(names);
       button.appendChild(availability);
       list.appendChild(button);
@@ -201,11 +228,14 @@ export function startLanguagePicker() {
     list = dialog.querySelector('#language-list');
     status = dialog.querySelector('[data-language-status]');
     closeButton = dialog.querySelector('[data-language-close]');
-    closeButton.setAttribute('data-i18n', 'picker.close');
     closeButton.setAttribute('data-i18n-aria-label', 'picker.close');
+    closeButton.setAttribute('data-i18n-title', 'picker.close');
     dialog.querySelector('[data-language-continue]').setAttribute('data-i18n', 'picker.continueEnglish');
-    closeButton.textContent = localized('picker.close');
+    closeButton.querySelector('.language-dialog__close-label').textContent = localized('picker.close');
     closeButton.setAttribute('aria-label', localized('picker.close'));
+    closeButton.setAttribute('title', localized('picker.close'));
+    search.setAttribute('placeholder', localized('picker.search'));
+    search.setAttribute('data-i18n-placeholder', 'picker.search');
     dialog.querySelector('[data-language-continue]').textContent = localized('picker.continueEnglish');
     firstVisit = !hasSavedLocale();
     opener.addEventListener('click', function () { show(false); });
