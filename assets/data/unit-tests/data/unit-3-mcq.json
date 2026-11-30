@@ -10,7 +10,8 @@
     ],
     "answer": 1,
     "explain": "That is the whole bargain: give up mixed types and you get arithmetic over the whole column at C speed.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m02",
@@ -23,7 +24,8 @@
     ],
     "answer": 1,
     "explain": "Everything in an array shares one type, so a single float widens all of it.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m03",
@@ -36,7 +38,8 @@
     ],
     "answer": 1,
     "explain": "The stop is exclusive, exactly like range.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m04",
@@ -49,7 +52,8 @@
     ],
     "answer": 1,
     "explain": "linspace divides an interval evenly into a number of points you name.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m05",
@@ -62,7 +66,8 @@
     ],
     "answer": 1,
     "explain": "This is the one behaviour that catches people moving from lists. Use .copy() when you want a copy.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m06",
@@ -75,7 +80,8 @@
     ],
     "answer": 1,
     "explain": "The comparison makes a boolean array, and indexing with a boolean array selects where it is True.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m07",
@@ -88,7 +94,8 @@
     ],
     "answer": 1,
     "explain": "Elementwise, like every other numpy operation. That array is what does the selecting.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m08",
@@ -101,7 +108,8 @@
     ],
     "answer": 1,
     "explain": "Python’s and wants a single truth value and raises on an array. numpy uses & elementwise, and the brackets matter.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m09",
@@ -114,7 +122,8 @@
     ],
     "answer": 1,
     "explain": "The scalar is stretched to the array’s shape rather than copied into a real array.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m10",
@@ -127,7 +136,8 @@
     ],
     "answer": 2,
     "explain": "Dimensions must match or be 1. 3 and 4 are neither, so there is no rule that makes them meet.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m11",
@@ -140,7 +150,8 @@
     ],
     "answer": 1,
     "explain": "axis=0 runs down the rows, so what survives is a value per column. Naming the axis you are collapsing is the way to keep it straight.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m12",
@@ -153,7 +164,8 @@
     ],
     "answer": 2,
     "explain": "With no axis named there is nothing left to keep, so everything collapses.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m13",
@@ -166,7 +178,8 @@
     ],
     "answer": 1,
     "explain": "It gives the right answer the slow way, which is the whole thing arrays are meant to replace.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u3d-m14",
@@ -179,6 +192,301 @@
     ],
     "answer": 1,
     "explain": "The array’s dtype wins and the value is truncated, silently.",
+    "kind": "mcq",
+    "retired": true
+  },
+  {
+    "id": "u3d-m15",
+    "prompt": "What does a numpy array have that a Python list does not?",
+    "choices": [
+      "An order to its items",
+      "Indexing that starts at zero",
+      "A length you can ask for",
+      "One dtype in one block of memory"
+    ],
+    "answer": 3,
+    "explain": "Every element shares one type, stored together, which is what makes whole-array maths fast.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m16",
+    "prompt": "What is the dtype of np.array([1, 2, 3.0])?",
+    "choices": [
+      "float64",
+      "int64",
+      "object",
+      "It raises"
+    ],
+    "answer": 0,
+    "explain": "One float makes the whole array float, because an array holds a single dtype.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m17",
+    "prompt": "np.arange(0, 10, 2) produces what?",
+    "choices": [
+      "[0 2 4 6 8 10]",
+      "[0 2 4 6 8]",
+      "[2 4 6 8 10]",
+      "[0 1 2 ... 9]"
+    ],
+    "answer": 1,
+    "explain": "Like range, arange stops before the end value.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m18",
+    "prompt": "How does np.linspace(0, 1, 5) differ from arange?",
+    "choices": [
+      "It stops before the end value",
+      "It only ever produces integers",
+      "You give a count, and the end is included",
+      "It always makes a 2-D array"
+    ],
+    "answer": 2,
+    "explain": "linspace spaces a given number of points evenly and includes both ends.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m19",
+    "prompt": "A slice of a numpy array differs from a list slice how?",
+    "choices": [
+      "It is a copy, like a list slice",
+      "It cannot be assigned to at all",
+      "It reverses the order of items",
+      "It is a view of the original"
+    ],
+    "answer": 3,
+    "explain": "Writing to a numpy slice writes to the original array. Use .copy() when that is not what you want.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m20",
+    "prompt": "a[a > 5] returns what?",
+    "choices": [
+      "The elements greater than 5",
+      "True or False",
+      "The positions of the elements",
+      "An error"
+    ],
+    "answer": 0,
+    "explain": "A boolean mask selects the elements where it is True.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m21",
+    "prompt": "What does a > 5 itself evaluate to?",
+    "choices": [
+      "A single True or False",
+      "An array of bools, one per element",
+      "A list of the matching positions",
+      "How many elements match"
+    ],
+    "answer": 1,
+    "explain": "Comparisons are elementwise, so the result has the same shape as a.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m22",
+    "prompt": "How do you combine two masks for \"over 5 and under 10\"?",
+    "choices": [
+      "(a > 5) and (a < 10)",
+      "a > 5 && a < 10",
+      "(a > 5) & (a < 10)",
+      "both(a > 5, a < 10)"
+    ],
+    "answer": 2,
+    "explain": "and asks for one True or False; & combines arrays element by element. The brackets are needed.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m23",
+    "prompt": "Broadcasting lets np.array([1, 2, 3]) * 2 work. What does it do?",
+    "choices": [
+      "Repeats the array twice",
+      "Raises a shape error",
+      "Multiplies only the first element",
+      "Multiplies every element by 2"
+    ],
+    "answer": 3,
+    "explain": "The single number is stretched to match the array, so each element is doubled.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m24",
+    "prompt": "Which pair of shapes canNOT broadcast together?",
+    "choices": [
+      "(3,) and (4,)",
+      "(3,) and (1,)",
+      "(3,) and (3,)",
+      "(2, 3) and (3,)"
+    ],
+    "answer": 0,
+    "explain": "Sizes must match or one of them be 1. Three and four are neither.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m25",
+    "prompt": "For a 2-D array, a.sum(axis=0) collapses what?",
+    "choices": [
+      "The columns, giving a total per row",
+      "The rows, giving a total per column",
+      "Everything, giving a single number",
+      "Nothing, giving the same array"
+    ],
+    "answer": 1,
+    "explain": "axis=0 runs down the rows, so each column ends with one total.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m26",
+    "prompt": "a.sum() with no axis on a 2-D array gives what?",
+    "choices": [
+      "One number per row",
+      "One number per column",
+      "A single number",
+      "An error"
+    ],
+    "answer": 2,
+    "explain": "With no axis every element is added together.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m27",
+    "prompt": "Why is for i in range(len(a)): a[i] * 2 the wrong way to double an array?",
+    "choices": [
+      "It gives the wrong answer",
+      "range cannot be given a length",
+      "It changes the dtype to object",
+      "It works but gives up the speed"
+    ],
+    "answer": 3,
+    "explain": "The loop goes element by element in Python; a * 2 does the same work in one fast step.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m28",
+    "prompt": "An int array is assigned a[0] = 3.7. What is stored?",
+    "choices": [
+      "3",
+      "3.7",
+      "4",
+      "It raises"
+    ],
+    "answer": 0,
+    "explain": "The array keeps its int dtype, so the value is cut to 3.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m29",
+    "prompt": "What does this program print?",
+    "code": "import numpy as np\na = np.array([1, 2, 3])\nprint((a * 2).tolist())",
+    "choices": [
+      "[1, 2, 3, 1, 2, 3]",
+      "[2, 4, 6]",
+      "[1, 2, 3]",
+      "It raises a TypeError"
+    ],
+    "answer": 1,
+    "explain": "Broadcasting doubles each element. On a list, * 2 would repeat it instead.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m30",
+    "prompt": "What does this program print?",
+    "code": "import numpy as np\nprint(np.arange(0, 10, 3).tolist())",
+    "choices": [
+      "[0, 3, 6]",
+      "[3, 6, 9]",
+      "[0, 3, 6, 9]",
+      "[0, 3, 6, 9, 12]"
+    ],
+    "answer": 2,
+    "explain": "Start at 0, step by 3, stop before 10.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m31",
+    "prompt": "What does this program print?",
+    "code": "import numpy as np\na = np.array([4, 8, 1, 9])\nprint(a[a > 5].tolist())",
+    "choices": [
+      "[1, 3]",
+      "[False, True, False, True]",
+      "[4, 8, 9]",
+      "[8, 9]"
+    ],
+    "answer": 3,
+    "explain": "The mask keeps the elements over 5, in their original order.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m32",
+    "prompt": "What does this program print?",
+    "code": "import numpy as np\na = np.array([[1, 2], [3, 4]])\nprint(a.sum(axis=0).tolist())",
+    "choices": [
+      "[4, 6]",
+      "[3, 7]",
+      "10",
+      "[1, 2, 3, 4]"
+    ],
+    "answer": 0,
+    "explain": "axis=0 adds down the rows: 1 + 3 and 2 + 4.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m33",
+    "prompt": "What does this program print?",
+    "code": "import numpy as np\na = np.array([[1, 2], [3, 4]])\nprint(a.sum(axis=1).tolist())",
+    "choices": [
+      "[4, 6]",
+      "[3, 7]",
+      "10",
+      "[2, 4]"
+    ],
+    "answer": 1,
+    "explain": "axis=1 adds across each row: 1 + 2 and 3 + 4.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m34",
+    "prompt": "What does this program print?",
+    "code": "import numpy as np\na = np.array([1, 2, 3, 4])\nb = a[1:3]\nb[0] = 99\nprint(a.tolist())",
+    "choices": [
+      "[1, 2, 3, 4]",
+      "[99, 2, 3, 4]",
+      "[1, 99, 3, 4]",
+      "[1, 2, 99, 4]"
+    ],
+    "answer": 2,
+    "explain": "b is a view of a, so writing b[0] writes a[1].",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m35",
+    "prompt": "What does this program print?",
+    "code": "import numpy as np\na = np.array([1, 2, 3])\na[0] = 3.7\nprint(a.tolist())",
+    "choices": [
+      "[3.7, 2, 3]",
+      "[4, 2, 3]",
+      "It raises a TypeError",
+      "[3, 2, 3]"
+    ],
+    "answer": 3,
+    "explain": "The array stays int, so 3.7 is cut to 3.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u3d-m36",
+    "prompt": "What does this program print?",
+    "code": "import numpy as np\na = np.array([3, 6, 9, 12])\nprint(((a > 4) & (a < 10)).sum())",
+    "choices": [
+      "2",
+      "3",
+      "[6, 9]",
+      "1"
+    ],
+    "answer": 0,
+    "explain": "Six and nine are both over 4 and under 10; summing a bool mask counts the Trues.",
     "kind": "mcq"
   }
 ]

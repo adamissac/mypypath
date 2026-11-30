@@ -180,10 +180,10 @@
     "id": "u6-m14",
     "prompt": "What does encapsulation mean in OOP?",
     "choices": [
-      "Writing a class that inherits from several parents at once",
+      "Writing a class that inherits from several parent classes at once so it can reuse all of them",
       "Bundling data and the methods that work on it together, and controlling how that data is reached from outside",
-      "Giving two different classes methods with the same name",
-      "Splitting a program into separate files so it is easier to read"
+      "Giving two different classes methods with the same name so they can be used the same way",
+      "Splitting a program into separate files and folders so that it is easier to read and share"
     ],
     "answer": 1,
     "explain": "Encapsulation keeps an object's data and behaviour together and routes outside access through methods.",
@@ -301,10 +301,10 @@
     "id": "u6-m23",
     "prompt": "What does it mean to override a method?",
     "choices": [
-      "To call the parent method from inside the child method",
+      "To call the parent's method from inside the child's method so both of them run in turn",
       "To define a method in a subclass with the same name as one in the parent, replacing it for that subclass",
-      "To give a method a second name so it can be called two ways",
-      "To stop a subclass from inheriting anything from its parent"
+      "To give a method a second name so that it can be called two different ways",
+      "To stop a subclass from inheriting any methods or attributes from its parent class"
     ],
     "answer": 1,
     "explain": "Overriding means the subclass supplies its own version of an inherited method under the same name.",
@@ -349,7 +349,8 @@
     ],
     "answer": 3,
     "explain": "Each object runs its own pay method, so the total is 5000 plus 2500 plus 5000.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u6-m27",
@@ -500,16 +501,17 @@
     ],
     "answer": 3,
     "explain": "isinstance counts subclasses, so d is an Animal, but its exact type is Dog and not Animal.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u6-m38",
     "prompt": "Which of these best explains why inheritance is useful?",
     "choices": [
-      "It makes objects use less memory",
+      "It makes every object use less memory, because children share one copy of their parent",
       "It lets shared behaviour live in one parent class instead of being copied into every similar class",
-      "It hides a class's attributes from outside code",
-      "It allows a class to be defined without any methods"
+      "It hides a class's attributes from outside code, so only the class itself can change them",
+      "It allows a class to be defined without any methods, because the parent supplies them all"
     ],
     "answer": 1,
     "explain": "Inheritance avoids repeating the same code in several similar classes, which is the DRY idea.",
@@ -560,10 +562,10 @@
     "id": "u6-m42",
     "prompt": "What does abstraction mean in OOP?",
     "choices": [
-      "Writing classes that never store any data",
-      "Copying a class definition into another file",
+      "Writing classes that never store any data of their own, only methods",
+      "Copying a class definition into another file so it can be reused there",
       "Presenting a simple interface while the complicated details stay hidden inside",
-      "Turning every attribute into a class variable"
+      "Turning every attribute into a class variable so all objects share it"
     ],
     "answer": 2,
     "explain": "Abstraction is about exposing what a user needs and keeping the messy implementation out of sight.",
@@ -622,7 +624,8 @@
     ],
     "answer": 1,
     "explain": "You can attach a new attribute to one object after it is built, but other objects of the class never gain it.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u6-m47",
@@ -676,6 +679,48 @@
     ],
     "answer": 0,
     "explain": "Encapsulating the balance and letting subclasses override withdraw uses inheritance and polymorphism instead of repeated code.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u6-m51",
+    "prompt": "What does this program print?",
+    "code": "class Employee:\n    def pay(self):\n        return 0\n\nclass FullTime(Employee):\n    def pay(self):\n        return 5000\n\nclass PartTime(Employee):\n    def pay(self):\n        return 2500\n\nstaff = [FullTime(), PartTime(), FullTime()]\ntotal = 0\nfor person in staff:\n    total += person.pay()\nprint(total)",
+    "choices": [
+      "0",
+      "7500",
+      "10000",
+      "12500"
+    ],
+    "answer": 3,
+    "explain": "Each object runs its own class's pay: 5000 + 2500 + 5000 is 12500. That is polymorphism, one call doing the right thing for each type.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u6-m52",
+    "prompt": "What does this program print?",
+    "code": "class Animal:\n    def describe(self):\n        return \"an animal\"\n\nclass Dog(Animal):\n    pass\n\nd = Dog()\nprint(d.describe())",
+    "choices": [
+      "a dog",
+      "an animal",
+      "It raises an AttributeError because Dog has no describe method",
+      "None"
+    ],
+    "answer": 1,
+    "explain": "Dog defines nothing of its own, so it inherits describe from Animal and returns \"an animal\".",
+    "kind": "mcq"
+  },
+  {
+    "id": "u6-m53",
+    "prompt": "What does this program print?",
+    "code": "class Note:\n    def __init__(self, text):\n        self.text = text\n\nn = Note(\"hello\")\nn.author = \"Ana\"\nother = Note(\"bye\")\nprint(n.author)\nprint(other.author)",
+    "choices": [
+      "Ana, then Ana",
+      "Ana, then an AttributeError",
+      "It raises an AttributeError on the assignment",
+      "Ana, then None"
+    ],
+    "answer": 1,
+    "explain": "Setting n.author adds the attribute to that one object only. other never got an author, so reading it raises an AttributeError.",
     "kind": "mcq"
   }
 ]

@@ -10,7 +10,8 @@
     ],
     "answer": 1,
     "explain": "The labels are the point: they survive filtering and they align on arithmetic.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m02",
@@ -23,7 +24,8 @@
     ],
     "answer": 1,
     "explain": "Columns are the primary unit, each a Series, all sharing the frame’s index.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m03",
@@ -36,7 +38,8 @@
     ],
     "answer": 1,
     "explain": "Single brackets with one name give the column itself. Double brackets give a one-column frame.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m04",
@@ -49,7 +52,8 @@
     ],
     "answer": 1,
     "explain": "And after a filter or a sort the two stop agreeing, which is when the difference starts to matter.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m05",
@@ -62,7 +66,8 @@
     ],
     "answer": 1,
     "explain": "loc slices are inclusive of the end label, unlike every other slice in Python.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m06",
@@ -75,7 +80,8 @@
     ],
     "answer": 1,
     "explain": "A new column is an assignment, and the arithmetic is elementwise over the whole column.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m07",
@@ -88,7 +94,8 @@
     ],
     "answer": 1,
     "explain": "Assign the result or pass inplace=True; otherwise the original is untouched and it looks like nothing happened.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m08",
@@ -101,7 +108,8 @@
     ],
     "answer": 1,
     "explain": "NaN is a float, so the column widens to hold it. This is why an id column sometimes arrives as 3.0.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m09",
@@ -114,7 +122,8 @@
     ],
     "answer": 2,
     "explain": "object means \"Python objects\", which is what pandas falls back to for strings.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m10",
@@ -127,7 +136,8 @@
     ],
     "answer": 1,
     "explain": "One stray non-numeric value turns a whole numeric column into object, and nothing announces it.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m11",
@@ -140,7 +150,8 @@
     ],
     "answer": 1,
     "explain": "header=0 is the default. Pass header=None when the file has no header row.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m12",
@@ -153,7 +164,8 @@
     ],
     "answer": 1,
     "explain": "Shape says how much, dtypes says what kind, head says whether it lines up. Those three answer most load problems.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m13",
@@ -166,7 +178,8 @@
     ],
     "answer": 1,
     "explain": "Alignment is automatic, which is either exactly what you wanted or a silent source of NaN.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u4d-m14",
@@ -179,6 +192,301 @@
     ],
     "answer": 1,
     "explain": "Rows first, the same order as indexing.",
+    "kind": "mcq",
+    "retired": true
+  },
+  {
+    "id": "u4d-m15",
+    "prompt": "What does a Series have that a numpy array does not?",
+    "choices": [
+      "An index of labels",
+      "A dtype for its values",
+      "Elementwise maths",
+      "A length"
+    ],
+    "answer": 0,
+    "explain": "The labels travel with the values, so two Series line up by label rather than by position.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m16",
+    "prompt": "A DataFrame is best described as what?",
+    "choices": [
+      "A list of rows, one per record",
+      "A dictionary of columns sharing one index",
+      "A 2-D numpy array with names",
+      "A dictionary of rows keyed by index"
+    ],
+    "answer": 1,
+    "explain": "Each column is a Series, and they all share the same row index.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m17",
+    "prompt": "df[\"score\"] returns what?",
+    "choices": [
+      "A DataFrame with one column",
+      "A list",
+      "A Series",
+      "A numpy array"
+    ],
+    "answer": 2,
+    "explain": "One label in single brackets gives a Series. df[[\"score\"]] would give a one-column DataFrame.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m18",
+    "prompt": "What is the difference between .loc and .iloc?",
+    "choices": [
+      "loc is the faster of the two",
+      "loc is for rows, iloc is for columns",
+      "There is no difference between them",
+      "loc goes by label, iloc by position"
+    ],
+    "answer": 3,
+    "explain": "loc reads the index labels; iloc counts positions from 0.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m19",
+    "prompt": "df.loc[0:2] on a default index returns how many rows?",
+    "choices": [
+      "Three",
+      "Two",
+      "Zero",
+      "It raises"
+    ],
+    "answer": 0,
+    "explain": "Label slices include the end label, unlike Python slices.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m20",
+    "prompt": "How do you add a column holding score minus 10?",
+    "choices": [
+      "df.add(\"adj\", df[\"score\"] - 10)",
+      "df[\"adj\"] = df[\"score\"] - 10",
+      "df.append(\"adj\", df[\"score\"] - 10)",
+      "df.insert(df[\"score\"] - 10)"
+    ],
+    "answer": 1,
+    "explain": "Assigning to a new column label creates it, worked out for every row at once.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m21",
+    "prompt": "df.drop(columns=[\"a\"]) does what by default?",
+    "choices": [
+      "Removes the column in place",
+      "Raises if the column has gaps",
+      "Returns a new frame without it",
+      "Renames the column to a blank"
+    ],
+    "answer": 2,
+    "explain": "drop returns a new frame; assign it back if you want to keep the change.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m22",
+    "prompt": "A column of whole numbers with one missing value gets which dtype?",
+    "choices": [
+      "int64",
+      "object",
+      "bool",
+      "float64"
+    ],
+    "answer": 3,
+    "explain": "NaN is a float, so the column becomes float64.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m23",
+    "prompt": "A column holding text has which dtype in the pandas this course runs?",
+    "choices": [
+      "object",
+      "str",
+      "text",
+      "string64"
+    ],
+    "answer": 0,
+    "explain": "Text columns show as object in pandas 2, which is what the course runs.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m24",
+    "prompt": "Why check df.dtypes right after reading a file?",
+    "choices": [
+      "To count the rows in the file",
+      "A text column will not sum or sort as numbers",
+      "To see what the index is called",
+      "To find the duplicated rows"
+    ],
+    "answer": 1,
+    "explain": "A number column read as text looks fine in head() but gives wrong sums and sorts.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m25",
+    "prompt": "pd.read_csv(\"f.csv\") uses the first line as what, by default?",
+    "choices": [
+      "Data",
+      "The index",
+      "Column names",
+      "A comment"
+    ],
+    "answer": 2,
+    "explain": "header=0 is the default.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m26",
+    "prompt": "Which is the quickest way to see whether a load went as expected?",
+    "choices": [
+      "df.sum() on every column",
+      "df.sort_values() on the first column",
+      "df.describe() and nothing else",
+      "df.head() with df.shape and df.dtypes"
+    ],
+    "answer": 3,
+    "explain": "A few rows, the size and the types answer whether the file was read the way you meant.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m27",
+    "prompt": "Two Series with different indexes are added. What happens?",
+    "choices": [
+      "They line up by label, with NaN for gaps",
+      "They are added by position",
+      "pandas raises an error",
+      "The longer one is cut short"
+    ],
+    "answer": 0,
+    "explain": "Values pair up by index label, and a label in only one of them gives NaN.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m28",
+    "prompt": "df.shape returns what?",
+    "choices": [
+      "The number of rows",
+      "A (rows, columns) tuple",
+      "The column names",
+      "The dtypes"
+    ],
+    "answer": 1,
+    "explain": "shape is a tuple: rows first, then columns.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m29",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"Ada\", \"Bo\", \"Cy\"], \"score\": [90, 75, 82]})\nprint(df.shape)",
+    "choices": [
+      "(2, 3)",
+      "3",
+      "(3, 2)",
+      "6"
+    ],
+    "answer": 2,
+    "explain": "Three rows and two columns.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m30",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"Ada\", \"Bo\", \"Cy\"], \"score\": [90, 75, 82]})\nprint(df.loc[1, \"name\"])",
+    "choices": [
+      "Ada",
+      "75",
+      "Cy",
+      "Bo"
+    ],
+    "answer": 3,
+    "explain": "Row label 1 is the second row, and its name is Bo.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m31",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"score\": [90, 75, 82, 60]})\nprint(len(df.loc[0:1]), len(df.iloc[0:1]))",
+    "choices": [
+      "2 1",
+      "1 1",
+      "2 2",
+      "1 2"
+    ],
+    "answer": 0,
+    "explain": "loc includes the end label, so 0 and 1; iloc stops before position 1, so just 0.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m32",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ns1 = pd.Series([1, 2], index=[\"a\", \"b\"])\ns2 = pd.Series([10, 20], index=[\"b\", \"c\"])\nprint((s1 + s2).isna().sum())",
+    "choices": [
+      "0",
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 1,
+    "explain": "Only b is in both. a and c each have a gap, so two results are NaN.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m33",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"score\": [90, 75, 82]})\ndf[\"adj\"] = df[\"score\"] - 10\nprint(df[\"adj\"].tolist())",
+    "choices": [
+      "[90, 75, 82]",
+      "[-10, -10, -10]",
+      "[80, 65, 72]",
+      "It raises a KeyError"
+    ],
+    "answer": 2,
+    "explain": "The new column is worked out for every row at once.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m34",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"Ada\"], \"score\": [90], \"city\": [\"York\"]})\nprint(df.drop(columns=[\"score\"]).columns.tolist())",
+    "choices": [
+      "['name', 'score', 'city']",
+      "['score']",
+      "['city']",
+      "['name', 'city']"
+    ],
+    "answer": 3,
+    "explain": "drop returns a frame without score; the other columns keep their order.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m35",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ns = pd.Series([1, None, 3])\nprint(s.sum(), s.count())",
+    "choices": [
+      "4.0 2",
+      "4 3",
+      "nan 3",
+      "4.0 3"
+    ],
+    "answer": 0,
+    "explain": "sum skips the missing value, and count counts only the values that are there.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u4d-m36",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"Ada\", \"Bo\", \"Cy\"], \"score\": [90, 75, 82]})\nprint(df[df[\"score\"] > 80][\"name\"].tolist())",
+    "choices": [
+      "['Bo']",
+      "['Ada', 'Cy']",
+      "[90, 82]",
+      "['Ada', 'Bo', 'Cy']"
+    ],
+    "answer": 1,
+    "explain": "The mask keeps the rows scoring over 80, and the name column is pulled from them.",
     "kind": "mcq"
   }
 ]

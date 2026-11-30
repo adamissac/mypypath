@@ -30,13 +30,20 @@ for (let unit = 1; unit <= 10; unit++) {
   });
 }
 
-const referenceFor = (q) => {
-  const gen = (q.cases || []).find((c) => c.kind === 'generated');
-  return {
-    source: q.reference || (gen && gen.reference) || null,
-    entry: q.entry || (gen && gen.entry) || null,
-  };
-};
+/* Reference solutions live in tests/fixtures/unit-test-reference.py, one per
+   live problem, rather than in the public question files. Three Unit 1
+   problems used to carry theirs inside a {kind: "generated"} case, which the
+   grader could not run; those cases are concrete hidden ones now. */
+const REFERENCES = havePython
+  ? JSON.parse(execFileSync('python3', ['-c',
+    'import json, runpy; print(json.dumps(runpy.run_path("tests/fixtures/unit-test-reference.py")["S"]))'],
+  { encoding: 'utf8' }))
+  : {};
+
+const referenceFor = (q) => ({
+  source: q.retired ? null : (REFERENCES[q.id] || null),
+  entry: q.entry || null,
+});
 
 describe('the unit test papers exist and are shaped like papers', () => {
   it('covers all ten units', () => {

@@ -10,7 +10,8 @@
     ],
     "answer": 1,
     "explain": "axis=0 is the default. It lines columns up by name and stacks.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m02",
@@ -23,7 +24,8 @@
     ],
     "answer": 1,
     "explain": "Otherwise both frames keep their own 0,1,2 and .loc gets ambiguous.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m03",
@@ -36,7 +38,8 @@
     ],
     "answer": 1,
     "explain": "Or the index, if you ask for it — but the shared key is the usual case.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m04",
@@ -49,7 +52,8 @@
     ],
     "answer": 1,
     "explain": "Rows with no match get NaN in the columns that came from the right.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m05",
@@ -62,7 +66,8 @@
     ],
     "answer": 1,
     "explain": "Which is the thing worth checking rather than accepting, because the cause is often ids written differently on each side, not genuinely absent data.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m06",
@@ -75,7 +80,8 @@
     ],
     "answer": 1,
     "explain": "3 and \"3\" are different keys, and the merge succeeds with an empty result — the quietest failure in this unit.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m07",
@@ -88,7 +94,8 @@
     ],
     "answer": 1,
     "explain": "Two duplicates each side give four rows. This is how a join quietly inflates a total.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m08",
@@ -101,7 +108,8 @@
     ],
     "answer": 1,
     "explain": "It raises when the relationship you claimed is not the one in the data, instead of silently multiplying rows.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m09",
@@ -114,7 +122,8 @@
     ],
     "answer": 1,
     "explain": "Wide to long: the column headings become values in a variable column.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m10",
@@ -127,7 +136,8 @@
     ],
     "answer": 2,
     "explain": "50 rows times 12 months, one row per person per month.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m11",
@@ -140,7 +150,8 @@
     ],
     "answer": 1,
     "explain": "The inverse of melt, for when a person should be one row with a column per period.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m12",
@@ -153,7 +164,8 @@
     ],
     "answer": 1,
     "explain": "pivot_table with an aggfunc is the answer when duplicates are legitimate.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m13",
@@ -166,7 +178,8 @@
     ],
     "answer": 1,
     "explain": "A type mismatch makes the merge raise; ids written differently as text, such as stray spaces or lost leading zeros, make it silently match nothing.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u8d-m14",
@@ -179,6 +192,301 @@
     ],
     "answer": 1,
     "explain": "A join that changes the row count in a way you did not predict has told you something about the data.",
+    "kind": "mcq",
+    "retired": true
+  },
+  {
+    "id": "u8d-m15",
+    "prompt": "pd.concat([a, b]) does what by default?",
+    "choices": [
+      "Stacks the rows of the two frames",
+      "Joins the two on a shared key",
+      "Adds the matching columns together",
+      "Raises if the indexes differ"
+    ],
+    "answer": 0,
+    "explain": "concat puts b's rows under a's.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m16",
+    "prompt": "Concat leaves duplicate index labels. Which argument fixes that?",
+    "choices": [
+      "reset=True",
+      "ignore_index=True",
+      "drop_index=True",
+      "axis=1"
+    ],
+    "answer": 1,
+    "explain": "ignore_index numbers the stacked rows 0, 1, 2 afresh.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m17",
+    "prompt": "A merge brings two tables together on what?",
+    "choices": [
+      "Their row order",
+      "Their length",
+      "A column they share",
+      "The index only"
+    ],
+    "answer": 2,
+    "explain": "Rows pair up where the key column matches.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m18",
+    "prompt": "Which join keeps every row of the left table?",
+    "choices": [
+      "inner",
+      "right",
+      "outer",
+      "left"
+    ],
+    "answer": 3,
+    "explain": "A left join keeps every left row, with gaps where nothing matched.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m19",
+    "prompt": "An inner join returns fewer rows than either input. What does that mean?",
+    "choices": [
+      "Some keys found no match",
+      "There is a bug in pandas",
+      "The tables were sorted first",
+      "Duplicates were removed"
+    ],
+    "answer": 0,
+    "explain": "An inner join keeps only keys present on both sides.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m20",
+    "prompt": "A key column is int in one table and text in the other. What does merge do?",
+    "choices": [
+      "Converts both sides for you",
+      "Raises a ValueError naming the key",
+      "Joins with nothing matching",
+      "Matches only the first row"
+    ],
+    "answer": 1,
+    "explain": "pandas refuses to compare int and text keys. Convert both sides to one type, on copies, then merge.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m21",
+    "prompt": "Duplicate keys on both sides of a merge do what to the row count?",
+    "choices": [
+      "Leave it unchanged",
+      "Halve it, one of each pair dropped",
+      "Multiply it, every match with every match",
+      "Raise an error straight away"
+    ],
+    "answer": 2,
+    "explain": "Two left rows and three right rows for one key give six joined rows.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m22",
+    "prompt": "Which argument makes pandas check your merge assumption?",
+    "choices": [
+      "check=True",
+      "strict=True",
+      "assert_keys=True",
+      "validate=\"one_to_one\""
+    ],
+    "answer": 3,
+    "explain": "validate raises if the keys are not unique where you said they would be.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m23",
+    "prompt": "melt turns what into what?",
+    "choices": [
+      "A column per month into a month column",
+      "Long data back into wide data",
+      "Every row into a column",
+      "A merge into a join"
+    ],
+    "answer": 0,
+    "explain": "melt makes wide data long: one row per entity per month.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m24",
+    "prompt": "After melting a table with 12 month columns and 50 rows, how many rows?",
+    "choices": [
+      "50",
+      "600",
+      "62",
+      "12"
+    ],
+    "answer": 1,
+    "explain": "Every one of the 50 rows becomes 12 rows.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m25",
+    "prompt": "pivot is used for what?",
+    "choices": [
+      "Stacking two tables",
+      "Filtering the rows",
+      "Long back to wide",
+      "Sorting the rows"
+    ],
+    "answer": 2,
+    "explain": "pivot spreads a long table back to one row per entity.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m26",
+    "prompt": "pivot raises \"Index contains duplicate entries\". Why?",
+    "choices": [
+      "The file it came from is corrupt",
+      "pivot cannot spread numeric columns",
+      "The index has a missing label in it",
+      "Two rows share one index and column pair"
+    ],
+    "answer": 3,
+    "explain": "pivot needs one value per cell; pivot_table can aggregate the duplicates instead.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m27",
+    "prompt": "Before joining two files, which check is most worth doing?",
+    "choices": [
+      "Compare the key's dtype and values in each",
+      "Sort both tables by the key",
+      "Count the columns in each table",
+      "Reset both of the indexes"
+    ],
+    "answer": 0,
+    "explain": "Mismatched types or spellings are what make joins quietly lose rows.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m28",
+    "prompt": "After a join, the row count is what you should compare against what?",
+    "choices": [
+      "Nothing, it is always right",
+      "What the assumed relationship predicts",
+      "The number of columns joined",
+      "The size of the files on disk"
+    ],
+    "answer": 1,
+    "explain": "If you assumed one-to-one, the count should not grow.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m29",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\nleft = pd.DataFrame({\"id\": [1, 2, 3]})\nprint(pd.concat([left, left]).index.tolist())",
+    "choices": [
+      "[0, 1, 2, 3, 4, 5]",
+      "[1, 2, 3, 1, 2, 3]",
+      "[0, 1, 2, 0, 1, 2]",
+      "[0, 1, 2]"
+    ],
+    "answer": 2,
+    "explain": "concat keeps each frame's own labels, so they repeat.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m30",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\nleft = pd.DataFrame({\"id\": [1, 2, 3]})\nprint(pd.concat([left, left], ignore_index=True).index.tolist())",
+    "choices": [
+      "[0, 1, 2, 0, 1, 2]",
+      "[1, 2, 3, 4, 5, 6]",
+      "[0, 1, 2]",
+      "[0, 1, 2, 3, 4, 5]"
+    ],
+    "answer": 3,
+    "explain": "ignore_index numbers the stacked rows afresh.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m31",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\nleft = pd.DataFrame({\"id\": [1, 2, 3]})\nright = pd.DataFrame({\"id\": [1, 1, 2], \"v\": [9, 8, 7]})\nprint(len(left.merge(right, on=\"id\")))",
+    "choices": [
+      "3",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "explain": "id 1 matches twice and id 2 once; id 3 has no match in an inner join.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m32",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\nleft = pd.DataFrame({\"id\": [1, 2, 3]})\nright = pd.DataFrame({\"id\": [1, 1, 2], \"v\": [9, 8, 7]})\njoined = left.merge(right, on=\"id\", how=\"left\")\nprint(len(joined), joined[\"v\"].isna().sum())",
+    "choices": [
+      "3 1",
+      "4 1",
+      "4 0",
+      "3 0"
+    ],
+    "answer": 1,
+    "explain": "The left join keeps id 3 with a gap, and id 1 still pairs twice: four rows, one missing v.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m33",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\nwide = pd.DataFrame({\"name\": [\"a\", \"b\"], \"jan\": [1, 2], \"feb\": [3, 4]})\nlong = wide.melt(id_vars=\"name\", var_name=\"month\", value_name=\"n\")\nprint(long.shape)",
+    "choices": [
+      "(2, 3)",
+      "(4, 2)",
+      "(4, 3)",
+      "(6, 3)"
+    ],
+    "answer": 2,
+    "explain": "Two names times two months is four rows, with name, month and n as columns.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m34",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\nlong = pd.DataFrame({\"name\": [\"a\", \"a\", \"b\", \"b\"], \"month\": [\"jan\", \"feb\", \"jan\", \"feb\"], \"n\": [1, 3, 2, 4]})\nwide = long.pivot(index=\"name\", columns=\"month\", values=\"n\")\nprint(wide.shape)",
+    "choices": [
+      "(4, 2)",
+      "(2, 4)",
+      "(4, 3)",
+      "(2, 2)"
+    ],
+    "answer": 3,
+    "explain": "One row per name and one column per month.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m35",
+    "prompt": "What happens when this program runs?",
+    "code": "import pandas as pd\na = pd.DataFrame({\"id\": [1, 2]})\nb = pd.DataFrame({\"id\": [\"1\", \"2\"], \"v\": [9, 8]})\nprint(len(a.merge(b, on=\"id\")))",
+    "choices": [
+      "It raises a ValueError about the key types",
+      "It prints 0, because no key matches",
+      "It prints 2, because pandas converts the keys",
+      "It prints 4, one row per pairing"
+    ],
+    "answer": 0,
+    "explain": "pandas will not compare an int key with a text key, and says so.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u8d-m36",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\nleft = pd.DataFrame({\"id\": [1, 2], \"x\": [5, 6]})\nright = pd.DataFrame({\"id\": [2, 3], \"y\": [7, 8]})\nprint(len(left.merge(right, on=\"id\", how=\"outer\")))",
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 1,
+    "explain": "An outer join keeps every key from both sides: 1, 2 and 3.",
     "kind": "mcq"
   }
 ]

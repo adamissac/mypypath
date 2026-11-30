@@ -65,7 +65,8 @@
     ],
     "answer": 2,
     "explain": "The first read moves the position to the end of the file, so a second read finds nothing and returns an empty string.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7-m06",
@@ -79,7 +80,8 @@
     ],
     "answer": 3,
     "explain": "readline returns one line at a time and includes the newline character at the end of each.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7-m07",
@@ -516,7 +518,8 @@
     ],
     "answer": 2,
     "explain": "strip removes whitespace, including the newline, from both ends but leaves the space in the middle alone.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7-m39",
@@ -678,6 +681,48 @@
     ],
     "answer": 2,
     "explain": "Validate first, use with so the file is always closed, and catch the specific errors that this operation can realistically raise.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7-m51",
+    "prompt": "The file d2.txt holds some text. What does this print?",
+    "code": "with open(\"d2.txt\", \"r\") as f:\n    content = f.read()\n    rest = f.read()\nprint(len(rest))",
+    "choices": [
+      "The length of the whole file again",
+      "None",
+      "0",
+      "It raises a ValueError because the file was already read"
+    ],
+    "answer": 2,
+    "explain": "The first read() leaves the file's position at the end, so the second read() finds nothing and returns an empty string of length 0.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7-m52",
+    "prompt": "The file d3.txt holds the lines first and second. What does this print?",
+    "code": "with open(\"d3.txt\", \"r\") as f:\n    a = f.readline()\nprint(len(a))",
+    "choices": [
+      "5",
+      "6",
+      "12",
+      "0"
+    ],
+    "answer": 1,
+    "explain": "readline keeps the newline at the end of the line, so a is \"first\\n\": five letters plus the newline is 6.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7-m53",
+    "prompt": "What does this program print?",
+    "code": "line = \"  Hello World \\n\"\nprint(\"[\" + line.strip() + \"]\")",
+    "choices": [
+      "[  Hello World ]",
+      "[HelloWorld]",
+      "[Hello World]",
+      "[Hello World ]"
+    ],
+    "answer": 2,
+    "explain": "strip removes spaces and the newline from both ends only, so the space between the words stays.",
     "kind": "mcq"
   }
 ]

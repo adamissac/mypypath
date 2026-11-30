@@ -10,7 +10,8 @@
     ],
     "answer": 0,
     "explain": "sep is the usual spelling in read_csv; delimiter is accepted as an alias.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m02",
@@ -23,7 +24,8 @@
     ],
     "answer": 1,
     "explain": "Naming them at load makes them NaN immediately, so the counts you take next are right.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m03",
@@ -36,7 +38,8 @@
     ],
     "answer": 1,
     "explain": "Less memory and a shorter table to read, and the columns you did not ask for cannot surprise you later.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m04",
@@ -49,7 +52,8 @@
     ],
     "answer": 1,
     "explain": "A list of records is a table waiting to happen; the union of the keys becomes the columns.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m05",
@@ -62,7 +66,8 @@
     ],
     "answer": 2,
     "explain": "The column exists because other records have it, and this row simply has no value for it.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m06",
@@ -75,7 +80,8 @@
     ],
     "answer": 1,
     "explain": "Pass index=False when the index is just 0,1,2 and carries nothing.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m07",
@@ -88,7 +94,8 @@
     ],
     "answer": 1,
     "explain": "If the index is the label for the row, dropping it loses information.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m08",
@@ -101,7 +108,8 @@
     ],
     "answer": 3,
     "explain": "A mean is a result, not a check. The fourth question is whether the values are in a plausible range.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m09",
@@ -114,7 +122,8 @@
     ],
     "answer": 1,
     "explain": "Which makes it the fastest way to spot both a text column that should be numeric and a column full of holes.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m10",
@@ -127,7 +136,8 @@
     ],
     "answer": 1,
     "explain": "isna gives a boolean frame; summing a boolean column counts the Trues.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m11",
@@ -140,7 +150,8 @@
     ],
     "answer": 1,
     "explain": "One \"n/a\" or a stray space is enough. Find it with to_numeric(errors=\"coerce\") and look at what became NaN.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m12",
@@ -153,7 +164,8 @@
     ],
     "answer": 1,
     "explain": "Doing it at load is cheaper and less error-prone than converting afterwards.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m13",
@@ -166,7 +178,8 @@
     ],
     "answer": 3,
     "explain": "Each cuts the work a different way, and they combine.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5d-m14",
@@ -179,6 +192,301 @@
     ],
     "answer": 1,
     "explain": "A misread file usually still loads. The shape is the first thing that shows it did not load as you meant.",
+    "kind": "mcq",
+    "retired": true
+  },
+  {
+    "id": "u5d-m15",
+    "prompt": "A file separates fields with semicolons. Which argument do you reach for?",
+    "choices": [
+      "split=\";\"",
+      "sep=\";\"",
+      "quotechar=\";\"",
+      "header=\";\""
+    ],
+    "answer": 1,
+    "explain": "sep (also spelled delimiter) tells read_csv what separates the fields.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m16",
+    "prompt": "A file writes missing values as \"N/A\" and \"-\". How do you tell pandas?",
+    "choices": [
+      "Replace them by hand after loading",
+      "missing=[\"N/A\", \"-\"]",
+      "na_values=[\"N/A\", \"-\"]",
+      "Nothing, pandas spots every marker"
+    ],
+    "answer": 2,
+    "explain": "na_values lists extra strings to read as missing. pandas knows some markers, but not every file's own.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m17",
+    "prompt": "Why pass usecols when reading a wide file?",
+    "choices": [
+      "read_csv needs it for wide files",
+      "It sorts the columns as they load",
+      "It fixes each column's dtype",
+      "You only carry the columns you use"
+    ],
+    "answer": 3,
+    "explain": "Leaving unused columns behind saves memory and keeps the frame readable.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m18",
+    "prompt": "pd.DataFrame(records) where records is a list of dicts does what?",
+    "choices": [
+      "One row per dict, keys as columns",
+      "Raises unless every dict matches",
+      "One column per dict in the list",
+      "Builds a Series, not a frame"
+    ],
+    "answer": 0,
+    "explain": "Each dictionary is a row, and the union of the keys gives the columns.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m19",
+    "prompt": "A record is missing a key the others have. What appears in that cell?",
+    "choices": [
+      "0",
+      "NaN",
+      "An empty string",
+      "It raises"
+    ],
+    "answer": 1,
+    "explain": "A missing key becomes a missing value.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m20",
+    "prompt": "df.to_csv(\"out.csv\") writes an extra first column. Why?",
+    "choices": [
+      "It is a bug in pandas",
+      "The header is written twice",
+      "The index is written by default",
+      "The encoding adds it"
+    ],
+    "answer": 2,
+    "explain": "Pass index=False unless the index means something.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m21",
+    "prompt": "When SHOULD you write the index out?",
+    "choices": [
+      "Never, it is always noise",
+      "Always, so nothing is lost",
+      "Only when writing JSON",
+      "When it holds a date or an id"
+    ],
+    "answer": 3,
+    "explain": "A meaningful index belongs in the file; a row number does not.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m22",
+    "prompt": "Which is NOT one of the four questions to ask a table you just loaded?",
+    "choices": [
+      "What is each column's mean?",
+      "How many rows and columns?",
+      "What type is each column?",
+      "How many missing values?"
+    ],
+    "answer": 0,
+    "explain": "Shape, types, missing values and a look at the values come first; summaries come after the checks.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m23",
+    "prompt": "df.info() tells you which two things at once?",
+    "choices": [
+      "Mean and standard deviation",
+      "Dtypes and non-null counts",
+      "The first and last rows",
+      "The index only"
+    ],
+    "answer": 1,
+    "explain": "info lists each column with its dtype and how many values are present.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m24",
+    "prompt": "df.isna().sum() returns what?",
+    "choices": [
+      "A single total for the frame",
+      "The rows that contain a NaN",
+      "The missing count for each column",
+      "True or False for the frame"
+    ],
+    "answer": 2,
+    "explain": "isna marks each cell, and sum adds the Trues down each column.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m25",
+    "prompt": "A numeric column arrives as object after a load. What is the usual cause?",
+    "choices": [
+      "There are too many rows",
+      "The file was really JSON",
+      "The index is the wrong one",
+      "A value pandas could not read as a number"
+    ],
+    "answer": 3,
+    "explain": "One stray \"n/a\" or \"12kg\" makes the whole column text.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m26",
+    "prompt": "parse_dates=[\"when\"] at read time does what?",
+    "choices": [
+      "Reads that column as datetimes",
+      "Sorts the rows by that date",
+      "Drops rows with invalid dates",
+      "Makes that column the index"
+    ],
+    "answer": 0,
+    "explain": "The column is parsed into datetimes instead of being left as text.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m27",
+    "prompt": "Reading a 2 GB file when you only need a sample — which argument helps?",
+    "choices": [
+      "nrows",
+      "usecols",
+      "skiprows",
+      "All of these"
+    ],
+    "answer": 3,
+    "explain": "Each cuts what is read: fewer rows, fewer columns, or skipping rows.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m28",
+    "prompt": "Why check the row count against the file itself?",
+    "choices": [
+      "It is never really needed",
+      "It is how you find duplicates",
+      "A wrong separator can give the wrong shape",
+      "pandas needs it to set the index"
+    ],
+    "answer": 2,
+    "explain": "A file read with the wrong separator loads without error as one wide column.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m29",
+    "prompt": "What does this program print?",
+    "code": "import io\nimport pandas as pd\ntext = \"name;score\\nAda;90\\nBo;75\\n\"\ndf = pd.read_csv(io.StringIO(text), sep=\";\")\nprint(df.shape)",
+    "choices": [
+      "(2, 1)",
+      "(3, 2)",
+      "(1, 2)",
+      "(2, 2)"
+    ],
+    "answer": 3,
+    "explain": "With the right separator there are two rows and two columns; the header is not a row.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m30",
+    "prompt": "What does this program print?",
+    "code": "import io\nimport pandas as pd\ntext = \"name;score\\nAda;90\\nBo;75\\n\"\ndf = pd.read_csv(io.StringIO(text))\nprint(df.shape)",
+    "choices": [
+      "(2, 1)",
+      "(2, 2)",
+      "(3, 1)",
+      "It raises a ParserError"
+    ],
+    "answer": 0,
+    "explain": "With the default comma separator each line is one field, so there is a single column.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m31",
+    "prompt": "What does this program print?",
+    "code": "import io\nimport pandas as pd\ntext = \"name,score\\nAda,-\\nBo,75\\n\"\ndf = pd.read_csv(io.StringIO(text), na_values=[\"-\"])\nprint(df[\"score\"].isna().sum())",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "It raises a ValueError"
+    ],
+    "answer": 1,
+    "explain": "The dash is listed as a missing marker, so Ada's score is read as missing.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m32",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\nrecords = [{\"a\": 1, \"b\": 2}, {\"a\": 3}]\ndf = pd.DataFrame(records)\nprint(df.isna().sum().tolist())",
+    "choices": [
+      "[1, 0]",
+      "[0, 0]",
+      "[0, 1]",
+      "1"
+    ],
+    "answer": 2,
+    "explain": "The second record has no b, so column b has one missing value.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m33",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"a\": [1, 2]})\nprint(df.to_csv().splitlines()[0])",
+    "choices": [
+      "a",
+      "0,a",
+      "index,a",
+      ",a"
+    ],
+    "answer": 3,
+    "explain": "The index is written as an unnamed first column, so the header starts with a comma.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m34",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"a\": [1, 2]})\nprint(df.to_csv(index=False).splitlines()[0])",
+    "choices": [
+      "a",
+      ",a",
+      "0,a",
+      "1"
+    ],
+    "answer": 0,
+    "explain": "With index=False only the column itself is written.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m35",
+    "prompt": "What does this program print?",
+    "code": "import io\nimport pandas as pd\ntext = \"name,score\\nAda,90\\nBo,75\\nCy,60\\n\"\ndf = pd.read_csv(io.StringIO(text), nrows=2)\nprint(len(df))",
+    "choices": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "answer": 1,
+    "explain": "nrows counts data rows, not the header.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5d-m36",
+    "prompt": "What does this program print?",
+    "code": "import io\nimport pandas as pd\ntext = \"name,score,city\\nAda,90,York\\n\"\ndf = pd.read_csv(io.StringIO(text), usecols=[\"score\"])\nprint(df.columns.tolist())",
+    "choices": [
+      "['name', 'score', 'city']",
+      "['name', 'city']",
+      "['score']",
+      "score"
+    ],
+    "answer": 2,
+    "explain": "usecols keeps only the columns listed.",
     "kind": "mcq"
   }
 ]

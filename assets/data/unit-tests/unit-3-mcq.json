@@ -70,10 +70,10 @@
     "id": "u3-m06",
     "prompt": "What does a return statement do?",
     "choices": [
-      "It prints a value to the screen.",
+      "It prints a value to the screen and then carries on with the next line.",
       "It sends a value back to the code that called the function and ends the function.",
-      "It restarts the function from the first line.",
-      "It stores a value in a global variable."
+      "It restarts the function from the first line with the value it is given.",
+      "It stores a value in a global variable so other functions can read it."
     ],
     "answer": 1,
     "explain": "return hands a value back to the caller and exits the function straight away.",
@@ -316,10 +316,10 @@
     "id": "u3-m24",
     "prompt": "What does the global keyword do inside a function?",
     "choices": [
-      "It makes a local variable visible to every other function.",
-      "It creates a new variable that all functions share.",
+      "It makes a local variable visible to every other function in the program.",
+      "It creates a brand new variable that every function shares from then on.",
       "It tells Python that assignments to that name should change the global variable rather than make a local one.",
-      "It stops any other function from changing the variable."
+      "It locks the variable so no other function is allowed to change it."
     ],
     "answer": 2,
     "explain": "Without global, assigning to a name inside a function creates a separate local variable.",
@@ -439,10 +439,10 @@
     "id": "u3-m33",
     "prompt": "What is the difference between a docstring and a comment?",
     "choices": [
-      "A docstring must be one line, while a comment can be many.",
-      "A comment is ignored by Python, while a docstring stops the program.",
+      "A docstring must fit on one line, while a comment can run over many lines.",
+      "A comment is ignored by Python, while a docstring is run as code when the function is called.",
       "A comment explains a piece of logic, while a docstring documents what a function does and can be read with help().",
-      "There is no difference apart from the symbols used to write them."
+      "There is no difference apart from the symbols used to write each of them."
     ],
     "answer": 2,
     "explain": "Comments written with # are only for readers of the source, while a docstring is stored by Python and shown by help().",
@@ -453,9 +453,9 @@
     "prompt": "What happens when this code runs?",
     "code": "def greet(name):\n    print(\"Hello, \" + name)\n\ngreet()",
     "choices": [
-      "It prints Hello, ",
-      "It prints Hello, name",
-      "It prints nothing and finishes normally",
+      "It prints Hello, with nothing after it, because name is left empty",
+      "It prints Hello, name, because the parameter's own name is used",
+      "It prints nothing, because the function needs an argument to do anything",
       "Python raises a TypeError because a required argument is missing"
     ],
     "answer": 3,
@@ -467,10 +467,10 @@
     "prompt": "What happens when this code runs?",
     "code": "def introduce(name, age):\n    print(name + \" is \" + str(age))\n\nintroduce(36, \"Ada\")",
     "choices": [
-      "It prints 36 is Ada",
+      "It prints 36 is Ada, because the arguments are used in the order given",
       "Python raises a TypeError because a number is used where text is expected",
-      "It prints Ada is 36",
-      "It prints nothing and finishes normally"
+      "It prints Ada is 36, because Python matches each value to the right parameter",
+      "It prints nothing, because the arguments are the wrong way round"
     ],
     "answer": 1,
     "explain": "Arguments are matched by position, so name receives 36 and joining a number to a string with + fails.",
@@ -535,10 +535,10 @@
     "prompt": "What happens when this code runs?",
     "code": "greet()\n\ndef greet():\n    print(\"Hi\")",
     "choices": [
-      "It prints Hi",
+      "It prints Hi, because Python reads the whole file before running it",
       "Python raises a NameError because greet has not been defined yet",
-      "It prints nothing and finishes normally",
-      "It prints Hi twice"
+      "It prints nothing, because the call comes before the definition",
+      "It prints Hi twice, once for the call and once for the definition"
     ],
     "answer": 1,
     "explain": "Python runs the file top to bottom, so a function must be defined before the line that calls it.",
@@ -563,9 +563,9 @@
     "prompt": "Why is returning a value usually better than printing it inside a function?",
     "choices": [
       "A returned value can be stored and used elsewhere, while printed output cannot.",
-      "Printing is slower than returning.",
-      "A function is only allowed one print statement.",
-      "Printing changes the type of the value."
+      "Printing is much slower than returning, so returning keeps programs fast.",
+      "A function is only allowed to contain one print statement in total.",
+      "Printing changes the value into a string, while returning keeps its type."
     ],
     "answer": 0,
     "explain": "print only puts text on the screen, whereas a returned value can be assigned, calculated with, or passed to another function.",
@@ -616,10 +616,10 @@
     "id": "u3-m46",
     "prompt": "A function defined inside another function is used to double a value using the outer function's parameter. What is this ability called?",
     "choices": [
-      "Recursion",
+      "Recursion, because the inner function is called from inside another function.",
       "A closure, because the inner function keeps access to the outer function's variables.",
-      "Inheritance",
-      "Overloading"
+      "Inheritance, because the inner function inherits the outer function's parameters.",
+      "Overloading, because the same name is used for two different functions."
     ],
     "answer": 1,
     "explain": "The inner function closes over the outer function's variables, so it can still read them when it is called later.",

@@ -154,10 +154,10 @@
     "prompt": "The file people.csv holds the header name,age and then the row Ada,36. What happens?",
     "code": "import csv\n\nwith open(\"people.csv\", \"r\") as f:\n    reader = csv.reader(f)\n    header = next(reader)\n    row = next(reader)\n\nprint(row[1] + 1)",
     "choices": [
-      "It prints 37",
+      "It prints 37, because csv converts numbers in each row for you",
       "It raises a TypeError, because row[1] is the string \"36\"",
-      "It prints 361",
-      "It raises an IndexError"
+      "It prints 361, because the 1 is added onto the end of the text",
+      "It raises an IndexError, because the row only has one item in it"
     ],
     "answer": 1,
     "explain": "csv.reader gives every field back as a string, so you must call int() before doing arithmetic.",
@@ -182,9 +182,9 @@
     "prompt": "What is an API?",
     "choices": [
       "A defined way for one program to request data or actions from another",
-      "A file format for storing data on disk",
-      "A Python module for drawing charts",
-      "A program that checks your code for errors"
+      "A file format for storing structured data on disk between runs",
+      "A Python module from the standard library for drawing charts",
+      "A program that reads your code and checks it for errors"
     ],
     "answer": 0,
     "explain": "You send a request to the address the API documents and it sends structured data back, usually as JSON.",
@@ -537,9 +537,9 @@
     "prompt": "Why use a set rather than a list to check whether a value has been seen before?",
     "choices": [
       "Checking membership in a set is roughly constant time, while a list has to scan its items",
-      "A set can hold more items than a list",
-      "A set keeps the items in the order they were added",
-      "A list cannot be searched with the in keyword"
+      "A set can hold many more items than a list before it runs out of memory",
+      "A set keeps its items in the order they were added, so it is easier to search",
+      "A list cannot be searched with the in keyword, so a loop would be needed instead"
     ],
     "answer": 0,
     "explain": "That single change turns a nested scan of O(n squared) into a single pass of O(n).",
@@ -602,10 +602,10 @@
     "id": "u9-m45",
     "prompt": "What makes a library external rather than built in?",
     "choices": [
-      "It can only be used inside a function",
-      "It is written in a language other than Python",
+      "It can only be used from inside a function, never at the top of a file",
+      "It is written in a language other than Python, such as C or Java",
       "It does not ship with Python, so it has to be installed before you can import it",
-      "It has to be imported with an alias"
+      "It has to be imported with an alias, such as import numpy as np"
     ],
     "answer": 2,
     "explain": "math, random and datetime come with Python. requests, matplotlib and pandas have to be installed first.",
@@ -629,9 +629,9 @@
     "id": "u9-m47",
     "prompt": "What does automating a task with Python mean?",
     "choices": [
-      "Writing code that repairs its own bugs",
-      "Running a program without ever importing anything",
-      "Letting Python decide which program to run next",
+      "Writing code that finds and repairs its own bugs while it is running",
+      "Running a program on a schedule without ever importing any modules",
+      "Letting Python decide by itself which program it should run next",
       "Writing a script that performs a repetitive job for you, the same way every time"
     ],
     "answer": 3,

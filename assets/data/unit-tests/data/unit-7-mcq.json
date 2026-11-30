@@ -10,7 +10,8 @@
     ],
     "answer": 1,
     "explain": "Split the table by key, apply a summary to each piece, combine the answers back into one result.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m02",
@@ -23,7 +24,8 @@
     ],
     "answer": 1,
     "explain": "Nothing happens until you name the summary. That is why printing it is unhelpful.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m03",
@@ -36,7 +38,8 @@
     ],
     "answer": 1,
     "explain": "So a group of 10 rows with 3 missing scores gives size 10 and count 7.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m04",
@@ -49,7 +52,8 @@
     ],
     "answer": 1,
     "explain": "One value per group, labelled by the group key.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m05",
@@ -62,7 +66,8 @@
     ],
     "answer": 1,
     "explain": "Named aggregation gives you the columns you want with the names you want, in one pass.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m06",
@@ -75,7 +80,8 @@
     ],
     "answer": 1,
     "explain": "Use reset_index() to turn those levels back into ordinary columns.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m07",
@@ -88,7 +94,8 @@
     ],
     "answer": 1,
     "explain": "Which is what makes transform the way to put a group mean beside every row.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m08",
@@ -101,7 +108,8 @@
     ],
     "answer": 1,
     "explain": "transform broadcasts the group answer back to the shape of the original frame, so the subtraction lines up.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m09",
@@ -114,7 +122,8 @@
     ],
     "answer": 1,
     "explain": "Same computation as a two-key group-by, arranged with one key down and the other across.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m10",
@@ -127,7 +136,8 @@
     ],
     "answer": 1,
     "explain": "Which surprises people expecting a count. Name it when you mean something else.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m11",
@@ -140,7 +150,8 @@
     ],
     "answer": 1,
     "explain": "dropna=False keeps them. Otherwise rows disappear from your totals without a word.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m12",
@@ -153,7 +164,8 @@
     ],
     "answer": 1,
     "explain": "as_index=False or reset_index() puts it back as a column when you want a plain table.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m13",
@@ -166,7 +178,8 @@
     ],
     "answer": 1,
     "explain": "The group with the striking average is very often the group with three rows in it.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u7d-m14",
@@ -179,6 +192,301 @@
     ],
     "answer": 1,
     "explain": "Passing a dict asks for a frame; the bracketed-column form gives a Series.",
+    "kind": "mcq",
+    "retired": true
+  },
+  {
+    "id": "u7d-m15",
+    "prompt": "Name the three steps of a group-by.",
+    "choices": [
+      "Sort, filter, count",
+      "Load, clean, report",
+      "Index, slice, sum",
+      "Split, apply, combine"
+    ],
+    "answer": 3,
+    "explain": "Split the rows by key, apply a summary to each group, combine the results into one table.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m16",
+    "prompt": "df.groupby(\"city\") on its own returns what?",
+    "choices": [
+      "A grouped object, nothing worked out yet",
+      "A DataFrame of the groups",
+      "A Series of the group counts",
+      "A list of smaller frames"
+    ],
+    "answer": 0,
+    "explain": "Nothing is computed until you ask for a summary such as mean or size.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m17",
+    "prompt": "What is the difference between size() and count() on a group?",
+    "choices": [
+      "There is no difference",
+      "size counts rows; count counts non-missing values",
+      "count is the faster of the two",
+      "size only works on number columns"
+    ],
+    "answer": 1,
+    "explain": "A missing score still counts towards size but not towards count.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m18",
+    "prompt": "df.groupby(\"city\")[\"score\"].mean() returns what?",
+    "choices": [
+      "A DataFrame",
+      "A single number",
+      "A Series indexed by city",
+      "A list"
+    ],
+    "answer": 2,
+    "explain": "One mean per city, with the cities as the index.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m19",
+    "prompt": "How do you get both the mean and the max per group, with your own names?",
+    "choices": [
+      "Two separate group-bys, then merge",
+      ".apply(mean, max) on the groups",
+      ".describe() and pick the two rows",
+      ".agg(avg=(\"score\", \"mean\"), top=(\"score\", \"max\"))"
+    ],
+    "answer": 3,
+    "explain": "Named aggregation gives each summary the column name you choose.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m20",
+    "prompt": "Grouping by two keys gives you what?",
+    "choices": [
+      "A row per combination, two-level index",
+      "Two separate tables",
+      "An error unless you sort first",
+      "Groups for the first key only"
+    ],
+    "answer": 0,
+    "explain": "Each combination of the two keys is a group, and both keys form the index.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m21",
+    "prompt": "transform differs from agg how?",
+    "choices": [
+      "transform is a faster form of agg",
+      "transform gives a value per row; agg per group",
+      "transform only works on text columns",
+      "agg gives a value per row; transform per group"
+    ],
+    "answer": 1,
+    "explain": "transform repeats each group's result on every row of the group, so it lines up with the original frame.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m22",
+    "prompt": "To compute each row's score minus its city's mean, you use what?",
+    "choices": [
+      "agg",
+      "apply(axis=1)",
+      "transform",
+      "merge"
+    ],
+    "answer": 2,
+    "explain": "transform gives the city mean on every row, ready to subtract.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m23",
+    "prompt": "A pivot table is best described as what?",
+    "choices": [
+      "A table sorted on two columns",
+      "A merge of two tables on a key",
+      "A filter on rows and columns",
+      "A grouped summary laid out as a grid"
+    ],
+    "answer": 3,
+    "explain": "One key down the side, one across the top, a summary in each cell.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m24",
+    "prompt": "In pivot_table, what does aggfunc default to?",
+    "choices": [
+      "mean",
+      "sum",
+      "count",
+      "first"
+    ],
+    "answer": 0,
+    "explain": "pivot_table averages unless told otherwise.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m25",
+    "prompt": "A group-by key column containing NaN does what by default?",
+    "choices": [
+      "Forms a group of its own",
+      "Leaves those rows out",
+      "Raises an error",
+      "Is filled with 0"
+    ],
+    "answer": 1,
+    "explain": "Rows with a missing key are dropped from the result unless you pass dropna=False.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m26",
+    "prompt": "After groupby(...).mean(), the group key is where?",
+    "choices": [
+      "A column",
+      "Dropped",
+      "The index",
+      "Duplicated"
+    ],
+    "answer": 2,
+    "explain": "The keys become the index; reset_index() moves them back into a column.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m27",
+    "prompt": "Why is the count worth reporting next to a group mean?",
+    "choices": [
+      "It is not worth reporting",
+      "It puts the groups in order",
+      "It removes the NaN values",
+      "A mean of 2 rows is not one of 2,000"
+    ],
+    "answer": 3,
+    "explain": "The count tells the reader how much each mean rests on.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m28",
+    "prompt": "df.groupby(\"city\").agg({\"score\": \"mean\"}) returns what shape?",
+    "choices": [
+      "A DataFrame with one column",
+      "A Series",
+      "A single number",
+      "A list of tuples"
+    ],
+    "answer": 0,
+    "explain": "Passing a dictionary to agg always gives a DataFrame.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m29",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"A\", \"A\", \"B\", \"B\"], \"score\": [10, 20, 30, 50]})\nprint(df.groupby(\"city\")[\"score\"].mean().to_dict())",
+    "choices": [
+      "{'A': 30, 'B': 80}",
+      "{'A': 15.0, 'B': 40.0}",
+      "{'A': 2, 'B': 2}",
+      "27.5"
+    ],
+    "answer": 1,
+    "explain": "A averages 10 and 20; B averages 30 and 50.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m30",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"A\", \"A\", \"B\", \"B\", \"B\"], \"score\": [10, 20, 30, 40, None]})\nprint(df.groupby(\"city\").size().to_dict(), df.groupby(\"city\")[\"score\"].count().to_dict())",
+    "choices": [
+      "{'A': 2, 'B': 2} {'A': 2, 'B': 3}",
+      "{'A': 2, 'B': 3} {'A': 2, 'B': 3}",
+      "{'A': 2, 'B': 3} {'A': 2, 'B': 2}",
+      "{'A': 2, 'B': 2} {'A': 2, 'B': 2}"
+    ],
+    "answer": 2,
+    "explain": "size counts B's three rows; count skips the missing score.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m31",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"A\", \"A\", \"B\"], \"score\": [10, 20, 30]})\nprint(df.groupby(\"city\")[\"score\"].transform(\"mean\").tolist())",
+    "choices": [
+      "[15.0, 30.0]",
+      "[10, 20, 30]",
+      "[20.0, 20.0, 20.0]",
+      "[15.0, 15.0, 30.0]"
+    ],
+    "answer": 3,
+    "explain": "transform puts each group's mean on every row of that group.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m32",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"A\", \"A\", \"B\"], \"score\": [10, 20, 30]})\nsummary = df.groupby(\"city\")[\"score\"].agg([\"mean\", \"max\"])\nprint(summary.shape)",
+    "choices": [
+      "(2, 2)",
+      "(3, 2)",
+      "(2, 1)",
+      "(1, 2)"
+    ],
+    "answer": 0,
+    "explain": "Two cities as rows, two summaries as columns.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m33",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"A\", \"A\", \"B\"], \"year\": [1, 2, 1], \"n\": [5, 6, 7]})\ntotals = df.groupby([\"city\", \"year\"])[\"n\"].sum()\nprint(len(totals), totals.loc[(\"A\", 2)])",
+    "choices": [
+      "2 11",
+      "3 6",
+      "3 11",
+      "2 6"
+    ],
+    "answer": 1,
+    "explain": "Each city-year pair is its own group, so there are three, and A in year 2 holds 6.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m34",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"A\", \"A\", \"B\"], \"year\": [1, 2, 1], \"n\": [5, 6, 7]})\ngrid = df.pivot_table(index=\"city\", columns=\"year\", values=\"n\", aggfunc=\"sum\")\nprint(grid.shape)",
+    "choices": [
+      "(3, 3)",
+      "(2, 3)",
+      "(2, 2)",
+      "(3, 2)"
+    ],
+    "answer": 2,
+    "explain": "Two cities down the side and two years across the top.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m35",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"B\", \"A\", \"B\"], \"score\": [10, 20, 30]})\nmeans = df.groupby(\"city\")[\"score\"].mean()\nprint(means.index.tolist())",
+    "choices": [
+      "['B', 'A']",
+      "['B', 'A', 'B']",
+      "[0, 1]",
+      "['A', 'B']"
+    ],
+    "answer": 3,
+    "explain": "The cities become the index, sorted by default.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u7d-m36",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"A\", None, \"A\"], \"n\": [1, 2, 3]})\nprint(df.groupby(\"city\")[\"n\"].sum().to_dict())",
+    "choices": [
+      "{'A': 4}",
+      "{'A': 4, None: 2}",
+      "{'A': 6}",
+      "{'A': 1, 'A': 3}"
+    ],
+    "answer": 0,
+    "explain": "The row with a missing city is left out of the groups by default.",
     "kind": "mcq"
   }
 ]

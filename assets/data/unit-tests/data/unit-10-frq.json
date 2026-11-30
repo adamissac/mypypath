@@ -38,7 +38,212 @@
           ]
         ],
         "expect": "Z leads on 1.0 across 1 rows"
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "P",
+              "score": 70
+            },
+            {
+              "city": "Q",
+              "score": 71
+            },
+            {
+              "city": "Q",
+              "score": 72
+            }
+          ]
+        ],
+        "expect": "Q leads on 71.5 across 2 rows",
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "M",
+              "score": 33.33
+            },
+            {
+              "city": "M",
+              "score": 33.34
+            }
+          ]
+        ],
+        "expect": "M leads on 33.3 across 2 rows",
+        "hidden": true
       }
+    ]
+  },
+  {
+    "id": "u10d-f2",
+    "title": "A mean with its count",
+    "prompt": "Write a function named mean_label that takes a list of numbers and returns a string of the form \"<mean> (n=<count>)\", where the mean is shown to one decimal place. Round only for display, with an f-string. An empty list gives \"no data\". Return the string, do not print it.",
+    "starter": "def mean_label(values):\n    # your code here\n    pass\n",
+    "entry": "mean_label",
+    "cases": [
+      {
+        "args": [
+          [
+            90,
+            80,
+            70
+          ]
+        ],
+        "expect": "80.0 (n=3)"
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expect": "1.5 (n=2)"
+      },
+      {
+        "args": [
+          []
+        ],
+        "expect": "no data"
+      },
+      {
+        "args": [
+          [
+            72.4183
+          ]
+        ],
+        "expect": "72.4 (n=1)",
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "expect": "0.3 (n=3)",
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "u10d-f3",
+    "title": "A ranked summary",
+    "prompt": "Write a function named summary_lines that takes a list of dictionaries with \"city\" and \"score\" keys and returns a list of strings, one per city, of the form \"<city>: <mean> (n=<count>)\" with the mean to one decimal place. Order the lines from the highest mean to the lowest. Return the list, do not print it.",
+    "starter": "import pandas as pd\n\ndef summary_lines(records):\n    # your code here\n    pass\n",
+    "entry": "summary_lines",
+    "cases": [
+      {
+        "args": [
+          [
+            {
+              "city": "A",
+              "score": 90
+            },
+            {
+              "city": "A",
+              "score": 80
+            },
+            {
+              "city": "B",
+              "score": 70
+            }
+          ]
+        ],
+        "expect": [
+          "A: 85.0 (n=2)",
+          "B: 70.0 (n=1)"
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "Z",
+              "score": 1
+            }
+          ]
+        ],
+        "expect": [
+          "Z: 1.0 (n=1)"
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "P",
+              "score": 50
+            },
+            {
+              "city": "Q",
+              "score": 60
+            },
+            {
+              "city": "P",
+              "score": 70
+            },
+            {
+              "city": "Q",
+              "score": 40
+            },
+            {
+              "city": "R",
+              "score": 99
+            }
+          ]
+        ],
+        "expect": [
+          "R: 99.0 (n=1)",
+          "P: 60.0 (n=2)",
+          "Q: 50.0 (n=2)"
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "M",
+              "score": 1
+            },
+            {
+              "city": "N",
+              "score": 2
+            }
+          ]
+        ],
+        "expect": [
+          "N: 2.0 (n=1)",
+          "M: 1.0 (n=1)"
+        ],
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "S",
+              "score": 33
+            },
+            {
+              "city": "S",
+              "score": 34
+            }
+          ]
+        ],
+        "expect": [
+          "S: 33.5 (n=2)"
+        ],
+        "hidden": true
+      }
+    ],
+    "packages": [
+      "pandas"
     ]
   }
 ]

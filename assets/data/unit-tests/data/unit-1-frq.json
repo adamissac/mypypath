@@ -68,6 +68,214 @@
           "A": 2.5,
           "B": 2
         }
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "X",
+              "score": 0
+            },
+            {
+              "city": "X",
+              "score": 5
+            }
+          ]
+        ],
+        "expect": {
+          "X": 2.5
+        },
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "P",
+              "score": 10
+            },
+            {
+              "city": "Q",
+              "score": 3
+            },
+            {
+              "city": "Q",
+              "score": 4
+            }
+          ]
+        ],
+        "expect": {
+          "P": 10,
+          "Q": 3.5
+        },
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "u1d-f2",
+    "title": "Count rows per group",
+    "prompt": "Write a function named count_by_city that takes a list of dictionaries, each with a \"city\" key, and returns a dictionary mapping each city to how many rows it has. An empty list gives an empty dictionary. Return the dictionary, do not print it.",
+    "starter": "def count_by_city(rows):\n    # your code here\n    pass\n",
+    "entry": "count_by_city",
+    "cases": [
+      {
+        "args": [
+          [
+            {
+              "city": "Leeds"
+            },
+            {
+              "city": "York"
+            },
+            {
+              "city": "Leeds"
+            }
+          ]
+        ],
+        "expect": {
+          "Leeds": 2,
+          "York": 1
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "Hull"
+            }
+          ]
+        ],
+        "expect": {
+          "Hull": 1
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expect": {}
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "A"
+            },
+            {
+              "city": "B"
+            },
+            {
+              "city": "B"
+            },
+            {
+              "city": "B"
+            }
+          ]
+        ],
+        "expect": {
+          "A": 1,
+          "B": 3
+        },
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "x"
+            },
+            {
+              "city": "X"
+            }
+          ]
+        ],
+        "expect": {
+          "x": 1,
+          "X": 1
+        },
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "u1d-f3",
+    "title": "The best row",
+    "prompt": "Write a function named best_name that takes rows, a list of [name, score] pairs, and returns the name with the highest score. When two rows tie for the highest score, return the one that comes first. An empty list gives the empty string. Return the name, do not print it.",
+    "starter": "def best_name(rows):\n    # your code here\n    pass\n",
+    "entry": "best_name",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              "Ada",
+              92
+            ],
+            [
+              "Grace",
+              88
+            ]
+          ]
+        ],
+        "expect": "Ada"
+      },
+      {
+        "args": [
+          [
+            [
+              "Bo",
+              70
+            ],
+            [
+              "Cy",
+              95
+            ],
+            [
+              "Di",
+              80
+            ]
+          ]
+        ],
+        "expect": "Cy"
+      },
+      {
+        "args": [
+          []
+        ],
+        "expect": ""
+      },
+      {
+        "args": [
+          [
+            [
+              "Ed",
+              60
+            ],
+            [
+              "Fi",
+              60
+            ]
+          ]
+        ],
+        "expect": "Ed",
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            [
+              "Gu",
+              -5
+            ],
+            [
+              "Hal",
+              -2
+            ]
+          ]
+        ],
+        "expect": "Hal",
+        "hidden": true
       }
     ]
   }

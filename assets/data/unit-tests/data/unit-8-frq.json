@@ -72,7 +72,285 @@
           2,
           2
         ]
+      },
+      {
+        "args": [
+          [
+            {
+              "id": 1
+            },
+            {
+              "id": 2
+            },
+            {
+              "id": 3
+            }
+          ],
+          [
+            {
+              "id": 4,
+              "v": 0
+            }
+          ]
+        ],
+        "expect": [
+          0,
+          3
+        ],
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "id": 1
+            },
+            {
+              "id": 1
+            }
+          ],
+          [
+            {
+              "id": 1,
+              "v": 1
+            },
+            {
+              "id": 1,
+              "v": 2
+            }
+          ]
+        ],
+        "expect": [
+          4,
+          4
+        ],
+        "hidden": true
       }
+    ]
+  },
+  {
+    "id": "u8d-f2",
+    "title": "Rows that found no match",
+    "prompt": "Write a function named unmatched_ids that takes two lists of dictionaries sharing an \"id\" key, builds a DataFrame from each, and returns a list of the ids in the left table that have no match in the right one, in the left table's order. Use a left merge and find the rows the right table filled with nothing. Return the list, do not print it.",
+    "starter": "import pandas as pd\n\ndef unmatched_ids(left, right):\n    # your code here\n    pass\n",
+    "entry": "unmatched_ids",
+    "cases": [
+      {
+        "args": [
+          [
+            {
+              "id": 1
+            },
+            {
+              "id": 2
+            },
+            {
+              "id": 3
+            }
+          ],
+          [
+            {
+              "id": 2,
+              "v": 9
+            }
+          ]
+        ],
+        "expect": [
+          1,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "id": 1
+            }
+          ],
+          [
+            {
+              "id": 1,
+              "v": 0
+            }
+          ]
+        ],
+        "expect": []
+      },
+      {
+        "args": [
+          [
+            {
+              "id": 5
+            },
+            {
+              "id": 4
+            }
+          ],
+          [
+            {
+              "id": 9,
+              "v": 1
+            }
+          ]
+        ],
+        "expect": [
+          5,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "id": 7
+            },
+            {
+              "id": 8
+            },
+            {
+              "id": 9
+            }
+          ],
+          [
+            {
+              "id": 9,
+              "v": 1
+            },
+            {
+              "id": 7,
+              "v": 2
+            }
+          ]
+        ],
+        "expect": [
+          8
+        ],
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "id": 1
+            },
+            {
+              "id": 1
+            }
+          ],
+          [
+            {
+              "id": 2,
+              "v": 3
+            }
+          ]
+        ],
+        "expect": [
+          1,
+          1
+        ],
+        "hidden": true
+      }
+    ],
+    "packages": [
+      "pandas"
+    ]
+  },
+  {
+    "id": "u8d-f3",
+    "title": "Wide to long",
+    "prompt": "Write a function named melted_rows that takes a list of dictionaries, each with a \"name\" key and one key per month holding a number, builds a DataFrame and melts it with \"name\" as the id column. Return the number of rows in the long table as a plain int. Return the number, do not print it.",
+    "starter": "import pandas as pd\n\ndef melted_rows(records):\n    # your code here\n    pass\n",
+    "entry": "melted_rows",
+    "cases": [
+      {
+        "args": [
+          [
+            {
+              "name": "a",
+              "jan": 1,
+              "feb": 2
+            },
+            {
+              "name": "b",
+              "jan": 3,
+              "feb": 4
+            }
+          ]
+        ],
+        "expect": 4
+      },
+      {
+        "args": [
+          [
+            {
+              "name": "a",
+              "jan": 1
+            }
+          ]
+        ],
+        "expect": 1
+      },
+      {
+        "args": [
+          [
+            {
+              "name": "x",
+              "jan": 1,
+              "feb": 2,
+              "mar": 3
+            }
+          ]
+        ],
+        "expect": 3
+      },
+      {
+        "args": [
+          [
+            {
+              "name": "p",
+              "q1": 0,
+              "q2": 0,
+              "q3": 0,
+              "q4": 0
+            },
+            {
+              "name": "r",
+              "q1": 1,
+              "q2": 1,
+              "q3": 1,
+              "q4": 1
+            },
+            {
+              "name": "s",
+              "q1": 2,
+              "q2": 2,
+              "q3": 2,
+              "q4": 2
+            }
+          ]
+        ],
+        "expect": 12,
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "name": "z",
+              "m": 5
+            },
+            {
+              "name": "y",
+              "m": 6
+            }
+          ]
+        ],
+        "expect": 2,
+        "hidden": true
+      }
+    ],
+    "packages": [
+      "pandas"
     ]
   }
 ]

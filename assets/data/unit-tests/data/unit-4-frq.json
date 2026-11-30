@@ -51,7 +51,226 @@
         "expect": {
           "a": "float64"
         }
+      },
+      {
+        "args": [
+          [
+            {
+              "n": 1
+            },
+            {
+              "n": 2
+            }
+          ]
+        ],
+        "expect": {
+          "n": "int64"
+        },
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "x": true
+            },
+            {
+              "x": false
+            }
+          ]
+        ],
+        "expect": {
+          "x": "bool"
+        },
+        "hidden": true
       }
+    ]
+  },
+  {
+    "id": "u4d-f2",
+    "title": "Largest in a column",
+    "prompt": "Write a function named column_max that takes a list of dictionaries and a column name, builds a pandas DataFrame from the list, and returns the largest value in that column as a plain Python number. Return the number, do not print it.",
+    "starter": "import pandas as pd\n\ndef column_max(records, column):\n    # your code here\n    pass\n",
+    "entry": "column_max",
+    "cases": [
+      {
+        "args": [
+          [
+            {
+              "a": 1,
+              "b": 9
+            },
+            {
+              "a": 5,
+              "b": 2
+            }
+          ],
+          "a"
+        ],
+        "expect": 5
+      },
+      {
+        "args": [
+          [
+            {
+              "a": 1,
+              "b": 9
+            },
+            {
+              "a": 5,
+              "b": 2
+            }
+          ],
+          "b"
+        ],
+        "expect": 9
+      },
+      {
+        "args": [
+          [
+            {
+              "x": -3
+            }
+          ],
+          "x"
+        ],
+        "expect": -3
+      },
+      {
+        "args": [
+          [
+            {
+              "s": 2.5
+            },
+            {
+              "s": 7.5
+            },
+            {
+              "s": 1
+            }
+          ],
+          "s"
+        ],
+        "expect": 7.5,
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "n": 4
+            },
+            {
+              "n": 4
+            }
+          ],
+          "n"
+        ],
+        "expect": 4,
+        "hidden": true
+      }
+    ],
+    "packages": [
+      "pandas"
+    ]
+  },
+  {
+    "id": "u4d-f3",
+    "title": "A derived column",
+    "prompt": "Write a function named with_total that takes a list of dictionaries, each with an \"a\" key and a \"b\" key, builds a DataFrame, adds a column named \"total\" holding a plus b for every row in one step, and returns that column as a plain Python list using tolist(). Return the list, do not print it.",
+    "starter": "import pandas as pd\n\ndef with_total(records):\n    # your code here\n    pass\n",
+    "entry": "with_total",
+    "cases": [
+      {
+        "args": [
+          [
+            {
+              "a": 1,
+              "b": 2
+            },
+            {
+              "a": 10,
+              "b": 20
+            }
+          ]
+        ],
+        "expect": [
+          3,
+          30
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "a": 0,
+              "b": 0
+            }
+          ]
+        ],
+        "expect": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "a": -5,
+              "b": 5
+            },
+            {
+              "a": 3,
+              "b": 4
+            }
+          ]
+        ],
+        "expect": [
+          0,
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "a": 1.5,
+              "b": 1.5
+            }
+          ]
+        ],
+        "expect": [
+          3
+        ],
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "a": 100,
+              "b": -1
+            },
+            {
+              "a": 2,
+              "b": 2
+            },
+            {
+              "a": 0,
+              "b": 9
+            }
+          ]
+        ],
+        "expect": [
+          99,
+          4,
+          9
+        ],
+        "hidden": true
+      }
+    ],
+    "packages": [
+      "pandas"
     ]
   }
 ]

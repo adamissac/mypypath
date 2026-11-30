@@ -10,7 +10,8 @@
     ],
     "answer": 1,
     "explain": "And text sorts alphabetically, so \"02/2024\" sorts before \"1/2023\".",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m02",
@@ -23,7 +24,8 @@
     ],
     "answer": 0,
     "explain": "Or parse_dates at read time, which is cheaper.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m03",
@@ -36,7 +38,8 @@
     ],
     "answer": 1,
     "explain": "NaT is the datetime equivalent of NaN, and counting them tells you how bad the column is.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m04",
@@ -49,7 +52,8 @@
     ],
     "answer": 0,
     "explain": "Otherwise it is read as 4 March, and every row that could go either way is silently wrong.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m05",
@@ -62,7 +66,8 @@
     ],
     "answer": 1,
     "explain": "The .dt accessor reaches the datetime parts of every value at once.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m06",
@@ -75,7 +80,8 @@
     ],
     "answer": 1,
     "explain": "With a DatetimeIndex, df.loc[\"2024-03\"] is a whole month.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m07",
@@ -88,7 +94,8 @@
     ],
     "answer": 1,
     "explain": "Partial string indexing: the string names a period, not a single instant.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m08",
@@ -101,7 +108,8 @@
     ],
     "answer": 1,
     "explain": "df.resample(\"M\").sum() is a monthly total without you building the month key.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m09",
@@ -114,7 +122,8 @@
     ],
     "answer": 1,
     "explain": "It works off the index, which is why setting it is the step before.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m10",
@@ -127,7 +136,8 @@
     ],
     "answer": 1,
     "explain": "It trades responsiveness for legibility, which is a choice you should state.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m11",
@@ -140,7 +150,8 @@
     ],
     "answer": 1,
     "explain": "min_periods lets you change that, at the cost of averaging over fewer points.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m12",
@@ -153,7 +164,8 @@
     ],
     "answer": 1,
     "explain": "And the first row has nothing before it, so it is NaN.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m13",
@@ -166,7 +178,8 @@
     ],
     "answer": 1,
     "explain": "There is nothing before it to compare with, and dropping or reporting that row is a decision to make explicitly.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u9d-m14",
@@ -179,6 +192,301 @@
     ],
     "answer": 1,
     "explain": "It is a proportion, so multiply by 100 only when you format it for a reader.",
+    "kind": "mcq",
+    "retired": true
+  },
+  {
+    "id": "u9d-m15",
+    "prompt": "A date column read from a CSV is what, until you say otherwise?",
+    "choices": [
+      "A datetime",
+      "Text",
+      "An integer",
+      "The index"
+    ],
+    "answer": 1,
+    "explain": "read_csv leaves dates as text unless you parse them.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m16",
+    "prompt": "Which converts a column to datetimes?",
+    "choices": [
+      "df[\"when\"].date()",
+      "pd.date(df[\"when\"])",
+      "pd.to_datetime(df[\"when\"])",
+      "df[\"when\"].astype(\"date\")"
+    ],
+    "answer": 2,
+    "explain": "pd.to_datetime parses a whole column at once.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m17",
+    "prompt": "pd.to_datetime(..., errors=\"coerce\") does what to an unparseable value?",
+    "choices": [
+      "Raises",
+      "Leaves it as text",
+      "Drops the row",
+      "Makes it NaT"
+    ],
+    "answer": 3,
+    "explain": "NaT is the missing value for datetimes, so the bad entries can be counted afterwards.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m18",
+    "prompt": "A file has dates as 03/04/2024 meaning 3 April. Which argument do you need?",
+    "choices": [
+      "dayfirst=True",
+      "monthfirst=False",
+      "format=\"auto\"",
+      "utc=True"
+    ],
+    "answer": 0,
+    "explain": "Without it the month is read first, giving 4 March.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m19",
+    "prompt": "df[\"when\"].dt.year gives what?",
+    "choices": [
+      "One number",
+      "A column of years",
+      "The index",
+      "A string"
+    ],
+    "answer": 1,
+    "explain": "The .dt accessor works on every value, giving a Series of years.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m20",
+    "prompt": "Why put the date on the index?",
+    "choices": [
+      "pandas requires it for dates",
+      "It sorts the columns by name",
+      "It allows period slices and resampling",
+      "It saves a lot of memory"
+    ],
+    "answer": 2,
+    "explain": "A DatetimeIndex lets you write df.loc[\"2024\"] and df.resample(\"MS\").",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m21",
+    "prompt": "df.loc[\"2024\"] on a DatetimeIndex returns what?",
+    "choices": [
+      "One row",
+      "An error",
+      "The first row of 2024",
+      "Every row in 2024"
+    ],
+    "answer": 3,
+    "explain": "A partial date selects the whole period.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m22",
+    "prompt": "Resampling is best described as what?",
+    "choices": [
+      "A group-by keyed on time periods",
+      "Sorting the rows by date",
+      "Filling in the missing dates",
+      "A rolling average of the data"
+    ],
+    "answer": 0,
+    "explain": "Each period is a group, summarised the way you choose.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m23",
+    "prompt": "What does resample need to be in place first?",
+    "choices": [
+      "A sorted frame",
+      "A datetime index",
+      "No missing values",
+      "A group-by"
+    ],
+    "answer": 1,
+    "explain": "resample groups by the index, so the index must be datetimes (or pass on= a date column).",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m24",
+    "prompt": "A rolling window is for what?",
+    "choices": [
+      "Removing the outliers",
+      "Filling the gaps",
+      "Smoothing out short-term noise",
+      "Joining two tables"
+    ],
+    "answer": 2,
+    "explain": "Averaging over a moving window shows the shape under the noise.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m25",
+    "prompt": "df[\"x\"].rolling(7).mean() — what are the first six values?",
+    "choices": [
+      "Zero, until the window fills",
+      "The raw values, copied across",
+      "The mean of the values so far",
+      "NaN, the window is not full yet"
+    ],
+    "answer": 3,
+    "explain": "A 7-row window needs seven rows before it gives a value.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m26",
+    "prompt": ".diff() gives what?",
+    "choices": [
+      "The difference from the previous row",
+      "The percentage change",
+      "The cumulative sum",
+      "The difference from the mean"
+    ],
+    "answer": 0,
+    "explain": "Each value minus the one before it.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m27",
+    "prompt": "Which row has neither a difference nor a growth rate?",
+    "choices": [
+      "The last",
+      "The first",
+      "Every row has both",
+      "The middle"
+    ],
+    "answer": 1,
+    "explain": "The first row has nothing before it to compare with.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m28",
+    "prompt": ".pct_change() returns 0.5. What does that mean?",
+    "choices": [
+      "A rise of 0.5 units",
+      "Half the total",
+      "A rise of 50 per cent",
+      "A fall of 50 per cent"
+    ],
+    "answer": 2,
+    "explain": "pct_change is a proportion: 0.5 is a 50 per cent rise on the previous value.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m29",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ns = pd.to_datetime(pd.Series([\"2024-03-01\", \"2024-04-15\"]))\nprint(s.dt.month.tolist())",
+    "choices": [
+      "[1, 15]",
+      "[2024, 2024]",
+      "['03', '04']",
+      "[3, 4]"
+    ],
+    "answer": 3,
+    "explain": ".dt.month gives each date's month as a number.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m30",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ns = pd.to_datetime(pd.Series([\"2024-01-05\", \"not a date\"]), errors=\"coerce\")\nprint(s.isna().sum())",
+    "choices": [
+      "1",
+      "0",
+      "2",
+      "It raises a ValueError"
+    ],
+    "answer": 0,
+    "explain": "The text that is not a date becomes NaT, which counts as missing.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m31",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\nprint(pd.to_datetime(\"03/04/2024\", dayfirst=True).month)",
+    "choices": [
+      "3",
+      "4",
+      "2024",
+      "12"
+    ],
+    "answer": 1,
+    "explain": "With dayfirst the 03 is the day, so the month is April.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m32",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ns = pd.Series([10, 12, 15])\nprint(s.diff().tolist())",
+    "choices": [
+      "[2.0, 3.0]",
+      "[0.0, 2.0, 3.0]",
+      "[nan, 2.0, 3.0]",
+      "[nan, 2.0, 5.0]"
+    ],
+    "answer": 2,
+    "explain": "Each value minus the one before; the first has nothing before it.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m33",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ns = pd.Series([10, 15, 30])\nprint(s.pct_change().tolist()[1:])",
+    "choices": [
+      "[5.0, 15.0]",
+      "[50.0, 100.0]",
+      "[0.5, 2.0]",
+      "[0.5, 1.0]"
+    ],
+    "answer": 3,
+    "explain": "15 is half again on 10, and 30 is double 15: rises of 0.5 and 1.0.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m34",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\ns = pd.Series([1, 2, 3, 4, 5])\nprint(s.rolling(3).mean().tolist())",
+    "choices": [
+      "[nan, nan, 2.0, 3.0, 4.0]",
+      "[1.0, 1.5, 2.0, 3.0, 4.0]",
+      "[2.0, 3.0, 4.0]",
+      "[nan, 1.5, 2.0, 3.0, 4.0]"
+    ],
+    "answer": 0,
+    "explain": "The window needs three values, so the first two are NaN.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m35",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\nwhen = pd.to_datetime([\"2023-12-30\", \"2024-01-02\", \"2024-02-01\"])\ndf = pd.DataFrame({\"n\": [1, 2, 3]}, index=when)\nprint(len(df.loc[\"2024\"]))",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "answer": 1,
+    "explain": "Two of the dates fall in 2024.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u9d-m36",
+    "prompt": "What does this program print?",
+    "code": "import pandas as pd\nwhen = pd.to_datetime([\"2024-01-05\", \"2024-01-20\", \"2024-02-01\"])\ndf = pd.DataFrame({\"n\": [10, 5, 7]}, index=when)\nprint(df.resample(\"MS\")[\"n\"].sum().tolist())",
+    "choices": [
+      "[10, 5, 7]",
+      "[22]",
+      "[15, 7]",
+      "[7, 15]"
+    ],
+    "answer": 2,
+    "explain": "Resampling by month start groups January's two rows together.",
     "kind": "mcq"
   }
 ]

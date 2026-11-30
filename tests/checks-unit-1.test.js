@@ -249,8 +249,13 @@ describe('the autograder against the ways it used to be beaten', () => {
 });
 
 describe('generated cases against a memorised answer', () => {
-  const frq = JSON.parse(fs.readFileSync('assets/data/unit-tests/unit-1-frq.json', 'utf8'));
-  const question = frq.find((q) => q.id === 'u1-f1');
+  /* The drawn-case machinery (window.PyPathGen) belongs to lesson checks. It
+     was exercised through u1-f1's paper, but the unit test page's grader
+     never drew those cases: it handed the spec objects to the student's
+     function, so every correct answer lost that case. The paper now carries
+     concrete hidden cases, and this keeps the generator covered with the spec
+     it used to ship. */
+  const question = {"cases": [{"args": [4, 3], "expect": 12}, {"args": [2.5, 4], "expect": 10.0}, {"args": [10, 10], "expect": 100}, {"args": [0, 7], "expect": 0, "hidden": true}, {"args": [1.5, 1.5], "expect": 2.25, "hidden": true}, {"args": [12, 0.5], "expect": 6.0}, {"kind": "generated", "name": "works for any input, not just the listed ones", "entry": "rectangle_area", "reference": "def rectangle_area(length, width):\n    return length * width\n", "args": [{"type": "int", "min": 0, "max": 300}, {"type": "int", "min": 0, "max": 300}], "runs": 40, "hidden": true}]};
   const generated = question.cases.find((c) => c.kind === 'generated');
   const listed = question.cases.filter((c) => Array.isArray(c.args));
 

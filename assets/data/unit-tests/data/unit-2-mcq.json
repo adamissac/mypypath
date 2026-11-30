@@ -10,7 +10,8 @@
     ],
     "answer": 3,
     "explain": "A wide table is inconvenient, not dirty. The fourth problem is inconsistent labelling of the same thing.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m02",
@@ -23,7 +24,8 @@
     ],
     "answer": 1,
     "explain": "It is text like every other field, so \"missing\" arrives as \"\" and you decide what it means.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m03",
@@ -36,7 +38,8 @@
     ],
     "answer": 1,
     "explain": "If absence is related to what you are measuring, dropping quietly biases the answer.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m04",
@@ -49,7 +52,8 @@
     ],
     "answer": 2,
     "explain": "That is exactly why it is a common choice, and also why it understates the spread.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m05",
@@ -62,7 +66,8 @@
     ],
     "answer": 1,
     "explain": "isdigit answers a narrower question than the one you are asking. try/except int() answers yours.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m06",
@@ -75,7 +80,8 @@
     ],
     "answer": 2,
     "explain": "int parses an integer literal. A decimal point has to go through float first.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m07",
@@ -88,7 +94,8 @@
     ],
     "answer": 2,
     "explain": "Deciding the key is the work; the removal is one line once you have decided.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m08",
@@ -101,7 +108,8 @@
     ],
     "answer": 1,
     "explain": "A count that surprises you is information. Noticing how many you dropped is part of filtering.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m09",
@@ -114,7 +122,8 @@
     ],
     "answer": 1,
     "explain": "sorted returns a new list. It is list.sort() that sorts in place and returns None.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m10",
@@ -127,7 +136,8 @@
     ],
     "answer": 1,
     "explain": "\"1\" comes before \"2\", so the comparison stops there. Convert to a number and the order is the one you meant.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m11",
@@ -140,7 +150,8 @@
     ],
     "answer": 1,
     "explain": "Filtering on a value you have not converted yet compares text, and the comparison is the wrong one.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m12",
@@ -153,7 +164,8 @@
     ],
     "answer": 1,
     "explain": "The count is the thing you have to report. Fill first and the number is gone.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m13",
@@ -166,7 +178,8 @@
     ],
     "answer": 2,
     "explain": "Nothing is absent and nothing is mistyped; the same real thing has two names, and a group-by will split it.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u2d-m14",
@@ -179,6 +192,301 @@
     ],
     "answer": 1,
     "explain": "Dropping cannot add rows, so the count came from somewhere else — usually a merge or a re-read.",
+    "kind": "mcq",
+    "retired": true
+  },
+  {
+    "id": "u2d-m15",
+    "prompt": "Which of these is NOT one of the four problems this unit is about?",
+    "choices": [
+      "Missing values",
+      "Wrong types",
+      "Too many columns",
+      "Duplicate rows"
+    ],
+    "answer": 2,
+    "explain": "Missing values, wrong types, duplicates and inconsistent labels are the four. Width is not a cleaning problem.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m16",
+    "prompt": "A field in a CSV is empty. What does csv.reader give you for it?",
+    "choices": [
+      "None",
+      "0",
+      "It skips the field",
+      "An empty string"
+    ],
+    "answer": 3,
+    "explain": "Every field arrives as a string, so an empty one is \"\".",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m17",
+    "prompt": "When is dropping rows with missing values the wrong choice?",
+    "choices": [
+      "When the missing rows differ from the rest",
+      "Whenever any value at all is missing",
+      "When fewer than ten rows are missing",
+      "When the missing column holds numbers"
+    ],
+    "answer": 0,
+    "explain": "If the gaps are not random, dropping them biases what is left, for example dropping every absent student.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m18",
+    "prompt": "Filling a missing score with the column mean does what to the mean?",
+    "choices": [
+      "Raises it",
+      "Leaves it unchanged",
+      "Lowers it",
+      "Makes it undefined"
+    ],
+    "answer": 1,
+    "explain": "Adding a value equal to the mean leaves the mean where it was, though it shrinks the spread.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m19",
+    "prompt": "Why is \"-5\".isdigit() a bad test for \"is this a number\"?",
+    "choices": [
+      "It is too slow on long columns",
+      "It raises an error on empty strings",
+      "It is False for negatives and decimals",
+      "It only works on whole files"
+    ],
+    "answer": 2,
+    "explain": "isdigit checks that every character is a digit, so the minus sign and the decimal point both fail it.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m20",
+    "prompt": "What does int(\"3.0\") do?",
+    "choices": [
+      "Returns 3",
+      "Returns 3.0",
+      "Returns None",
+      "Raises ValueError"
+    ],
+    "answer": 3,
+    "explain": "int parses whole-number text only. int(float(\"3.0\")) is the way through.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m21",
+    "prompt": "Two rows describe the same person with different capitalisation of the name. Are they duplicates?",
+    "choices": [
+      "It depends on what you decide counts as the same",
+      "Always, because names are not case sensitive",
+      "Never, because the text is different",
+      "Only if every other field matches as well"
+    ],
+    "answer": 0,
+    "explain": "Deciding what makes two rows the same is part of the analysis; the code then follows that decision.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m22",
+    "prompt": "You filter 500 rows down to 3. What should you do next?",
+    "choices": [
+      "Carry on, since filters are reliable",
+      "Check the condition before trusting it",
+      "Add rows back until there are more",
+      "Sort the three rows by their score"
+    ],
+    "answer": 1,
+    "explain": "Three rows is either the answer or a bug. A quick look at the condition tells you which.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m23",
+    "prompt": "sorted(rows, key=lambda r: r[\"score\"]) — what does it return?",
+    "choices": [
+      "None, because it sorts in place",
+      "The row with the largest score",
+      "A new sorted list",
+      "A dictionary of the scores"
+    ],
+    "answer": 2,
+    "explain": "sorted leaves rows alone and returns a new list. list.sort is the one that sorts in place.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m24",
+    "prompt": "A score column read from a file sorts \"100\" before \"20\". Why?",
+    "choices": [
+      "The file is corrupt somewhere",
+      "sorted is not a stable sort",
+      "The key function is the wrong one",
+      "The values are strings, not numbers"
+    ],
+    "answer": 3,
+    "explain": "Strings compare character by character, and \"1\" comes before \"2\".",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m25",
+    "prompt": "Which order makes sense when cleaning?",
+    "choices": [
+      "Fix the types, then filter",
+      "Filter, then fix the types",
+      "Sort, then fix the types",
+      "The order never matters"
+    ],
+    "answer": 0,
+    "explain": "A filter like score > 50 means nothing on text, so the types come first.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m26",
+    "prompt": "What is the risk of filling missing values before you have counted them?",
+    "choices": [
+      "Filling first is slower",
+      "You lose how much was invented",
+      "It changes the column type",
+      "There is no risk at all"
+    ],
+    "answer": 1,
+    "explain": "Once filled, you can no longer say how much of the column was real.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m27",
+    "prompt": "Two files spell the same city \"NYC\" and \"New York\". What kind of problem is this?",
+    "choices": [
+      "Missing values",
+      "Wrong types",
+      "Inconsistent labels",
+      "Duplicate rows"
+    ],
+    "answer": 2,
+    "explain": "One thing with two names splits every count and group in two.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m28",
+    "prompt": "After dropping duplicates you have more rows than before. What is the likely cause?",
+    "choices": [
+      "Dropping duplicates never does that",
+      "The file grew while it was open",
+      "The duplicates were counted twice",
+      "You compared on the wrong key"
+    ],
+    "answer": 3,
+    "explain": "Dropping can only ever remove rows. More rows means something else changed the data, usually a join on the wrong key.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m29",
+    "prompt": "What does this program print?",
+    "code": "values = [\"90\", \"\", \"n/a\", \"72\"]\nclean = []\nfor v in values:\n    if v.strip().isdigit():\n        clean.append(int(v))\nprint(clean)",
+    "choices": [
+      "[90, 72]",
+      "['90', '72']",
+      "[90, 0, 0, 72]",
+      "It raises a ValueError"
+    ],
+    "answer": 0,
+    "explain": "Only \"90\" and \"72\" are all digits, and each is turned into an int.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m30",
+    "prompt": "What does this program print?",
+    "code": "print(int(float(\"3.0\")))",
+    "choices": [
+      "3.0",
+      "3",
+      "It raises a ValueError",
+      "\"3\""
+    ],
+    "answer": 1,
+    "explain": "float parses the text, and int then drops the decimal part.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m31",
+    "prompt": "What does this program print?",
+    "code": "names = [\"ada\", \"Ada\", \"bo\"]\nseen = set()\nfor n in names:\n    seen.add(n.lower())\nprint(len(seen))",
+    "choices": [
+      "3",
+      "1",
+      "2",
+      "0"
+    ],
+    "answer": 2,
+    "explain": "Lower-cased, \"ada\" and \"Ada\" are the same, so the set holds two names.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m32",
+    "prompt": "What does this program print?",
+    "code": "scores = [50, None, 70]\nknown = [s for s in scores if s is not None]\nprint(sum(known) / len(known))",
+    "choices": [
+      "40.0",
+      "120",
+      "It raises a TypeError",
+      "60.0"
+    ],
+    "answer": 3,
+    "explain": "The missing score is left out of both the total and the count: 120 / 2.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m33",
+    "prompt": "What does this program print?",
+    "code": "print(sorted([\"100\", \"20\", \"3\"]))",
+    "choices": [
+      "['100', '20', '3']",
+      "['3', '20', '100']",
+      "['20', '3', '100']",
+      "[3, 20, 100]"
+    ],
+    "answer": 0,
+    "explain": "As strings they sort by first character: \"1\", then \"2\", then \"3\".",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m34",
+    "prompt": "What does this program print?",
+    "code": "print(sorted([100, 20, 3], reverse=True)[:2])",
+    "choices": [
+      "[3, 20]",
+      "[100, 20]",
+      "[100]",
+      "[20, 3]"
+    ],
+    "answer": 1,
+    "explain": "Sorted largest first, then the first two are taken.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m35",
+    "prompt": "What does this program print?",
+    "code": "rows = [{\"n\": \"a\", \"s\": 5}, {\"n\": \"b\", \"s\": 9}, {\"n\": \"c\", \"s\": 7}]\nranked = sorted(rows, key=lambda r: r[\"s\"], reverse=True)\nprint([r[\"n\"] for r in ranked])",
+    "choices": [
+      "['a', 'c', 'b']",
+      "['a', 'b', 'c']",
+      "['b', 'c', 'a']",
+      "[9, 7, 5]"
+    ],
+    "answer": 2,
+    "explain": "Highest score first: b (9), c (7), a (5).",
+    "kind": "mcq"
+  },
+  {
+    "id": "u2d-m36",
+    "prompt": "What does this program print?",
+    "code": "print(\"-5\".isdigit(), \"5\".isdigit())",
+    "choices": [
+      "True True",
+      "True False",
+      "False False",
+      "False True"
+    ],
+    "answer": 3,
+    "explain": "The minus sign is not a digit, so \"-5\" fails while \"5\" passes.",
     "kind": "mcq"
   }
 ]

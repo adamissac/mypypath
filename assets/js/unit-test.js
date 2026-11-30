@@ -26,7 +26,9 @@
   // finishes in exactly `count` swaps.
   function pickQuestions(pool, count, rand) {
     var r = randomFn(rand);
-    var items = Array.isArray(pool) ? pool.slice() : [];
+    // A retired question stays in its pool file so a stored paper can still
+    // show what it asked, but is never drawn for a new one.
+    var items = Array.isArray(pool) ? pool.filter(function (q) { return !(q && q.retired); }) : [];
     var want = Math.floor(Number(count));
     if (!isFinite(want) || want < 0) want = 0;
     var n = Math.min(want, items.length);

@@ -45,10 +45,10 @@
     "prompt": "What happens when this code runs?",
     "code": "import math\nprint(sqrt(16))",
     "choices": [
-      "It prints 4.0",
+      "It prints 4.0, because import math brings in every name it holds",
       "Python raises a NameError because sqrt was not imported on its own",
-      "It prints 4",
-      "It prints nothing and finishes normally"
+      "It prints 4, because the square root of 16 is a whole number",
+      "It prints nothing, because sqrt is only available inside math"
     ],
     "answer": 1,
     "explain": "import math binds only the name math, so the function has to be reached as math.sqrt.",
@@ -59,9 +59,9 @@
     "prompt": "What happens when this code runs?",
     "code": "from math import sqrt\nprint(math.sqrt(16))",
     "choices": [
-      "It prints 4.0",
-      "It prints 4",
-      "It raises a TypeError",
+      "It prints 4.0, because math is imported along with sqrt",
+      "It prints 4, because sqrt returns a whole number for 16",
+      "It raises a TypeError, because sqrt cannot be called this way",
       "Python raises a NameError because math itself was never imported"
     ],
     "answer": 3,
@@ -72,10 +72,10 @@
     "id": "u5-m06",
     "prompt": "What is the difference between import math and from math import sqrt?",
     "choices": [
-      "The first form is faster, the second form is slower.",
+      "The first form loads faster, while the second form loads the whole module more slowly.",
       "The first form gives you the whole module under the name math, the second gives you the single name sqrt.",
-      "The first form only works for built-in modules.",
-      "There is no difference apart from how much you type."
+      "The first form only works for built-in modules, while the second works for any module at all.",
+      "There is no real difference between them apart from how much you have to type."
     ],
     "answer": 1,
     "explain": "With import math you write math.sqrt, and with from math import sqrt you write sqrt on its own.",
@@ -100,10 +100,10 @@
     "prompt": "What happens when this code runs?",
     "code": "import math as m\nprint(math.pi)",
     "choices": [
-      "It prints 3.141592653589793",
-      "It prints m.pi",
+      "It prints 3.141592653589793, because math is still available as well",
+      "It prints m.pi, because the alias is printed instead of the value",
       "Python raises a NameError because the alias replaced the name math",
-      "It prints 3.14"
+      "It prints 3.14, because an alias rounds the values it gives back"
     ],
     "answer": 2,
     "explain": "Importing with as binds only the alias, so the original module name is not available.",
@@ -148,7 +148,8 @@
     ],
     "answer": 0,
     "explain": "math.pi holds the full value of pi, and round cuts it down to two decimal places.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5-m12",
@@ -190,7 +191,8 @@
     ],
     "answer": 0,
     "explain": "The area is pi times the radius squared, which is 12.566... and rounds to 12.57.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5-m15",
@@ -488,7 +490,8 @@
     ],
     "answer": 0,
     "explain": "json.dumps produces JSON text, which uses double quotes and lowercase true.",
-    "kind": "mcq"
+    "kind": "mcq",
+    "retired": true
   },
   {
     "id": "u5-m37",
@@ -618,9 +621,9 @@
     "id": "u5-m46",
     "prompt": "What does pip list do?",
     "choices": [
-      "Shows every package available on PyPI.",
-      "Shows the packages that need upgrading.",
-      "Shows the packages your project imports.",
+      "Shows every package that is available to download from PyPI.",
+      "Shows the installed packages that have a newer version to upgrade to.",
+      "Shows only the packages that your project's own files import.",
       "Shows the packages installed in the environment you are using, with their versions."
     ],
     "answer": 3,
@@ -677,6 +680,48 @@
     ],
     "answer": 3,
     "explain": "Module files use lowercase words joined by underscores, while PascalCase is reserved for class names.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5-m51",
+    "prompt": "What does this program print?",
+    "code": "import math\nprint(math.sqrt(49) + 1)",
+    "choices": [
+      "8.0",
+      "8",
+      "50",
+      "7.0"
+    ],
+    "answer": 0,
+    "explain": "math.sqrt always hands back a float, so 7.0 + 1 is 8.0.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5-m52",
+    "prompt": "What does this program print?",
+    "code": "import math\nside = math.sqrt(16)\nprint(side * 2)",
+    "choices": [
+      "8",
+      "8.0",
+      "32.0",
+      "4.0"
+    ],
+    "answer": 1,
+    "explain": "math.sqrt(16) is the float 4.0, and a float times 2 is still a float: 8.0.",
+    "kind": "mcq"
+  },
+  {
+    "id": "u5-m53",
+    "prompt": "What does this program print?",
+    "code": "import random\ncolours = [\"red\", \"green\"]\npick = random.choice(colours)\nprint(pick in colours)",
+    "choices": [
+      "red",
+      "False",
+      "True",
+      "It raises a NameError because choice was not imported"
+    ],
+    "answer": 2,
+    "explain": "random.choice returns one of the list's own items, so whichever it picks is in the list. import random gives you random.choice through the module name.",
     "kind": "mcq"
   }
 ]

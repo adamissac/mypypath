@@ -49,7 +49,179 @@
           []
         ],
         "expect": {}
+      },
+      {
+        "args": [
+          [
+            [
+              "2024-05-31",
+              3
+            ],
+            [
+              "2024-06-01",
+              4
+            ],
+            [
+              "2024-05-01",
+              1
+            ]
+          ]
+        ],
+        "expect": {
+          "2024-05": 4,
+          "2024-06": 4
+        },
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            [
+              "2023-01-15",
+              0
+            ]
+          ]
+        ],
+        "expect": {
+          "2023-01": 0
+        },
+        "hidden": true
       }
+    ]
+  },
+  {
+    "id": "u9d-f2",
+    "title": "Month of each date",
+    "prompt": "Write a function named months_of that takes a list of date strings written as YYYY-MM-DD, converts them with pandas.to_datetime, and returns a list of each date's month as a number from 1 to 12. Return the list, do not print it.",
+    "starter": "import pandas as pd\n\ndef months_of(dates):\n    # your code here\n    pass\n",
+    "entry": "months_of",
+    "cases": [
+      {
+        "args": [
+          [
+            "2024-03-01",
+            "2024-04-15"
+          ]
+        ],
+        "expect": [
+          3,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            "2023-12-31"
+          ]
+        ],
+        "expect": [
+          12
+        ]
+      },
+      {
+        "args": [
+          [
+            "2024-01-01",
+            "2024-01-31",
+            "2024-02-01"
+          ]
+        ],
+        "expect": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            "2020-02-29",
+            "2021-11-05"
+          ]
+        ],
+        "expect": [
+          2,
+          11
+        ],
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            "1999-07-04"
+          ]
+        ],
+        "expect": [
+          7
+        ],
+        "hidden": true
+      }
+    ],
+    "packages": [
+      "pandas"
+    ]
+  },
+  {
+    "id": "u9d-f3",
+    "title": "Biggest rise",
+    "prompt": "Write a function named biggest_rise that takes a list of numbers in time order and returns the largest increase from one value to the next, using a pandas Series and diff. When nothing ever rises, or there are fewer than two values, return 0. Return the number as a plain Python number, do not print it.",
+    "starter": "import pandas as pd\n\ndef biggest_rise(values):\n    # your code here\n    pass\n",
+    "entry": "biggest_rise",
+    "cases": [
+      {
+        "args": [
+          [
+            10,
+            12,
+            15
+          ]
+        ],
+        "expect": 3
+      },
+      {
+        "args": [
+          [
+            5,
+            4,
+            3
+          ]
+        ],
+        "expect": 0
+      },
+      {
+        "args": [
+          [
+            7
+          ]
+        ],
+        "expect": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            10,
+            2,
+            30
+          ]
+        ],
+        "expect": 28,
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "expect": 0,
+        "hidden": true
+      }
+    ],
+    "packages": [
+      "pandas"
     ]
   }
 ]

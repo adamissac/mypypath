@@ -5,36 +5,36 @@
 
 # PyPath adaptive engine: evaluation report
 
-Generated 2026-09-15 01:30 UTC from commit `7ba5007` by `python -m pypath_engine all` (engine 0.1.0, model `mastery-v1`, Python 3.9.6, numpy 2.0.2, pandas 2.2.3, sklearn 1.6.1, scipy 1.13.1, matplotlib 3.9.4).
+Generated 2026-11-30 12:39 UTC from commit `dff583f1` by `python -m pypath_engine all` (engine 0.1.0, model `mastery-v1`, Python 3.12.3, numpy 2.0.2, pandas 2.2.3, sklearn 1.6.1, scipy 1.13.1, matplotlib 3.9.4).
 
 Every number below is read from `engine/reports/metrics-*.json` produced by that command.
 
 ## Data
 
 - Source: **simulated**, generator `logistic`, seed `20260914`, 400 students in classes of 25.
-- Events written: 321,281. The simulator dropped 9,468 at the 500-event page cap and lost 2,676 whole batches; 159 students dropped out part-way.
-- Ingest kept 319,629 events: 1,652 duplicates removed, 192 late flushes reordered, 87,332 Data-course units recovered from the path, 177 suspected gaps and 163 students who left mid-unit flagged.
-- Attempt rows: **169,680** from 400 students: exercise 56,953, question 108,075, test 4,652. Base rate correct: 0.619.
+- Events written: 313,827. The simulator dropped 8,928 at the 500-event page cap and lost 2,575 whole batches; 171 students dropped out part-way.
+- Ingest kept 312,257 events: 1,570 duplicates removed, 204 late flushes reordered, 106,709 Data-course units recovered from the path, 178 suspected gaps and 173 students who left mid-unit flagged.
+- Attempt rows: **169,671** from 400 students: exercise 56,222, question 109,020, test 4,429. Base rate correct: 0.628.
 - End-of-unit MCQ ids are tagged but never appear as rows: the site logs only the test total, so a test is one item.
 
 ## How it was split
 
 - **Cross-validation:** GroupKFold(n_splits=5) on student id. No student is in both train and test. Confidence intervals: 95%, 200 bootstrap resamples of *students* over the pooled out-of-fold predictions.
-- **Temporal holdout:** per student: first 80% of attempts train (students with <20 attempts train only); predict the next attempt and the next ten (392 students cut).
-- Regularisation: C chosen per logistic model on 20% of the first fold's training students: `{'item': 0.3, 'afm': 3.0, 'pfa': 0.3, 'full': 0.3}`.
+- **Temporal holdout:** per student: first 80% of attempts train (students with <20 attempts train only); predict the next attempt and the next ten (395 students cut).
+- Regularisation: C chosen per logistic model on 20% of the first fold's training students: `{'item': 1.0, 'afm': 3.0, 'pfa': 1.0, 'full': 0.3}`.
 
 ## Cross-validated results
 
 | Model | AUC (pooled) | 95% CI | AUC fold mean ± sd | Log loss | 95% CI | Brier | ECE |
 |---|---|---|---|---|---|---|---|
-| Global base rate | 0.485 | [0.467, 0.502] | 0.500 ± 0.000 | 0.665 | [0.657, 0.671] | 0.236 | 0.000 |
-| Item difficulty only | 0.709 | [0.705, 0.712] | 0.709 ± 0.007 | 0.597 | [0.590, 0.604] | 0.205 | 0.006 |
-| Logistic, AFM (skill + opportunities + item) | 0.718 | [0.714, 0.721] | 0.718 ± 0.004 | 0.591 | [0.584, 0.597] | 0.202 | 0.006 |
-| Logistic, PFA (skill + successes + failures + item) | 0.740 | [0.736, 0.743] | 0.740 ± 0.003 | 0.574 | [0.568, 0.580] | 0.195 | 0.006 |
-| **Logistic, PFA + history features (ships)** | 0.766 | [0.762, 0.770] | 0.766 ± 0.002 | 0.553 | [0.547, 0.558] | 0.186 | 0.015 |
-| Logistic full, isotonic-calibrated | 0.766 | [0.762, 0.770] | 0.766 ± 0.002 | 0.551 | [0.545, 0.557] | 0.185 | 0.002 |
-| HistGradientBoosting | 0.770 | [0.766, 0.774] | 0.770 ± 0.003 | 0.547 | [0.541, 0.553] | 0.184 | 0.005 |
-| HistGradientBoosting, isotonic-calibrated | 0.770 | [0.766, 0.774] | 0.770 ± 0.003 | 0.547 | [0.541, 0.553] | 0.184 | 0.003 |
+| Global base rate | 0.486 | [0.469, 0.506] | 0.500 ± 0.000 | 0.660 | [0.653, 0.667] | 0.234 | 0.000 |
+| Item difficulty only | 0.707 | [0.703, 0.711] | 0.707 ± 0.006 | 0.594 | [0.586, 0.601] | 0.204 | 0.005 |
+| Logistic, AFM (skill + opportunities + item) | 0.719 | [0.715, 0.723] | 0.720 ± 0.005 | 0.586 | [0.579, 0.592] | 0.200 | 0.006 |
+| Logistic, PFA (skill + successes + failures + item) | 0.741 | [0.734, 0.746] | 0.741 ± 0.003 | 0.570 | [0.564, 0.575] | 0.193 | 0.008 |
+| **Logistic, PFA + history features (ships)** | 0.765 | [0.758, 0.771] | 0.765 ± 0.002 | 0.550 | [0.544, 0.556] | 0.184 | 0.014 |
+| Logistic full, isotonic-calibrated | 0.765 | [0.758, 0.771] | 0.765 ± 0.002 | 0.549 | [0.543, 0.554] | 0.184 | 0.003 |
+| HistGradientBoosting | 0.769 | [0.762, 0.775] | 0.769 ± 0.002 | 0.544 | [0.538, 0.551] | 0.182 | 0.005 |
+| HistGradientBoosting, isotonic-calibrated | 0.769 | [0.762, 0.775] | 0.769 ± 0.002 | 0.544 | [0.538, 0.551] | 0.182 | 0.003 |
 
 The base rate's pooled AUC is below 0.5 only because its constant differs slightly between folds; its fold-mean AUC is 0.5.
 
@@ -42,13 +42,13 @@ The base rate's pooled AUC is below 0.5 only because its constant differs slight
 
 | Model | Log loss vs base | 95% CI | Rel. reduction | AUC vs item | 95% CI | Log loss vs item | 95% CI |
 |---|---|---|---|---|---|---|---|
-| Item difficulty only | -0.0674 | [-0.0698, -0.0649] | 10.1% | +0.0000 | [0.0000, 0.0000] | +0.0000 | [0.0000, 0.0000] |
-| Logistic, AFM (skill + opportunities + item) | -0.0734 | [-0.0759, -0.0707] | 11.0% | +0.0090 | [0.0068, 0.0116] | -0.0060 | [-0.0077, -0.0044] |
-| Logistic, PFA (skill + successes + failures + item) | -0.0903 | [-0.0937, -0.0868] | 13.6% | +0.0315 | [0.0266, 0.0368] | -0.0229 | [-0.0266, -0.0196] |
-| **Logistic, PFA + history features (ships)** | -0.1122 | [-0.1163, -0.1078] | 16.9% | +0.0573 | [0.0517, 0.0637] | -0.0448 | [-0.0499, -0.0406] |
-| Logistic full, isotonic-calibrated | -0.1133 | [-0.1175, -0.1089] | 17.0% | +0.0571 | [0.0514, 0.0634] | -0.0458 | [-0.0509, -0.0415] |
-| HistGradientBoosting | -0.1177 | [-0.1220, -0.1137] | 17.7% | +0.0615 | [0.0556, 0.0682] | -0.0502 | [-0.0553, -0.0458] |
-| HistGradientBoosting, isotonic-calibrated | -0.1176 | [-0.1219, -0.1136] | 17.7% | +0.0615 | [0.0558, 0.0680] | -0.0502 | [-0.0552, -0.0457] |
+| Item difficulty only | -0.0657 | [-0.0686, -0.0630] | 10.0% | +0.0000 | [0.0000, 0.0000] | +0.0000 | [0.0000, 0.0000] |
+| Logistic, AFM (skill + opportunities + item) | -0.0742 | [-0.0773, -0.0711] | 11.2% | +0.0129 | [0.0091, 0.0163] | -0.0085 | [-0.0109, -0.0060] |
+| Logistic, PFA (skill + successes + failures + item) | -0.0901 | [-0.0944, -0.0843] | 13.6% | +0.0343 | [0.0275, 0.0406] | -0.0244 | [-0.0291, -0.0195] |
+| **Logistic, PFA + history features (ships)** | -0.1105 | [-0.1158, -0.1041] | 16.7% | +0.0586 | [0.0514, 0.0654] | -0.0448 | [-0.0508, -0.0392] |
+| Logistic full, isotonic-calibrated | -0.1116 | [-0.1167, -0.1052] | 16.9% | +0.0584 | [0.0511, 0.0654] | -0.0459 | [-0.0519, -0.0399] |
+| HistGradientBoosting | -0.1157 | [-0.1212, -0.1090] | 17.5% | +0.0625 | [0.0550, 0.0693] | -0.0500 | [-0.0559, -0.0442] |
+| HistGradientBoosting, isotonic-calibrated | -0.1159 | [-0.1213, -0.1093] | 17.6% | +0.0626 | [0.0552, 0.0697] | -0.0502 | [-0.0562, -0.0445] |
 
 ## Temporal holdout: predicting what a student does next
 
@@ -56,41 +56,41 @@ The base rate's pooled AUC is below 0.5 only because its constant differs slight
 
 | Model | n | AUC | Log loss | Brier |
 |---|---|---|---|---|
-| Global base rate | 392 | 0.500 | 0.638 | 0.223 |
-| Item difficulty only | 392 | 0.677 | 0.567 | 0.191 |
-| Logistic, AFM (skill + opportunities + item) | 392 | 0.685 | 0.566 | 0.190 |
-| Logistic, PFA (skill + successes + failures + item) | 392 | 0.723 | 0.538 | 0.179 |
-| **Logistic, PFA + history features (ships)** | 392 | 0.749 | 0.523 | 0.172 |
-| Logistic full, isotonic-calibrated | 392 | 0.750 | 0.518 | 0.171 |
-| HistGradientBoosting | 392 | 0.749 | 0.522 | 0.172 |
-| HistGradientBoosting, isotonic-calibrated | 392 | 0.746 | 0.521 | 0.172 |
+| Global base rate | 395 | 0.500 | 0.662 | 0.234 |
+| Item difficulty only | 395 | 0.674 | 0.616 | 0.211 |
+| Logistic, AFM (skill + opportunities + item) | 395 | 0.688 | 0.612 | 0.208 |
+| Logistic, PFA (skill + successes + failures + item) | 395 | 0.714 | 0.601 | 0.203 |
+| **Logistic, PFA + history features (ships)** | 395 | 0.732 | 0.584 | 0.196 |
+| Logistic full, isotonic-calibrated | 395 | 0.735 | 0.577 | 0.195 |
+| HistGradientBoosting | 395 | 0.722 | 0.590 | 0.200 |
+| HistGradientBoosting, isotonic-calibrated | 395 | 0.728 | 0.585 | 0.198 |
 
 **Next ten attempts**
 
 | Model | n | AUC | Log loss | Brier |
 |---|---|---|---|---|
-| Global base rate | 3888 | 0.500 | 0.638 | 0.223 |
-| Item difficulty only | 3888 | 0.653 | 0.580 | 0.196 |
-| Logistic, AFM (skill + opportunities + item) | 3888 | 0.683 | 0.572 | 0.192 |
-| Logistic, PFA (skill + successes + failures + item) | 3888 | 0.722 | 0.547 | 0.182 |
-| **Logistic, PFA + history features (ships)** | 3888 | 0.758 | 0.523 | 0.173 |
-| Logistic full, isotonic-calibrated | 3888 | 0.758 | 0.521 | 0.172 |
-| HistGradientBoosting | 3888 | 0.756 | 0.524 | 0.173 |
-| HistGradientBoosting, isotonic-calibrated | 3888 | 0.755 | 0.525 | 0.174 |
+| Global base rate | 3921 | 0.500 | 0.643 | 0.225 |
+| Item difficulty only | 3921 | 0.681 | 0.587 | 0.200 |
+| Logistic, AFM (skill + opportunities + item) | 3921 | 0.687 | 0.590 | 0.201 |
+| Logistic, PFA (skill + successes + failures + item) | 3921 | 0.713 | 0.577 | 0.196 |
+| **Logistic, PFA + history features (ships)** | 3921 | 0.747 | 0.547 | 0.184 |
+| Logistic full, isotonic-calibrated | 3921 | 0.747 | 0.545 | 0.183 |
+| HistGradientBoosting | 3921 | 0.757 | 0.535 | 0.178 |
+| HistGradientBoosting, isotonic-calibrated | 3921 | 0.757 | 0.535 | 0.178 |
 
 ## Which model ships
 
-Gradient boosting minus the full logistic model, cross-validated AUC: **+0.0042**. The threshold, fixed in code before any run (`SHIP_THRESHOLD_AUC`), was +0.01. It was not met, so **the logistic model ships**: its coefficients can be read and explained to a teacher, and it runs in the browser as a weighted sum.
+Gradient boosting minus the full logistic model, cross-validated AUC: **+0.0040**. The threshold, fixed in code before any run (`SHIP_THRESHOLD_AUC`), was +0.01. It was not met, so **the logistic model ships**: its coefficients can be read and explained to a teacher, and it runs in the browser as a weighted sum.
 
 ## Calibration
 
 ![calibration](reports/calibration.png)
 
-Expected calibration error, out-of-fold: full logistic 0.015, calibrated 0.002; gradient boosting 0.005, calibrated 0.003. Isotonic calibration does not buy enough to justify shipping a second, non-linear stage, so the shipped model is uncalibrated.
+Expected calibration error, out-of-fold: full logistic 0.014, calibrated 0.003; gradient boosting 0.005, calibrated 0.003. Isotonic calibration does not buy enough to justify shipping a second, non-linear stage, so the shipped model is uncalibrated.
 
 ## How close to the ceiling
 
-The simulator knows each attempt's true p(correct). Used as a predictor on the same 165,028 question and exercise rows, it scores AUC **0.778** and log loss 0.539; no model can do better on these rows. The full logistic model scores AUC 0.760 and log loss 0.555 on them, and item difficulty alone 0.704.
+The simulator knows each attempt's true p(correct). Used as a predictor on the same 165,242 question and exercise rows, it scores AUC **0.777** and log loss 0.536; no model can do better on these rows. The full logistic model scores AUC 0.760 and log loss 0.552 on them, and item difficulty alone 0.702.
 
 ## Mastery recovery
 
@@ -98,30 +98,30 @@ estimated vs simulator-true final mastery per (student, skill), out-of-fold stud
 
 | Estimator | Pairs | Pearson | Spearman |
 |---|---|---|---|
-| Model, all skills attempted | 9,055 | 0.858 | 0.865 |
-| Laplace success rate, same pairs | 9,055 | 0.818 | 0.812 |
-| Model, skills with 5+ attempts | 8,924 | 0.859 | 0.866 |
-| Laplace, 5+ attempts | 8,924 | 0.822 | 0.817 |
+| Model, all skills attempted | 8,220 | 0.875 | 0.884 |
+| Laplace success rate, same pairs | 8,220 | 0.827 | 0.817 |
+| Model, skills with 5+ attempts | 8,116 | 0.877 | 0.885 |
+| Laplace, 5+ attempts | 8,116 | 0.830 | 0.821 |
 
 ![recovery](reports/mastery_recovery.png)
 
-**Where to call a skill mastered.** The policy declares mastery when the estimate at a skill's last practice reaches a threshold. Against simulator truth (true mastery >= 0.8) on 9,050 student-skill pairs with 3+ attempts, of which 27.1% are truly mastered:
+**Where to call a skill mastered.** The policy declares mastery when the estimate at a skill's last practice reaches a threshold. Against simulator truth (true mastery >= 0.8) on 8,213 student-skill pairs with 3+ attempts, of which 28.2% are truly mastered:
 
 | Threshold | Precision | Recall | F1 | Share declared mastered |
 |---|---|---|---|---|
-| 0.7 | 0.445 | 0.989 | 0.614 | 60.3% |
-| 0.75 | 0.500 | 0.967 | 0.659 | 52.4% |
-| 0.8 | 0.578 | 0.925 | 0.712 | 43.3% |
-| 0.85 | 0.685 | 0.804 | 0.740 | 31.8% |
-| 0.9 | 0.824 | 0.525 | 0.641 | 17.2% |
+| 0.7 | 0.455 | 0.991 | 0.624 | 61.5% |
+| 0.75 | 0.511 | 0.978 | 0.671 | 54.1% |
+| 0.8 | 0.594 | 0.942 | 0.729 | 44.8% |
+| 0.85 | 0.717 | 0.844 | 0.776 | 33.3% |
+| 0.9 | 0.880 | 0.543 | 0.671 | 17.4% |
 
 The shipped default is 0.85, chosen from this table on an earlier run of the same simulator. A false "mastered" moves a student on too early, so precision is weighted more than recall. It is tuned to the simulator and must be re-checked on real data.
 
 ## Learning curves
 
-**Raw curves mostly do not look like learning.** Observed error at a skill's fifth opportunity is lower than at its first for only **16 of 51** skills (at least 30 attempts at both points). That is not because the simulated students do not learn -- they do, by construction -- but because opportunity number is confounded with curriculum order: every lesson puts its easier quiz questions before its harder graded exercises, so opportunities 1-3 are mostly easy items and 4-5 hard ones. The model's out-of-fold prediction (orange) follows the observed curve, so it has learned the item mix rather than misread it.
+**Raw curves mostly do not look like learning.** Observed error at a skill's fifth opportunity is lower than at its first for only **11 of 50** skills (at least 30 attempts at both points). That is not because the simulated students do not learn -- they do, by construction -- but because opportunity number is confounded with curriculum order: every lesson puts its easier quiz questions before its harder graded exercises, so opportunities 1-3 are mostly easy items and 4-5 hard ones. The model's out-of-fold prediction (orange) follows the observed curve, so it has learned the item mix rather than misread it.
 
-**Adjusted for item difficulty** (outcome minus the out-of-fold item-only prediction), success at the fifth opportunity is higher than at the first for **32 of 51** skills. Pooled, the adjusted curve rises for the first few opportunities and then flattens and dips: later opportunities are increasingly retries, made by the students who were struggling, which is a selection effect a raw per-opportunity average cannot remove. On real data this is the plot to read, and the raw one is the plot to distrust.
+**Adjusted for item difficulty** (outcome minus the out-of-fold item-only prediction), success at the fifth opportunity is higher than at the first for **34 of 50** skills. Pooled, the adjusted curve rises for the first few opportunities and then flattens and dips: later opportunities are increasingly retries, made by the students who were struggling, which is a selection effect a raw per-opportunity average cannot remove. On real data this is the plot to read, and the raw one is the plot to distrust.
 
 ![adjusted learning curve](reports/learning_curve_adjusted.png)
 
@@ -133,18 +133,18 @@ The main simulator generates answers from a logistic function of continuous mast
 
 | Model | AUC (pooled) | 95% CI | AUC fold mean ± sd | Log loss | 95% CI | Brier | ECE |
 |---|---|---|---|---|---|---|---|
-| Global base rate | 0.490 | [0.474, 0.506] | 0.500 ± 0.000 | 0.606 | [0.597, 0.615] | 0.208 | 0.000 |
-| Item difficulty only | 0.749 | [0.742, 0.756] | 0.749 ± 0.007 | 0.521 | [0.511, 0.532] | 0.175 | 0.003 |
-| Logistic, AFM (skill + opportunities + item) | 0.803 | [0.797, 0.809] | 0.803 ± 0.008 | 0.480 | [0.470, 0.490] | 0.159 | 0.015 |
-| Logistic, PFA (skill + successes + failures + item) | 0.863 | [0.860, 0.865] | 0.863 ± 0.003 | 0.415 | [0.408, 0.422] | 0.134 | 0.023 |
-| **Logistic, PFA + history features (ships)** | 0.880 | [0.878, 0.882] | 0.880 ± 0.003 | 0.390 | [0.385, 0.396] | 0.124 | 0.027 |
-| Logistic full, isotonic-calibrated | 0.880 | [0.878, 0.882] | 0.880 ± 0.003 | 0.385 | [0.379, 0.392] | 0.123 | 0.003 |
-| HistGradientBoosting | 0.897 | [0.895, 0.899] | 0.897 ± 0.003 | 0.360 | [0.353, 0.365] | 0.114 | 0.009 |
-| HistGradientBoosting, isotonic-calibrated | 0.897 | [0.895, 0.900] | 0.897 ± 0.003 | 0.359 | [0.353, 0.365] | 0.114 | 0.004 |
+| Global base rate | 0.488 | [0.474, 0.504] | 0.500 ± 0.000 | 0.613 | [0.604, 0.622] | 0.211 | 0.006 |
+| Item difficulty only | 0.739 | [0.733, 0.747] | 0.740 ± 0.007 | 0.534 | [0.523, 0.546] | 0.180 | 0.005 |
+| Logistic, AFM (skill + opportunities + item) | 0.799 | [0.794, 0.805] | 0.799 ± 0.005 | 0.490 | [0.480, 0.500] | 0.162 | 0.021 |
+| Logistic, PFA (skill + successes + failures + item) | 0.861 | [0.858, 0.863] | 0.861 ± 0.003 | 0.421 | [0.413, 0.429] | 0.137 | 0.025 |
+| **Logistic, PFA + history features (ships)** | 0.878 | [0.876, 0.880] | 0.878 ± 0.002 | 0.397 | [0.390, 0.404] | 0.127 | 0.028 |
+| Logistic full, isotonic-calibrated | 0.878 | [0.876, 0.880] | 0.878 ± 0.002 | 0.392 | [0.385, 0.399] | 0.126 | 0.003 |
+| HistGradientBoosting | 0.895 | [0.893, 0.897] | 0.895 ± 0.003 | 0.366 | [0.359, 0.373] | 0.117 | 0.009 |
+| HistGradientBoosting, isotonic-calibrated | 0.895 | [0.893, 0.897] | 0.895 ± 0.003 | 0.365 | [0.359, 0.372] | 0.117 | 0.004 |
 
-Oracle AUC under this simulator: 0.943; full logistic 0.878.
+Oracle AUC under this simulator: 0.943; full logistic 0.876.
 
-Mastery recovery under this simulator: model Pearson 0.722, Laplace 0.597 (9,383 pairs).
+Mastery recovery under this simulator: model Pearson 0.708, Laplace 0.583 (9,458 pairs).
 
 Gradient boosting minus full logistic AUC here: **+0.0168**, which **exceeds** the 0.01 threshold. Under a process with discrete mastery the linear logistic model underfits: gradient boosting beats it clearly, and the logistic model sits further below the oracle than it does on the main simulator. The shipping decision is still made on the main run, and still goes to the logistic model for explainability and a browser that can only evaluate a weighted sum, but this is the strongest evidence in this report that the model family is a choice with a cost. If real learning turns out to be step-like, a knowledge-tracing model (or boosting) is worth the loss of simplicity.
 
@@ -154,37 +154,37 @@ Mean over the five training folds, and whether the sign held in all five. A coef
 
 | Feature | Mean coefficient | Same sign in every fold |
 |---|---|---|
-| `attempt_log` | +0.489 | yes |
-| `is_retry` | -0.181 | yes |
-| `decay_succ` | +0.008 | yes |
+| `attempt_log` | +0.399 | yes |
+| `is_retry` | -0.129 | yes |
+| `decay_succ` | +0.007 | yes |
 | `decay_fail` | +0.010 | yes |
-| `days_since_log` | +0.055 | yes |
-| `no_history` | +0.084 | yes |
-| `partial_rate` | +0.374 | yes |
-| `has_partial` | -0.101 | yes |
-| `err_syntax` | -0.512 | yes |
-| `err_name` | -0.482 | yes |
-| `err_type` | -0.351 | yes |
+| `days_since_log` | +0.005 | no |
+| `no_history` | +0.130 | yes |
+| `partial_rate` | +0.319 | yes |
+| `has_partial` | -0.079 | yes |
+| `err_syntax` | -0.517 | yes |
+| `err_name` | -0.452 | yes |
+| `err_type` | -0.353 | yes |
 | `err_other` | +0.000 | no |
-| `exposure_log` | +0.691 | yes |
-| `prereq_min` | +1.721 | yes |
-| `dur_rushed` | -0.617 | yes |
-| `dur_long` | -0.307 | yes |
-| `dur_outlier` | -0.327 | yes |
-| `kind_exercise` | -1.093 | yes |
-| `kind_test` | -1.718 | yes |
+| `exposure_log` | +0.661 | yes |
+| `prereq_min` | +1.712 | yes |
+| `dur_rushed` | -0.950 | yes |
+| `dur_long` | -0.246 | yes |
+| `dur_outlier` | -0.764 | yes |
+| `kind_exercise` | -1.064 | yes |
+| `kind_test` | -1.595 | yes |
 | `kind_quiz` | +0.000 | no |
 
 Coefficients of exactly zero (`err_other`, `kind_quiz`) are features the simulator never produces (no teacher-assigned quizzes, and every simulated error class falls into a named group). They carry no weight because they carry no data, and will stay at zero until real data exercises them.
 
-The largest history weight is `prereq_min` (+1.72). In the simulator, prerequisites slow learning by construction, so a heavy prerequisite weight partly measures the simulator's own assumption.
+The largest history weight is `prereq_min` (+1.71). In the simulator, prerequisites slow learning by construction, so a heavy prerequisite weight partly measures the simulator's own assumption.
 
 ## Where this is weakest
 
 - **The simulator does much of the work.** The data were generated by a process built from the same ideas the features encode: mastery that rises with attempts, prerequisites that slow learning, errors that depend on mastery. Good numbers here show the pipeline is correct and can recover a signal *when that signal exists in this form*. They do not show real students behave this way. The BKT robustness run narrows that gap a little; it does not close it.
-- **On the main simulator, mastery recovery is only modestly better than counting.** A Laplace-smoothed success rate reaches Pearson 0.818 against the model's 0.858. Most of what the model knows about a skill is how often the student got it right. Under the BKT simulator the gap is wider (model 0.722, Laplace 0.597), but recovery itself is lower.
+- **On the main simulator, mastery recovery is only modestly better than counting.** A Laplace-smoothed success rate reaches Pearson 0.827 against the model's 0.875. Most of what the model knows about a skill is how often the student got it right. Under the BKT simulator the gap is wider (model 0.708, Laplace 0.583), but recovery itself is lower.
 - **The linear model underfits step-like learning.** See the robustness section: under BKT, gradient boosting beats it by more than the shipping threshold, and the logistic model sits well below the oracle.
-- **The next-attempt holdout is small**: 392 predictions, one per student, so its AUC moves by a few hundredths with the seed. The next-ten version and the cross-validation are the numbers to lean on.
+- **The next-attempt holdout is small**: 395 predictions, one per student, so its AUC moves by a few hundredths with the seed. The next-ten version and the cross-validation are the numbers to lean on.
 - **The mastery threshold (0.85) was tuned on the simulator** and has no real-data backing.
 - **No real data has been through it.** Production event volume is thin, and the log cannot say which unit test questions a student missed, which course a test belonged to, or the order of events within a flush.
 - **The tags are partly automatic.** 687 end-of-unit items were tagged by keyword, spot-checked at 20 of 24; see `assets/data/skills.json` `itemSource`. Those items only reach the model as whole-unit tests, which limits the damage.

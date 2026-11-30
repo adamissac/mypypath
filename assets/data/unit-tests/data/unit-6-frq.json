@@ -54,7 +54,238 @@
           70
         ],
         "expect": 0
+      },
+      {
+        "args": [
+          [
+            {
+              "score": 10
+            },
+            {
+              "score": 90
+            },
+            {
+              "score": 50
+            },
+            {
+              "score": 70
+            }
+          ],
+          50
+        ],
+        "expect": 0.75,
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "score": 0
+            }
+          ],
+          0
+        ],
+        "expect": 1,
+        "hidden": true
       }
+    ]
+  },
+  {
+    "id": "u6d-f2",
+    "title": "Top scorers",
+    "prompt": "Write a function named top_names that takes a list of dictionaries with \"name\" and \"score\" keys and a number n, builds a DataFrame, and returns the names of the n highest scores as a list, highest first. Use nlargest. Return the list, do not print it.",
+    "starter": "import pandas as pd\n\ndef top_names(records, n):\n    # your code here\n    pass\n",
+    "entry": "top_names",
+    "cases": [
+      {
+        "args": [
+          [
+            {
+              "name": "Ada",
+              "score": 90
+            },
+            {
+              "name": "Bo",
+              "score": 75
+            },
+            {
+              "name": "Cy",
+              "score": 82
+            }
+          ],
+          2
+        ],
+        "expect": [
+          "Ada",
+          "Cy"
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "name": "Di",
+              "score": 1
+            }
+          ],
+          1
+        ],
+        "expect": [
+          "Di"
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "name": "Ed",
+              "score": 5
+            },
+            {
+              "name": "Fi",
+              "score": 9
+            }
+          ],
+          2
+        ],
+        "expect": [
+          "Fi",
+          "Ed"
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "name": "Gu",
+              "score": 3
+            },
+            {
+              "name": "Hal",
+              "score": 8
+            },
+            {
+              "name": "Ivo",
+              "score": 6
+            }
+          ],
+          1
+        ],
+        "expect": [
+          "Hal"
+        ],
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "name": "Jo",
+              "score": -2
+            },
+            {
+              "name": "Kim",
+              "score": -1
+            },
+            {
+              "name": "Lu",
+              "score": -3
+            }
+          ],
+          3
+        ],
+        "expect": [
+          "Kim",
+          "Jo",
+          "Lu"
+        ],
+        "hidden": true
+      }
+    ],
+    "packages": [
+      "pandas"
+    ]
+  },
+  {
+    "id": "u6d-f3",
+    "title": "Band the scores",
+    "prompt": "Write a function named band_counts that takes a list of scores from 0 to 100 and puts each in a band with pandas.cut, using the edges [0, 50, 75, 100] and the labels \"low\", \"mid\" and \"high\". A score exactly on an edge goes in the lower band, which is what pandas.cut does by default, and a score of 0 belongs to \"low\", so pass include_lowest=True. Return a dictionary mapping each of the three labels to how many scores fell in it, including labels with a count of 0. Return the dictionary, do not print it.",
+    "starter": "import pandas as pd\n\ndef band_counts(scores):\n    # your code here\n    pass\n",
+    "entry": "band_counts",
+    "cases": [
+      {
+        "args": [
+          [
+            10,
+            60,
+            90,
+            95
+          ]
+        ],
+        "expect": {
+          "low": 1,
+          "mid": 1,
+          "high": 2
+        }
+      },
+      {
+        "args": [
+          [
+            0,
+            50,
+            51,
+            75,
+            76
+          ]
+        ],
+        "expect": {
+          "low": 2,
+          "mid": 2,
+          "high": 1
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expect": {
+          "low": 0,
+          "mid": 0,
+          "high": 0
+        }
+      },
+      {
+        "args": [
+          [
+            100,
+            100
+          ]
+        ],
+        "expect": {
+          "low": 0,
+          "mid": 0,
+          "high": 2
+        },
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            49,
+            74,
+            99
+          ]
+        ],
+        "expect": {
+          "low": 1,
+          "mid": 1,
+          "high": 1
+        },
+        "hidden": true
+      }
+    ],
+    "packages": [
+      "pandas"
     ]
   }
 ]

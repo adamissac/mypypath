@@ -2145,7 +2145,7 @@ async function paintQuizPicker() {
 
   list.innerHTML = '';
   list.appendChild(el('p', 'cr-empty-note', 'Loading the questions for that unit…'));
-  quizBank = await BANK.load(unit);
+  quizBank = BANK.live(await BANK.load(unit));
   list.innerHTML = '';
 
   const kinds = $('[data-cr-quiz-kinds]');

@@ -52,7 +52,277 @@
             5
           ]
         }
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "P",
+              "score": 1
+            },
+            {
+              "city": "P",
+              "score": 2
+            },
+            {
+              "city": "P",
+              "score": 6
+            }
+          ]
+        ],
+        "expect": {
+          "P": [
+            3,
+            3
+          ]
+        },
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "M",
+              "score": 4
+            },
+            {
+              "city": "N",
+              "score": 8
+            }
+          ]
+        ],
+        "expect": {
+          "M": [
+            1,
+            4
+          ],
+          "N": [
+            1,
+            8
+          ]
+        },
+        "hidden": true
       }
+    ]
+  },
+  {
+    "id": "u7d-f2",
+    "title": "Highest per group",
+    "prompt": "Write a function named city_max that takes a list of dictionaries with \"city\" and \"score\" keys, groups them by city with pandas, and returns a dictionary mapping each city to its highest score as a plain Python number. Return the dictionary, do not print it.",
+    "starter": "import pandas as pd\n\ndef city_max(records):\n    # your code here\n    pass\n",
+    "entry": "city_max",
+    "cases": [
+      {
+        "args": [
+          [
+            {
+              "city": "A",
+              "score": 10
+            },
+            {
+              "city": "A",
+              "score": 30
+            },
+            {
+              "city": "B",
+              "score": 20
+            }
+          ]
+        ],
+        "expect": {
+          "A": 30,
+          "B": 20
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "X",
+              "score": 5
+            }
+          ]
+        ],
+        "expect": {
+          "X": 5
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "P",
+              "score": -1
+            },
+            {
+              "city": "Q",
+              "score": -5
+            },
+            {
+              "city": "P",
+              "score": -9
+            }
+          ]
+        ],
+        "expect": {
+          "P": -1,
+          "Q": -5
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "M",
+              "score": 2.5
+            },
+            {
+              "city": "M",
+              "score": 2.5
+            }
+          ]
+        ],
+        "expect": {
+          "M": 2.5
+        },
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "C",
+              "score": 1
+            },
+            {
+              "city": "D",
+              "score": 2
+            },
+            {
+              "city": "E",
+              "score": 3
+            }
+          ]
+        ],
+        "expect": {
+          "C": 1,
+          "D": 2,
+          "E": 3
+        },
+        "hidden": true
+      }
+    ],
+    "packages": [
+      "pandas"
+    ]
+  },
+  {
+    "id": "u7d-f3",
+    "title": "Above the group mean",
+    "prompt": "Write a function named above_city_mean that takes a list of dictionaries with \"city\" and \"score\" keys and returns how many rows score strictly above the mean of their own city. Use groupby with transform so every row can be compared with its city's mean. Return the count as a plain int, do not print it.",
+    "starter": "import pandas as pd\n\ndef above_city_mean(records):\n    # your code here\n    pass\n",
+    "entry": "above_city_mean",
+    "cases": [
+      {
+        "args": [
+          [
+            {
+              "city": "A",
+              "score": 10
+            },
+            {
+              "city": "A",
+              "score": 20
+            },
+            {
+              "city": "B",
+              "score": 5
+            }
+          ]
+        ],
+        "expect": 1
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "A",
+              "score": 1
+            },
+            {
+              "city": "A",
+              "score": 1
+            }
+          ]
+        ],
+        "expect": 0
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "X",
+              "score": 0
+            },
+            {
+              "city": "X",
+              "score": 9
+            },
+            {
+              "city": "X",
+              "score": 3
+            },
+            {
+              "city": "Y",
+              "score": 7
+            },
+            {
+              "city": "Y",
+              "score": 8
+            }
+          ]
+        ],
+        "expect": 2
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "Z",
+              "score": 4
+            }
+          ]
+        ],
+        "expect": 0,
+        "hidden": true
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "P",
+              "score": 10
+            },
+            {
+              "city": "Q",
+              "score": 1
+            },
+            {
+              "city": "P",
+              "score": 0
+            },
+            {
+              "city": "Q",
+              "score": 3
+            }
+          ]
+        ],
+        "expect": 2,
+        "hidden": true
+      }
+    ],
+    "packages": [
+      "pandas"
     ]
   }
 ]

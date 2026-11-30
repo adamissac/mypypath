@@ -248,6 +248,31 @@ change one side alone and `tests/recommend-parity.test.js` or
   (see the note at the top of `events.js`).
 - The retraining procedure lives in `.claude/skills/pypath-ml/`.
 
+## End-of-unit tests: fair first, then hard
+
+Pools live in `assets/data/unit-tests/` (Foundations, hand-written JSON) and
+`assets/data/unit-tests/data/` (written by `node scripts/build-data-unit-tests.cjs`
+from `scripts/data-unit-tests-pool.cjs` and the `-frq*.cjs` files). A paper
+draws 10 MCQs and 1 free-response problem.
+
+- **Run `python3 scripts/verify-unit-tests.py` after any change.** It runs
+  every code question against its keyed answer and grades every problem's
+  cases against the reference in `tests/fixtures/unit-test-reference.py`.
+  Every correct-answer check here was a real bug: three Unit 1 problems had
+  `kind: "generated"` cases the grader cannot run, and a Data answer key said
+  a merge on int vs text keys "matches nothing" when the lesson teaches that
+  it raises.
+- **Never change a question in place.** Papers and quizzes store question ids
+  and the review screen reads the live pool. Mark the old one
+  `"retired": true` (kept for lookups, never drawn or offered) and add the
+  new one under a new id.
+- **Test only what the unit's lessons teach.** `def` and `return` arrive in
+  Unit 3, so Units 1–2 starters write the function and `return result`;
+  `result = None` makes a blank answer score zero.
+- `tests/unit-test-content.test.js` holds the structure: no answer slot over
+  40% of a pool, at most 5% of answers given away by being the longest
+  choice, at least 20 live MCQs and 3 problems per unit.
+
 ## The Python for Data pages are generated
 
 `data.html`, `courses.html` and everything under `data/` are written by

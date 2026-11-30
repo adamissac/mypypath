@@ -144,6 +144,13 @@
     return (ids || []).map(function (id) { return byId[id]; }).filter(Boolean);
   }
 
+  /* What a teacher may add to a new quiz. A retired question is kept in the
+     bank so pick() still finds it for a quiz set before it was retired, but it
+     is not offered again. */
+  function live(bank) {
+    return (bank || []).filter(function (q) { return q && !q.retired; });
+  }
+
   /* Which kinds a unit can offer, for the picker to say so up front rather
      than leaving a teacher to scroll and discover it. */
   function kindsIn(bank) {
@@ -172,6 +179,7 @@
     merge: merge,
     sortForPicker: sortForPicker,
     pick: pick,
+    live: live,
     kindsIn: kindsIn,
     load: load
   };
