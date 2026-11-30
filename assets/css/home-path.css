@@ -2270,3 +2270,143 @@ html:not([data-course="data"]) .home-person .home-person__helmet img {
   .path-stop-card__unit { font-size: .75rem; line-height: 1.2; padding-block: .15rem; }
   .path-stop-card__meta { font-size: .8rem; line-height: 1.2; margin-bottom: .35rem; }
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   HERO — the climb, full bleed
+   ═══════════════════════════════════════════════════════════
+   Replaces "words on the left, mountain on the right". The words sit
+   centred in the sky; the summit floats over a ridge line that runs the
+   full width of the window; every numbered stop on the mountain is a link
+   to its unit (generated: scripts/build-hero-stops.mjs). Scoped to
+   .home-hero--scene and written with that class doubled up so it outranks
+   the earlier hero layers above without !important. No gradients: the site
+   bans them (tests/course-theme.test.js), so depth is layered flat shapes. */
+
+.home-hero.home-hero--scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: calc(100svh - var(--header-height, 76px));
+  padding: clamp(1.5rem, 4.5vh, 3.25rem) 0 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.home-hero.home-hero--scene .home-hero__sky {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  width: min(900px, calc(100% - 2.5rem));
+}
+.home-hero.home-hero--scene .home-brand { font-size: clamp(3rem, 5.6vw, 5.2rem); }
+.home-hero.home-hero--scene .home-hero__headline {
+  margin: 0.7rem 0 0.45rem;
+  font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+}
+.home-hero.home-hero--scene .home-hero__lead { margin: 0 auto 1.2rem; max-width: 56ch; }
+.home-hero.home-hero--scene .home-cta-row { justify-content: center; }
+
+/* The ridge line along the bottom, edge to edge, three layers deep. */
+.home-hero.home-hero--scene .home-hero__ridges {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(130px, 27vh, 280px);
+}
+.home-hero__ridge--far { fill: color-mix(in srgb, var(--home-line) 12%, var(--home-mist)); }
+.home-hero__ridge--mid { fill: color-mix(in srgb, var(--home-line-deep) 20%, var(--home-mist)); }
+.home-hero__ridge--near { fill: color-mix(in srgb, var(--home-ink) 26%, var(--home-mist)); }
+[data-theme="dark"] .home-hero__ridge--far { fill: color-mix(in srgb, var(--home-line) 10%, var(--home-mist)); }
+[data-theme="dark"] .home-hero__ridge--mid { fill: color-mix(in srgb, var(--home-line) 16%, var(--home-mist)); }
+[data-theme="dark"] .home-hero__ridge--near { fill: color-mix(in srgb, var(--home-line) 24%, var(--home-mist)); }
+
+/* The summit floats over the ridges, as large as the window allows below the
+   words, never smaller than a size that keeps the stops easy to hit. */
+.home-hero.home-hero--scene .home-summit {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  /* Sized from the window's height so the whole island, waterfall and all,
+     is on the first screen: the banner, header and words above take about
+     450px of it. */
+  width: clamp(340px, min(64vw, calc(100svh - 450px)), 680px);
+  max-width: calc(100% - 2rem);
+  margin: clamp(0.5rem, 2vh, 1.5rem) auto 0;
+  overflow: visible;
+}
+.home-hero.home-hero--scene .home-summit__moon { width: 100%; }
+
+/* The scene invites the scroll on its own, and the trail below introduces
+   itself; a hint pinned to the bottom edge landed on the island. */
+.home-hero.home-hero--scene .home-hero__scrollhint { display: none; }
+
+/* ── The stops: real links over the drawn circles ── */
+.home-stops { position: absolute; inset: 0; z-index: 2; }
+.home-stop {
+  position: absolute;
+  width: max(26px, 5%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  text-decoration: none;
+}
+.home-stop::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+.home-stop:hover::before,
+.home-stop:focus-visible::before {
+  border-color: var(--home-line);
+  transform: scale(1.12);
+}
+.home-stop:focus-visible { outline: none; }
+.home-stop__label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--home-ink);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--home-ink) 70%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-4px, -50%);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.home-stop__label b { font-weight: 800; color: color-mix(in srgb, #ffffff 70%, var(--home-line)); }
+.home-stop--left .home-stop__label { left: auto; right: calc(100% + 8px); transform: translate(4px, -50%); }
+.home-stop:hover .home-stop__label,
+.home-stop:focus-visible .home-stop__label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+[data-theme="dark"] .home-stop__label { background: var(--home-line); color: #06131d; }
+[data-theme="dark"] .home-stop__label b { color: #06131d; }
+
+/* Phones: words first, then the summit as wide as the screen allows. */
+@media (max-width: 767px) {
+  .home-hero.home-hero--scene { min-height: auto; padding-top: clamp(1.5rem, 4vh, 2.25rem); }
+  .home-hero.home-hero--scene .home-summit { width: min(92vw, 440px); margin-top: 0.75rem; margin-bottom: 2.5rem; }
+  .home-hero.home-hero--scene .home-hero__ridges { height: 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-stop::before, .home-stop__label { transition: none; }
+}

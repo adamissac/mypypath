@@ -283,6 +283,16 @@ rebuild; SEO-002's unit descriptions sat that way for six weeks. Change
 so on a clean tree it should print nothing. The unit card icons for both
 courses come from `scripts/unit-icons.cjs`.
 
+## The home hero is one scene, and its stops are generated
+
+The hero is full bleed: words centred in the sky, the summit floating over a
+ridge line across the window, sized from the window height so the whole
+island is on the first screen (`tests/browser/hero.mjs`). The ten numbered
+stops on the mountain are links written by `node scripts/build-hero-stops.mjs`
+from `summit-art.svg`'s own coordinates and `courses.json`; never hand-edit the
+`hero-stops` region. Moving a stop in the art means re-running it, and
+`tests/home-hero.test.js` fails until you do.
+
 ## Checks
 
 - `npm test` — unit tests (vitest)
