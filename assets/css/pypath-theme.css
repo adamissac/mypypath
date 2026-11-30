@@ -667,6 +667,12 @@ html.reduced-motion.js-enabled [data-reveal] {
   max-width: 42ch;
 }
 
+/* A mouse does not need a 44px row per link; at that pitch four links ran
+   54px apart and the column read as scattered. Phones get 44px back below. */
+.site-footer .footer-col .footer-links { gap: .25rem; }
+.site-footer .footer-col .footer-links a { min-height: 2rem; }
+.site-footer .footer-heading { margin-bottom: .5rem; }
+
 /* ── Global content gutters ─────────────────────────────── */
 main .container,
 .section .container {
@@ -715,6 +721,31 @@ main .container,
     padding-left: 1.25rem;
     padding-right: 1.25rem;
   }
+
+  /* One column on a phone. The two-column rule above outranks pypath-fast's
+     own phone rule (.footer-grid alone), which is why the footer kept squeezing
+     the link list against the screen edge with 54px between each link. */
+  .site-footer .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .site-footer .footer-col {
+    padding-top: 1.25rem;
+    border-top: 1px solid color-mix(in srgb, var(--pp-ink) 8%, transparent);
+  }
+
+  .site-footer .footer-heading {
+    margin-bottom: 0.25rem;
+  }
+
+  /* Two by two, keeping each link a 44px tap target with no extra gap. */
+  .site-footer .footer-col .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+  .site-footer .footer-col .footer-links a { min-height: 44px; }
 }
 
 /* ── Curriculum / unit cards ────────────────────────────── */
@@ -2084,6 +2115,9 @@ body.lesson-reading .editor-toolbar-small button { min-height: 40px; padding: 8p
 body.lesson-reading .btn-run { background: var(--pp-line-ink); color: var(--panel); border-color: var(--pp-line-ink); }
 body.lesson-reading .btn-reset, body.lesson-reading .btn-clear { background: var(--panel); color: var(--pp-ink-soft); border: 1px solid var(--pp-border); }
 body.lesson-reading .btn-reset:hover, body.lesson-reading .btn-clear:hover { background: var(--pp-fog); border-color: var(--pp-line-ink); }
+/* style.css names Inter, which the site never loads, so these fell back to the
+   system face and sat beside the site font on every lesson. */
+.btn-reset, .btn-clear, .reflection-input { font-family: inherit; }
 body.lesson-reading .editor-output { background: var(--pp-fog); border-top: 1px solid var(--pp-border); color: var(--pp-ink); padding: 16px; min-height: 72px; }
 body.lesson-reading .editor-keyboard-hint { margin: 0; padding: 10px 12px; font-size: .75rem; color: var(--pp-muted); line-height: 1.5; border-top: 1px solid var(--pp-border); }
 body.lesson-reading .CodeMirror { border-radius: 0; font-size: 14px; line-height: 1.75; }
@@ -2294,6 +2328,20 @@ html body.page-unit .sidebar-toggle-btn, .lesson-back-link {
   display:inline-flex !important; align-items:center; min-height:44px;
   padding:10px 16px; border:1px solid var(--pp-border); border-radius:10px;
   font:inherit; font-weight:600; color:var(--pp-ink); background:var(--panel);
+}
+/* The two controls are a pair: same height, same type, one line each. Before
+   this they wrapped to two lines at 390px, the link underlined and the button
+   not, so they read as two unrelated boxes. They now share the row and wrap
+   as whole buttons, never mid-label, on the narrowest phones. */
+@media (max-width: 980px) {
+  html body.page-unit .sidebar-toggle { flex-wrap:wrap; gap:10px; }
+  html body.page-unit .sidebar-toggle-btn,
+  html body.page-unit .lesson-back-link {
+    flex:1 1 auto; justify-content:center; gap:8px;
+    min-height:44px; padding:10px 14px; border-radius:12px !important;
+    font-size:0.92rem; line-height:1.2; white-space:nowrap; text-decoration:none;
+  }
+  html body.page-unit .lesson-back-link::before { content:"\2190"; opacity:.75; }
 }
 @media (max-width: 980px) {
   html body.page-unit .course-sidebar {

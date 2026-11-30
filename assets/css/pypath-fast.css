@@ -2721,6 +2721,26 @@ html.reduced-motion.page-from-nav main {
   .page-sandbox .sandbox-ide-actions .btn {
     min-height: 44px;
   }
+
+  /* On a phone the actions are Run, Save (with its export caret) and Delete,
+     at one height: Run had been taller than its neighbours, and three
+     labelled buttons do not fit one phone-width row (Delete's label was wider
+     than the room it was given). */
+  .page-sandbox .sandbox-ide-actions { flex-wrap: wrap; }
+  .page-sandbox .sandbox-ide-actions > * { flex: 1 1 auto; min-width: 0; }
+  /* Run is the main action: the full row on its own, Save and Delete below. */
+  .page-sandbox .sandbox-ide-actions > .sandbox-run-btn { flex-basis: 100%; }
+  .page-sandbox .sandbox-ide-actions .btn,
+  .page-sandbox .sandbox-save-group > * {
+    height: 44px;
+    min-height: 44px;
+  }
+  .page-sandbox .sandbox-ide-actions .btn {
+    justify-content: center;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+  .page-sandbox .sandbox-save-group .sandbox-save-btn { flex: 1 1 auto; min-width: 0; }
 }
 
 /* ------------------------------------------------------- the open dropdown */
@@ -2896,3 +2916,23 @@ html.reduced-motion.page-from-nav main {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* The sandbox editor's own textarea is only seen when the code editor library
+   cannot load (offline, a blocked CDN). It is still the place to type, so it
+   looks like an editor rather than a bare browser box. Hidden by the editor
+   library once it loads, so this never affects the normal page. */
+.page-sandbox #code-editor {
+  display: block;
+  width: 100%;
+  min-height: 22rem;
+  padding: 1rem 1.1rem;
+  border: 0;
+  border-radius: .6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: inherit;
+  background: transparent;
+  resize: vertical;
+}
+.page-sandbox #code-editor:focus-visible { outline: 3px solid var(--pp-line, #0ea5e9); outline-offset: -3px; }
