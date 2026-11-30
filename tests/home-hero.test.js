@@ -1,52 +1,45 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { JSDOM } from 'jsdom';
+import { execFileSync } from 'node:child_process';
+import { stopPositions } from '../scripts/build-hero-stops.mjs';
 
-/* The home hero is giant type with the course art behind it. The owner has
- * turned down "words beside a picture", "words above a picture" and a
- * full-bleed scene; these pin the shape that was chosen. Layout, fit and
- * overflow are measured in a real browser by tests/browser/hero.mjs. */
+/* The home hero's unit stops are links laid over the circles drawn in
+ * summit-art.svg. They are generated from the art and courses.json so they
+ * can never point at empty sky or at the wrong unit. */
 
 const html = fs.readFileSync('index.html', 'utf8');
-const css = fs.readFileSync('assets/css/home-path.css', 'utf8');
-const doc = new JSDOM(html).window.document;
-const hero = doc.querySelector('.home-hero');
+const courses = JSON.parse(fs.readFileSync('assets/data/courses.json', 'utf8')).courses;
 
-describe('the home hero', () => {
-  it('is the giant-type hero, and none of the earlier layouts', () => {
-    expect(hero.classList.contains('home-hero--type')).toBe(true);
-    expect(html).not.toMatch(/home-hero__content|home-hero--scene|home-stops/);
+describe('the hero stops', () => {
+  it('are current with the artwork and the course list', () => {
+    expect(() => execFileSync('node', ['scripts/build-hero-stops.mjs', '--check'], { stdio: 'pipe' })).not.toThrow();
   });
 
-  it('has one heading, the headline itself, naming what you learn', () => {
-    const h1s = doc.querySelectorAll('h1');
-    expect(h1s).toHaveLength(1);
-    expect(hero.getAttribute('aria-labelledby')).toBe(h1s[0].id);
-    expect(h1s[0].textContent.replace(/\s+/g, ' ').trim()).toBe('Learn Python. One stop at a time.');
-    expect(h1s[0].querySelector('.home-hero__word--art').textContent).toBe('Python.');
+  it('are ten, inside the drawing, in climbing order', () => {
+    const stops = stopPositions(fs.readFileSync('assets/img/summit-art.svg', 'utf8'));
+    expect(stops).toHaveLength(10);
+    for (const s of stops) {
+      expect(s.left).toBeGreaterThan(5); expect(s.left).toBeLessThan(95);
+      expect(s.top).toBeGreaterThan(5); expect(s.top).toBeLessThan(95);
+    }
+    // The summit, unit 10, is the highest stop.
+    expect(Math.min(...stops.map((s) => s.top))).toBe(stops[9].top);
   });
 
-  it('keeps the art decorative and out of the accessibility tree', () => {
-    const summit = hero.querySelector('.home-summit');
-    expect(summit.getAttribute('aria-hidden')).toBe('true');
-    for (const img of summit.querySelectorAll('img')) expect(img.getAttribute('alt')).toBe('');
-    // summit-3d.js swaps these two by course.
-    expect(summit.querySelector('.home-summit__mountain .home-summit__art')).not.toBeNull();
-    expect(summit.querySelector('.home-summit__moon')).not.toBeNull();
+  it('each link to its own unit and say which one', () => {
+    const links = [...html.matchAll(/<a class="home-stop[^"]*" href="([^"]+)"[^>]*><span class="home-stop__label"><b>Unit (\d+)<\/b> ([^<]+)<\/span><\/a>/g)];
+    expect(links).toHaveLength(10);
+    links.forEach(([, href, n, title], i) => {
+      expect(href).toBe(`/units/unit-${i + 1}.html`);
+      expect(Number(n)).toBe(i + 1);
+      expect(title.replace(/&amp;/g, '&')).toBe(courses[0].units[i].title);
+      expect(fs.existsSync(href.slice(1))).toBe(true);
+    });
   });
 
-  it('offers both ways in', () => {
-    const links = [...hero.querySelectorAll('.home-cta-row a')].map((a) => a.getAttribute('href'));
-    expect(links).toEqual(['/courses.html', '/units/unit-1/what-is-python.html']);
-  });
-
-  it('paints the art word for both courses and both themes, and falls back to ink', () => {
-    const block = css.slice(css.indexOf('HERO — giant type'));
-    expect((block.match(/--hero-fill: url\("data:image\/svg\+xml,/g) || []).length).toBe(4);
-    expect(block).toMatch(/@media \(forced-colors: active\)/);
-    expect(block).toMatch(/@supports not \(\(background-clip: text\)/);
-    // The slow drift only runs where motion is welcome.
-    const drift = block.indexOf('animation: hero-ridge-drift');
-    expect(drift).toBeGreaterThan(block.indexOf('@media (prefers-reduced-motion: no-preference)'));
+  it('sit in a labelled navigation region, and the old side-by-side layout is gone', () => {
+    expect(html).toMatch(/<nav class="home-stops" aria-label="Python Foundations units">/);
+    expect(html).toMatch(/<section class="home-hero home-hero--scene"/);
+    expect(html).not.toMatch(/home-hero__content/);
   });
 });

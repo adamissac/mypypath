@@ -283,18 +283,22 @@ rebuild; SEO-002's unit descriptions sat that way for six weeks. Change
 so on a clean tree it should print nothing. The unit card icons for both
 courses come from `scripts/unit-icons.cjs`.
 
-## The home hero is giant type, and the layout is decided
+## The home hero is one scene, and its stops are generated
 
-"Learn / Python." set as large as the window allows (Syne 800, sized
-`min(14vw, 24svh)` so "Python." fits at 320px and the buttons stay on a
-laptop's first screen), the second word filled with a flat ridge drawing in
-the course's colours, and the course art (mountain or moon, swapped by
-`summit-3d.js`) faded behind the letters. The owner turned down, in order,
-words beside a picture, words above a picture, and a full-bleed scene with
-the words in the sky; do not drift back to any of them. The fill is four
-inline SVGs in the hero block at the end of `home-path.css` (one per course
-and theme), each band clearing 3:1 against the page. `tests/home-hero.test.js`
-holds the structure; `node tests/browser/hero.mjs` measures fit and overflow.
+The hero is full bleed: words centred in the sky, the summit floating over a
+ridge line across the window, sized from the window height so the whole
+island is on the first screen (`tests/browser/hero.mjs`). The ten numbered
+stops on the mountain are links written by `node scripts/build-hero-stops.mjs`
+from `summit-art.svg`'s own coordinates and `courses.json`; never hand-edit the
+`hero-stops` region. Moving a stop in the art means re-running it, and
+`tests/home-hero.test.js` fails until you do.
+
+This layout is the owner's choice after trying the alternatives. Turned down,
+in order: words beside the mountain, words above it, giant "Learn / Python."
+type with the art faded behind (b2563c4, reverted), a live code editor, a
+bento grid of product tiles, two course panels, and three plain text-only
+heroes ("too bland"). Keep the full mountain; do not redesign the hero
+unless asked.
 
 ## Checks
 
