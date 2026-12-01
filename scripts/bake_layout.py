@@ -698,6 +698,10 @@ def version_course_assets(html: str) -> str:
                 'assets/css/quiz.css',
                 'assets/css/classroom.css',
                 'assets/css/progress.css',
+                # The sandbox's own sheet and script, changed together with
+                # its markup (the example list needs both).
+                'assets/css/sandbox.css',
+                'assets/js/sandbox.js',
                 # Shared refinement for the everyday student pages (sign in,
                 # progress, account, quiz, unit test, settings).
                 'assets/css/app.css',

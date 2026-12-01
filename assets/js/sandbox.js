@@ -160,6 +160,55 @@ print("Write Python here and press Run.")
 for i in range(3):
     print("  " * i + "▸" * (i + 1))`;
 
+  // Starters for the "Start from an example" list. Each uses only what the
+  // Foundations course teaches early (print, loops, f-strings, lists, dicts),
+  // and none reads input(), which has no keyboard to read from in the browser.
+  const EXAMPLES = {
+    hello: {
+      name: 'hello',
+      code: `name = "PyPath"
+year = 2026
+
+print(f"Hello from {name}!")
+print(f"{name} has {len(name)} letters.")
+print(f"Next year is {year + 1}.")`,
+    },
+    'times-table': {
+      name: 'times_table',
+      code: `# A times table, lined up in columns
+size = 6
+
+for row in range(1, size + 1):
+    line = ""
+    for col in range(1, size + 1):
+        line += f"{row * col:4}"
+    print(line)`,
+    },
+    fizzbuzz: {
+      name: 'fizzbuzz',
+      code: `for n in range(1, 21):
+    if n % 15 == 0:
+        print("FizzBuzz")
+    elif n % 3 == 0:
+        print("Fizz")
+    elif n % 5 == 0:
+        print("Buzz")
+    else:
+        print(n)`,
+    },
+    'word-count': {
+      name: 'word_count',
+      code: `text = "the trail climbs and the trail turns and the view opens"
+
+counts = {}
+for word in text.split():
+    counts[word] = counts.get(word, 0) + 1
+
+for word, count in sorted(counts.items(), key=lambda item: -item[1]):
+    print(f"{word:>8}  {'#' * count}")`,
+    },
+  };
+
   const PRINT_ROOT_ID = 'sandbox-print-root';
 
   let projects = [];
@@ -245,7 +294,7 @@ for i in range(3):
     if (!projects.length) {
       const empty = document.createElement('p');
       empty.className = 'sandbox-projects-empty';
-      empty.textContent = 'No saved projects yet. Run some code, then Save.';
+      empty.textContent = 'No saved projects yet. Write some code and press Save, or open an example below.';
       list.appendChild(empty);
       return;
     }
@@ -276,6 +325,21 @@ for i in range(3):
     renderProjects();
   }
 
+  // An example opens as a new, unsaved project, the same way New does; a saved
+  // project that was open is saved first, as switching projects does.
+  function loadExample(key) {
+    const example = EXAMPLES[key];
+    if (!example || !editor) return;
+    if (currentProjectId) saveCurrentProject(false);
+    currentProjectId = null;
+    editor.setValue(example.code);
+    editor.clearHistory();
+    editor.focus();
+    setFilename(example.name);
+    updateProjectStatus('unsaved');
+    renderProjects();
+  }
+
   function loadProject(projectId) {
     if (currentProjectId) saveCurrentProject(false);
 
@@ -294,7 +358,9 @@ for i in range(3):
     const code = editor ? editor.getValue() : '';
 
     if (!currentProjectId) {
-      const name = prompt('Project name:', 'my_script');
+      // Suggest the open file's own name (an example's, say) over a generic one.
+      const shown = (($('sandbox-filename') || {}).textContent || '').trim().replace(/\.py$/, '');
+      const name = prompt('Project name:', shown && shown !== 'untitled' ? shown : 'my_script');
       if (!name || !name.trim()) return;
 
       const project = {
@@ -809,6 +875,9 @@ function makeEscapable(cm, label) {
     $('delete-btn')?.addEventListener('click', deleteCurrentProject);
     $('run-btn')?.addEventListener('click', runCode);
     $('clear-output-btn')?.addEventListener('click', clearOutput);
+    document.querySelectorAll('[data-example]').forEach((btn) => {
+      btn.addEventListener('click', () => loadExample(btn.getAttribute('data-example')));
+    });
 
     // Every menu item closes the menu and hands focus back to the trigger
     // before doing its work, so a prompt() or print dialog never steals focus

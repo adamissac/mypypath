@@ -304,6 +304,37 @@ panels, three plain text-only heroes ("too bland"), and the floating island
 itself. Do not redesign the hero unless asked. `tests/home-hero.test.js`
 holds the structure; `node tests/browser/hero.mjs` measures fit.
 
+## The sandbox is one dark IDE card
+
+`sandbox.html`: projects and "Start from an example" on the left, then a card
+with the toolbar across the top and the editor and console side by side (the
+console drops under the code below 1100px). The editor and console are dark
+in both site themes; that styling is scoped to `.page-sandbox .cm-s-pypath`,
+so lesson editors keep the shared light/dark theme. The styles are in
+`assets/css/sandbox.css`, loaded by `sandbox.html` only (it was in
+`pypath-fast.css` and pushed the classroom page over the perf budget's CSS
+limit); the page padding is in `pypath-theme.css`. Examples live in `EXAMPLES` in
+`assets/js/sandbox.js` and must not call `input()`, which has nothing to read
+from in the browser.
+
+## Motion: small, and only where something changed because you did it
+
+- A choice slides: `core.js` puts one `.glide-pill` behind the chosen option
+  of `.segmented` (settings), `.cr-segments` (roster filters) and the desktop
+  `.nav-pill` (follows the pointer, settles back on the current page). Add a
+  group to `GROUPS` there rather than writing another indicator.
+- The styles are the "MOTION" block at the end of `pypath-theme.css`: toggle
+  glide, account menu and language dialog settle-in, `details` content, and
+  reveals that ease their transform as well as their opacity.
+- Layout transitions (the lesson list closing) are gated on
+  `html.motion-ready`, which `core.js` sets after load, so a page never opens
+  mid-animation.
+- Reduced motion is handled once, by the backstop at the end of `style.css`.
+  Do not add per-rule exceptions; `npm run test:motion` checks it.
+- Radios and checkboxes behind custom controls are visually hidden, never
+  `display: none`, which takes them out of the tab order and off the arrow
+  keys. The settings ones were, until this.
+
 ## Checks
 
 - `npm test` — unit tests (vitest)

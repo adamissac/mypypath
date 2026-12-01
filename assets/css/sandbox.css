@@ -1,0 +1,834 @@
+/* PyPath sandbox: the page's own sheet, loaded by sandbox.html only and after
+   pypath-theme.css. Kept out of pypath-fast.css, which every page loads, so a
+   page that is not the sandbox does not pay for it (scripts/verify-perf-budget.mjs). */
+
+/* The sandbox editor's own textarea is only seen when the code editor library
+   cannot load (offline, a blocked CDN). It is still the place to type, so it
+   looks like an editor rather than a bare browser box. Hidden by the editor
+   library once it loads, so this never affects the normal page. */
+.page-sandbox #code-editor {
+  display: block;
+  width: 100%;
+  min-height: 22rem;
+  padding: 1rem 1.1rem;
+  border: 0;
+  border-radius: .6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: inherit;
+  background: transparent;
+  resize: vertical;
+}
+.page-sandbox #code-editor:focus-visible { outline: 3px solid var(--pp-line, #0ea5e9); outline-offset: -3px; }
+
+.page-sandbox .site-footer {
+  margin-top: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SANDBOX — a real IDE on the page
+   ═══════════════════════════════════════════════════════════
+   Projects on the left, then one dark editor card: a toolbar across the top,
+   the code and the console side by side beneath it, so a run's output is on
+   screen next to the code that made it instead of below the fold. The editor
+   and console are dark in both themes, the way a code editor usually is; the
+   page around them follows the site theme. No gradients (site rule). Every
+   token colour is checked against --sb-code at 4.5:1 or better. */
+
+.page-sandbox {
+  --sb-code: #0f1d2a;      /* editor and gutter */
+  --sb-bar: #0b1722;       /* toolbar, tab strip */
+  --sb-console: #0a141d;   /* console */
+  --sb-edge: #22384b;      /* hairlines inside the card */
+  --sb-text: #e2ecf4;
+  --sb-dim: #93a9bc;       /* 6.6:1 on --sb-code */
+  --sb-accent: #38bdf8;
+  --sb-accent-ink: #04263a;
+}
+
+.page-sandbox .sandbox-page {
+  background: var(--pp-fog);
+}
+
+.page-sandbox .sandbox-shell {
+  width: min(1480px, 100%);
+  margin: 0 auto;
+}
+
+/* ── Heading: one compact row, so the workspace starts high ─────────── */
+.page-sandbox .sandbox-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: clamp(16px, 2.6vh, 24px);
+}
+.page-sandbox .sandbox-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary-ink);
+}
+.page-sandbox .sandbox-title {
+  margin: 0 0 4px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-strong);
+}
+.page-sandbox .sandbox-lead {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.page-sandbox .sandbox-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.page-sandbox .sandbox-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.page-sandbox .sandbox-shortcuts kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  background: var(--panel);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── Workspace: fills the window below the heading ───────────────── */
+.page-sandbox .sandbox-workspace {
+  display: grid;
+  grid-template-columns: minmax(210px, 250px) minmax(0, 1fr);
+  gap: clamp(12px, 1.6vw, 20px);
+  height: clamp(560px, calc(100svh - var(--header-height, 72px) - 190px), 940px);
+  align-items: stretch;
+}
+
+/* ── Projects ───────────────────────────────────────────────────── */
+.page-sandbox .sandbox-projects {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.page-sandbox .sandbox-projects-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.page-sandbox .sandbox-projects-title,
+.page-sandbox .sandbox-examples-title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.page-sandbox #new-project-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+.page-sandbox .sandbox-projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-height: 72px;
+  overflow-y: auto;
+  margin: 0 -4px;
+  padding: 2px 4px;
+}
+.page-sandbox .sandbox-projects-empty {
+  margin: 0;
+  padding: 14px 12px;
+  border: 1px dashed color-mix(in srgb, var(--pp-ink) 18%, transparent);
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.page-sandbox .project-item,
+.page-sandbox .sandbox-example {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-base) var(--ease-out);
+}
+/* A file badge in front of each project: the "py" is decoration, so it is
+   given empty alternative text and screen readers read only the name. */
+.page-sandbox .project-item::before {
+  content: "py" / "";
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--primary) 12%, var(--panel));
+  color: var(--primary-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.page-sandbox .project-item:hover,
+.page-sandbox .sandbox-example:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  transform: none;
+}
+.page-sandbox .project-item.active {
+  background: color-mix(in srgb, var(--primary) 9%, var(--panel));
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.page-sandbox .project-item.active::before {
+  background: var(--pp-ink);
+  color: var(--pp-mist);
+}
+.page-sandbox .project-item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.page-sandbox .project-item-content strong {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 650;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.page-sandbox .project-meta {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* Starter examples, under the projects. */
+.page-sandbox .sandbox-examples {
+  flex: 0 0 auto;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.page-sandbox .sandbox-examples-title { margin-bottom: 6px; }
+.page-sandbox .sandbox-examples-list {
+  display: grid;
+  gap: 2px;
+  margin: 0 -4px;
+  padding: 0;
+  list-style: none;
+}
+.page-sandbox .sandbox-example {
+  padding: 7px 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.page-sandbox .sandbox-example-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--pp-fog);
+  color: var(--primary-ink);
+}
+.page-sandbox .sandbox-example-meta {
+  margin-left: auto;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ── The IDE card ───────────────────────────────────────────────── */
+.page-sandbox .sandbox-ide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "bar bar"
+    "editor console";
+  min-height: 0;
+  height: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--sb-edge);
+  background: var(--sb-code);
+  box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--pp-ink) 55%, transparent), var(--shadow);
+  overflow: hidden;
+  color: var(--sb-text);
+}
+
+.page-sandbox .sandbox-ide-toolbar {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--sb-edge);
+  background: var(--sb-bar);
+}
+.page-sandbox .sandbox-ide-file {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.page-sandbox .sandbox-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.page-sandbox .sandbox-dot:nth-child(1) { background: #ff6b6b; }
+.page-sandbox .sandbox-dot:nth-child(2) { background: #feca57; }
+.page-sandbox .sandbox-dot:nth-child(3) { background: #1dd1a1; }
+
+/* The file name reads as the editor's open tab. */
+.page-sandbox .sandbox-filename {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin-left: 10px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--sb-edge);
+  background: var(--sb-code);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--sb-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.page-sandbox .project-status {
+  margin-left: 4px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.page-sandbox .project-status:empty { display: none; }
+.page-sandbox .project-status.saved {
+  color: #6ee7b7;
+  background: color-mix(in srgb, #10b981 16%, transparent);
+}
+.page-sandbox .project-status.unsaved {
+  color: #fcd34d;
+  background: color-mix(in srgb, #f59e0b 16%, transparent);
+}
+
+/* Toolbar buttons: one height, one radius; Run is the one bright thing. */
+.page-sandbox .sandbox-ide-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.page-sandbox .sandbox-ide-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--sb-text) 16%, transparent);
+  background: transparent;
+  color: var(--sb-text);
+  font-size: 0.88rem;
+  font-weight: 650;
+  box-shadow: none;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    transform var(--dur-fast) ease;
+}
+.page-sandbox .sandbox-ide-actions .btn:hover {
+  background: color-mix(in srgb, var(--sb-text) 8%, transparent);
+  border-color: color-mix(in srgb, var(--sb-text) 28%, transparent);
+  color: #fff;
+  transform: none;
+}
+.page-sandbox .sandbox-ide-actions .btn:active { transform: scale(0.97); }
+.page-sandbox .sandbox-ide-actions .btn:focus-visible {
+  outline: 2px solid var(--sb-accent);
+  outline-offset: 2px;
+}
+.page-sandbox .sandbox-ide-actions .sandbox-run-btn {
+  padding: 0 18px;
+  border-color: var(--sb-accent);
+  background: var(--sb-accent);
+  color: var(--sb-accent-ink);
+}
+.page-sandbox .sandbox-ide-actions .sandbox-run-btn:hover {
+  border-color: #7dd3fc;
+  background: #7dd3fc;
+  color: var(--sb-accent-ink);
+}
+.page-sandbox .sandbox-ide-actions .sandbox-delete-btn:hover {
+  border-color: color-mix(in srgb, #f87171 55%, transparent);
+  background: color-mix(in srgb, #f87171 12%, transparent);
+  color: #fecaca;
+}
+
+/* Save + export split control. Save stays a plain button so the muscle-memory
+   click never opens a menu; the caret beside it is the only disclosure. */
+.page-sandbox .sandbox-save-group {
+  display: flex;
+  align-items: stretch;
+}
+.page-sandbox .sandbox-save-group .sandbox-save-btn {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.page-sandbox .sandbox-export-dd {
+  position: relative;
+  list-style: none;
+}
+.page-sandbox .sandbox-ide-actions .sandbox-export-trigger {
+  padding: 0 9px;
+  margin-left: -1px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.page-sandbox .sandbox-export-trigger .dd-chevron {
+  opacity: 0.75;
+  transition: transform var(--dur-base, 280ms) var(--ease-out);
+}
+.page-sandbox .sandbox-export-dd.is-open > .sandbox-export-trigger {
+  background: color-mix(in srgb, var(--sb-text) 10%, transparent);
+}
+.page-sandbox .sandbox-export-dd.is-open > .sandbox-export-trigger .dd-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+.page-sandbox .sandbox-export-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 400;
+  box-sizing: border-box;
+  min-width: 236px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-strong);
+  overflow: hidden;
+  color: var(--text);
+}
+.page-sandbox .sandbox-export-panel[hidden] {
+  display: none !important;
+}
+.page-sandbox .sandbox-export-panel .dd-panel__head {
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+.page-sandbox .sandbox-export-panel .dd-panel__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.page-sandbox .sandbox-export-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+}
+.page-sandbox .sandbox-export-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text);
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.page-sandbox .sandbox-export-item .icon-svg {
+  display: inline-flex;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+.page-sandbox .sandbox-export-item:hover {
+  background: var(--bg-elevated);
+  color: var(--primary-ink);
+}
+.page-sandbox .sandbox-export-item:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  background: var(--bg-elevated);
+}
+
+/* ── Editor ─────────────────────────────────────────────────────── */
+.page-sandbox .sandbox-editor-wrap {
+  grid-area: editor;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--sb-code) !important;
+}
+.page-sandbox .sandbox-editor-wrap .CodeMirror {
+  flex: 1 1 auto;
+  height: auto !important;
+  min-height: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+.page-sandbox #code-editor {
+  flex: 1 1 auto;
+  color: var(--sb-text);
+  background: var(--sb-code);
+}
+
+/* The sandbox's editor is dark in both themes. Lesson editors keep the
+   shared light/dark pypath theme; this is scoped to the sandbox page. */
+.page-sandbox .cm-s-pypath.CodeMirror { background: var(--sb-code); color: var(--sb-text); }
+.page-sandbox .cm-s-pypath .CodeMirror-gutters { background: var(--sb-code); border-right: 1px solid var(--sb-edge); }
+.page-sandbox .cm-s-pypath .CodeMirror-linenumber { color: var(--sb-dim); padding: 0 10px 0 14px; }
+.page-sandbox .cm-s-pypath .CodeMirror-cursor { border-left: 2px solid var(--sb-accent); }
+.page-sandbox .cm-s-pypath .CodeMirror-selected,
+.page-sandbox .cm-s-pypath.CodeMirror-focused .CodeMirror-selected { background: color-mix(in srgb, var(--sb-accent) 26%, transparent); }
+.page-sandbox .cm-s-pypath .CodeMirror-lines { padding: 14px 0; }
+.page-sandbox .cm-s-pypath .CodeMirror-line { padding-left: 14px; }
+.page-sandbox .cm-s-pypath .cm-keyword { color: #7dd3fc; font-weight: 600; }
+.page-sandbox .cm-s-pypath .cm-builtin { color: #c4b5fd; }
+.page-sandbox .cm-s-pypath .cm-def { color: #fcd34d; }
+.page-sandbox .cm-s-pypath .cm-string,
+.page-sandbox .cm-s-pypath .cm-string-2 { color: #86efac; }
+.page-sandbox .cm-s-pypath .cm-number { color: #fdba74; }
+.page-sandbox .cm-s-pypath .cm-comment { color: var(--sb-dim); font-style: italic; }
+.page-sandbox .cm-s-pypath .cm-operator { color: #93c5fd; }
+.page-sandbox .cm-s-pypath .cm-variable,
+.page-sandbox .cm-s-pypath .cm-variable-2 { color: var(--sb-text); }
+.page-sandbox .cm-s-pypath .cm-property { color: #a5f3fc; }
+.page-sandbox .cm-s-pypath .cm-meta { color: #f9a8d4; }
+.page-sandbox .cm-s-pypath .cm-bracket { color: #cbd5e1; }
+.page-sandbox .cm-s-pypath .CodeMirror-matchingbracket { color: #fff !important; background: color-mix(in srgb, var(--sb-accent) 22%, transparent); }
+
+/* ── Console ────────────────────────────────────────────────────── */
+.page-sandbox .sandbox-output-wrap {
+  grid-area: console;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 !important;
+  border: none !important;
+  border-left: 1px solid var(--sb-edge) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--sb-console) !important;
+  overflow: hidden;
+}
+.page-sandbox .sandbox-output-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 10px 6px 16px !important;
+  border-bottom: 1px solid var(--sb-edge);
+  background: transparent !important;
+}
+.page-sandbox .sandbox-output-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sb-dim);
+}
+.page-sandbox .sandbox-output-label::before {
+  content: ">_" / "";
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 22px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--sb-text) 8%, transparent);
+  color: var(--sb-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0;
+}
+.page-sandbox .sandbox-output-head .btn {
+  min-height: 32px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--sb-text) 16%, transparent);
+  background: transparent;
+  color: var(--sb-text);
+  font-size: 0.82rem;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.page-sandbox .sandbox-output-head .btn:hover {
+  background: color-mix(in srgb, var(--sb-text) 8%, transparent);
+  border-color: color-mix(in srgb, var(--sb-text) 28%, transparent);
+  color: #fff;
+  transform: none;
+}
+.page-sandbox .sandbox-output-head .btn:focus-visible { outline: 2px solid var(--sb-accent); outline-offset: 2px; }
+.page-sandbox .sandbox-output-wrap .output-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 14px 16px 18px;
+  overflow-y: auto;
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--sb-text);
+}
+.page-sandbox .output-placeholder,
+.page-sandbox .output-placeholder.muted {
+  margin: 0;
+  font-style: normal;
+  text-align: left;
+  color: var(--sb-dim);
+}
+.page-sandbox .output-line {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.page-sandbox .output-line .output-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sb-dim);
+}
+.page-sandbox .output-line .output-text {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--sb-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.page-sandbox .output-line.error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #f87171 35%, transparent);
+  background: color-mix(in srgb, #f87171 9%, transparent);
+}
+.page-sandbox .output-line.error .output-text,
+.page-sandbox .output-line.error .output-label,
+[data-theme="dark"] .page-sandbox .output-line.error .output-text,
+[data-theme="dark"] .page-sandbox .output-line.error .output-label {
+  color: #fca5a5;
+}
+.page-sandbox .sandbox-output-wrap.output-container { height: auto; max-height: none; }
+/* The "Booting Python" panel the loader writes into the console, recoloured
+   for the dark console (its own colours are for a light card). */
+.page-sandbox .pp-boot-console { color: var(--sb-text); background: transparent; }
+.page-sandbox .pp-boot-console .pp-ok,
+.page-sandbox .pp-boot-console .pp-ready { color: var(--sb-accent); }
+.page-sandbox .pp-boot-console .pp-err { color: #fca5a5; }
+.page-sandbox .pp-boot-retry {
+  border-color: color-mix(in srgb, var(--sb-accent) 60%, transparent);
+  background: transparent;
+  color: var(--sb-accent);
+}
+.page-sandbox .pp-boot-retry:hover {
+  background: color-mix(in srgb, var(--sb-accent) 14%, transparent);
+  color: #bae6fd;
+}
+
+/* A fresh result settles in rather than snapping. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-sandbox .output-content.is-revealing > * {
+    animation: sb-output-in 260ms var(--ease-out) both;
+  }
+}
+@keyframes sb-output-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Narrower windows ───────────────────────────────────────────── */
+/* At 980px and below the console moves under the code. */
+@media (max-width: 980px) {
+  .page-sandbox .sandbox-ide {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(300px, 1fr) minmax(180px, 0.6fr);
+    grid-template-areas: "bar" "editor" "console";
+  }
+  .page-sandbox .sandbox-output-wrap {
+    border-left: 0 !important;
+    border-top: 1px solid var(--sb-edge) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-sandbox .sandbox-workspace {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .page-sandbox .sandbox-projects { order: 2; }
+  .page-sandbox .sandbox-ide { height: auto; min-height: 640px; }
+  .page-sandbox .sandbox-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-sandbox .sandbox-shortcuts { display: none; }
+  .page-sandbox .sandbox-ide { border-radius: 14px; min-height: 600px; }
+  .page-sandbox .sandbox-ide-toolbar {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  .page-sandbox .sandbox-ide-file { width: 100%; }
+  /* On a phone the actions are Run, Save (with its export caret) and Delete
+     at one height. Run is the main action: the full row on its own, Save and
+     Delete below it. */
+  .page-sandbox .sandbox-ide-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .page-sandbox .sandbox-ide-actions > * { flex: 1 1 auto; min-width: 0; }
+  .page-sandbox .sandbox-ide-actions > .sandbox-run-btn { flex-basis: 100%; }
+  .page-sandbox .sandbox-ide-actions .btn,
+  .page-sandbox .sandbox-save-group > * {
+    height: 44px;
+    min-height: 44px;
+  }
+  .page-sandbox .sandbox-ide-actions .btn {
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+  .page-sandbox .sandbox-save-group .sandbox-save-btn { flex: 1 1 auto; min-width: 0; }
+  .page-sandbox .sandbox-output-head .btn { height: 40px; min-height: 40px; }
+}
+
+/* Print-only view behind the PDF export. Hidden on screen; on paper it is the
+   only thing left standing so the browser's "Save as PDF" gets a clean page. */
+#sandbox-print-root {
+  display: none;
+}
+
+@media print {
+  body.is-printing > *:not(#sandbox-print-root) {
+    display: none !important;
+  }
+
+  body.is-printing #sandbox-print-root {
+    display: block;
+    margin: 0;
+    color: #000;
+    background: #fff;
+  }
+
+  #sandbox-print-root .sandbox-print-title {
+    margin: 0 0 4px;
+    font-size: 18pt;
+  }
+
+  #sandbox-print-root .sandbox-print-meta {
+    margin: 0 0 18px;
+    font-size: 9pt;
+    color: #555;
+  }
+
+  #sandbox-print-root .sandbox-print-heading {
+    margin: 18px 0 6px;
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  #sandbox-print-root pre {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+

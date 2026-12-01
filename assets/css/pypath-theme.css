@@ -1416,11 +1416,14 @@ main .container,
 }
 
 /* ── Sandbox / certs / settings — light polish ──────────── */
-.page-sandbox main,
-.page-settings main,
-
-.page-sandbox .sandbox-page {
+.page-settings main {
   padding: clamp(2rem, 4.5vh, 3rem) clamp(1.5rem, 4.5vw, 3.5rem) clamp(2.5rem, 5vh, 3.5rem) !important;
+  overflow: visible !important;
+}
+
+/* The sandbox starts higher and runs wider: the editor is the page. */
+.page-sandbox .sandbox-page {
+  padding: clamp(1.25rem, 3vh, 2rem) clamp(1rem, 3vw, 2.5rem) clamp(1.5rem, 4vh, 2.5rem) !important;
   overflow: visible !important;
 }
 
@@ -2380,6 +2383,16 @@ html body.page-unit.sidebar-open .layout-course {
     gap:0 !important;
     padding-left:clamp(1.75rem, 4vw, 4.25rem) !important;
   }
+  /* Closing or opening the list glides the lesson into its new width instead
+     of snapping (same reflow, eased). Only once the page has loaded
+     (html.motion-ready, set by core.js), so a lesson that opens with the list
+     closed does not animate on arrival. */
+  html.motion-ready body.page-unit .layout-course {
+    transition:
+      grid-template-columns 360ms cubic-bezier(0.16, 1, 0.3, 1),
+      gap 360ms cubic-bezier(0.16, 1, 0.3, 1),
+      padding 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
 }
 
 html body.page-unit .course-sidebar .sidebar-head {
@@ -2791,4 +2804,170 @@ html[data-gate="locked"] body.page-unit [data-lesson-navigation] {
 @media (prefers-reduced-motion: reduce) {
   .language-dialog *, .language-dialog *::before, .language-dialog *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   .language-trigger, .translation-notice__action { transition: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MOTION — small animations where you would expect them
+   ═══════════════════════════════════════════════════════════
+   Short (150–320ms), eased out, and only on things that change because you
+   did something: a choice slides, a toggle glides, a menu or dialog settles
+   in. Nothing loops or moves on its own. The reduced-motion backstop at the
+   end of style.css makes all of it instant for visitors who asked for that. */
+
+/* ── The sliding pill (placed by core.js) ─────────────────── */
+.segmented,
+.cr-segments,
+.nav-pill.has-glide {
+  position: relative;
+  isolation: isolate;
+}
+.glide-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  opacity: 0;
+}
+.glide-pill.is-shown { opacity: 1; }
+[data-glide]:not(.has-glide) > .glide-pill { display: none; }
+.glide-ready > .glide-pill {
+  transition:
+    transform 320ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    width 320ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    height 320ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    opacity 160ms ease;
+}
+
+/* Settings choices. Every option carries the same 2px border so the chosen
+   one is not a different size; the pill is what draws "chosen". */
+.segmented label > span {
+  position: relative;
+  z-index: 1;
+  border: 2px solid transparent;
+  transition: color 200ms ease;
+}
+.segmented .glide-pill {
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.segmented.has-glide input:checked + span {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.segmented label > span:hover { color: var(--text-strong, var(--pp-ink)); }
+/* The radios were display:none, which took them out of the tab order and off
+   the arrow keys. Hidden visually instead, so the group works from a keyboard
+   and the chosen option shows a focus ring. */
+.segmented input {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.segmented input:focus-visible + span {
+  outline: 3px solid var(--pp-line, var(--primary));
+  outline-offset: 2px;
+}
+
+/* Classroom roster filters: the chosen filter keeps its border and weight
+   (it has to read in greyscale print); the tint behind it slides. */
+.cr-segments .cr-seg { position: relative; z-index: 1; }
+.cr-segments.has-glide .cr-seg.is-on { background: transparent; }
+.cr-segments .glide-pill {
+  border-radius: 999px;
+  background: var(--cr-chip-on, #dde3ee);
+}
+[data-theme="dark"] .cr-segments .glide-pill {
+  background: color-mix(in srgb, var(--pp-line) 18%, transparent);
+}
+
+/* Main nav: the white pill rests on the current page and follows the pointer
+   across the other links, tinting to the hover colour while it is away. */
+.nav-pill.has-glide .menu { position: relative; z-index: 1; }
+.nav-pill.has-glide .menu a.active,
+.nav-pill.has-glide .menu a:hover,
+.nav-pill.has-glide .dd-trigger:hover {
+  background: transparent;
+  box-shadow: none;
+}
+.nav-pill .menu a,
+.nav-pill .dd-trigger { transition: color 200ms ease; }
+.nav-pill .glide-pill {
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--pp-ink) 6%, transparent);
+}
+.nav-pill .glide-pill.is-hover {
+  background: color-mix(in srgb, var(--pp-line) 10%, transparent);
+  box-shadow: none;
+}
+[data-theme="dark"] .nav-pill .glide-pill { background: var(--panel); }
+[data-theme="dark"] .nav-pill .glide-pill.is-hover {
+  background: color-mix(in srgb, var(--pp-line) 14%, transparent);
+}
+
+/* ── Toggle switch ───────────────────────────────────────── */
+.switch input {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.switch input:focus-visible + .slider {
+  outline: 3px solid var(--pp-line, var(--primary));
+  outline-offset: 2px;
+}
+.switch .slider {
+  cursor: pointer;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+.switch .slider::after {
+  transition: transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 200ms ease;
+}
+
+/* ── Things that open ────────────────────────────────────── */
+@keyframes pp-settle-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pp-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.account-panel:not([hidden]) {
+  transform-origin: top right;
+  animation: pp-settle-in 220ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.language-dialog:not([hidden]) .language-dialog__scrim {
+  animation: pp-fade-in 220ms ease;
+}
+.language-dialog:not([hidden]) .language-dialog__panel {
+  animation: pp-settle-in 300ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+details > summary { transition: color 160ms ease; }
+details[open] > summary ~ * {
+  animation: pp-settle-in 240ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* ── Content that scrolls into view ─────────────────────── */
+/* The reveal classes moved by transform but only transitioned opacity, so the
+   slide snapped and only the fade was smooth. Both now ease together. */
+.reveal.revealed,
+.reveal-up.revealed {
+  transition:
+    opacity 420ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform 520ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
 }

@@ -805,3 +805,125 @@
   }
 
 })();
+
+/* ── Sliding highlight for option groups ──────────────────────────────────
+   One pill sits behind the chosen option of a group and slides to the next
+   choice instead of the highlight jumping. It is the same element moving, so
+   the eye follows it from the old option to the new one.
+
+   Used by:
+     .segmented          the settings choices (radio inputs); active = checked
+     .cr-segments        the classroom roster filters; active = aria-pressed
+     .nav-pill           the main nav (desktop only); active = the current
+                         page, and the pill follows the pointer while it is
+                         over the nav, then settles back
+
+   The pill is placed with no transition the first time, so a page never opens
+   with it sliding into place, and the site-wide reduced-motion rule in
+   style.css makes every later move instant for visitors who asked for that.
+   It is aria-hidden: the controls keep their own checked/pressed state, and
+   this only draws it. */
+(function () {
+  'use strict';
+
+  var GROUPS = [
+    { root: '.segmented', active: 'input:checked + span', items: 'label > span' },
+    { root: '.cr-segments', active: '.cr-seg[aria-pressed="true"]', items: '.cr-seg' },
+    {
+      root: '.nav-pill',
+      active: '.menu > li > a.active',
+      items: '.menu > li > a, .menu > li > .dd-trigger',
+      follow: true,
+      when: '(min-width: 981px)',
+    },
+  ];
+
+  function glide(group, spec) {
+    if (group.hasAttribute('data-glide')) return;
+    group.setAttribute('data-glide', '');
+    var pill = document.createElement('span');
+    pill.className = 'glide-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    group.insertBefore(pill, group.firstChild);
+
+    var mq = spec.when && window.matchMedia ? window.matchMedia(spec.when) : null;
+    var hovered = null;
+    var placed = false;
+
+    function target() {
+      return hovered || group.querySelector(spec.active);
+    }
+
+    function place() {
+      var on = !mq || mq.matches;
+      group.classList.toggle('has-glide', on);
+      var el = on ? target() : null;
+      if (!el || !el.getClientRects().length) {
+        pill.classList.remove('is-shown');
+        return;
+      }
+      var g = group.getBoundingClientRect();
+      var r = el.getBoundingClientRect();
+      var x = r.left - g.left - group.clientLeft;
+      var y = r.top - g.top - group.clientTop;
+      pill.style.width = r.width + 'px';
+      pill.style.height = r.height + 'px';
+      pill.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      pill.classList.toggle('is-hover', !!hovered && hovered !== group.querySelector(spec.active));
+      pill.classList.add('is-shown');
+      if (!placed) {
+        placed = true;
+        // Commit the first position before transitions switch on.
+        void pill.offsetWidth;
+        requestAnimationFrame(function () { group.classList.add('glide-ready'); });
+      }
+    }
+
+    var queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; place(); });
+    }
+
+    group.addEventListener('change', schedule);
+    group.addEventListener('click', schedule);
+    if (spec.follow) {
+      group.addEventListener('pointerover', function (e) {
+        var item = e.target.closest && e.target.closest(spec.items);
+        if (item && group.contains(item) && e.pointerType !== 'touch') { hovered = item; schedule(); }
+      });
+      group.addEventListener('pointerleave', function () { hovered = null; schedule(); });
+    }
+    if (window.ResizeObserver) new ResizeObserver(schedule).observe(group);
+    if (window.MutationObserver) {
+      new MutationObserver(schedule).observe(group, {
+        subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'class', 'checked', 'hidden'],
+      });
+    }
+    if (mq && mq.addEventListener) mq.addEventListener('change', schedule);
+    // Settings tick their radios from script after load, which fires no event.
+    window.addEventListener('load', schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    schedule();
+  }
+
+  // Layout transitions (the lesson list closing) wait for this, so nothing
+  // animates while the page is still settling into its first layout.
+  function markReady() {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { document.documentElement.classList.add('motion-ready'); });
+    });
+  }
+  if (document.readyState === 'complete') markReady();
+  else window.addEventListener('load', markReady);
+
+  function init() {
+    GROUPS.forEach(function (spec) {
+      document.querySelectorAll(spec.root).forEach(function (group) { glide(group, spec); });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
