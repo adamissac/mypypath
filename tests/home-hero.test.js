@@ -24,6 +24,10 @@ describe('the home hero', () => {
     expect(range.querySelector('.home-hero__snow')).not.toBeNull();
     expect(range.querySelector('.home-hero__pines')).not.toBeNull();
     expect(range.querySelector('a, text')).toBeNull();
+    // The trail carries on out of the hero into the next section: decoration.
+    const tourTrail = doc.querySelector('.home-tour > svg.home-tour__trail');
+    expect(tourTrail).not.toBeNull();
+    expect(tourTrail.getAttribute('aria-hidden')).toBe('true');
     expect(html).not.toMatch(/home-summit|home-stops|summit-3d\.js|hero-stops:begin/);
   });
 

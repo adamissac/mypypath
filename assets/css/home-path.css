@@ -2324,10 +2324,11 @@ html:not([data-course="data"]) .home-person .home-person__helmet img {
 }
 .home-hero__ridge--far { fill: color-mix(in srgb, var(--home-line) 12%, var(--home-mist)); }
 .home-hero__ridge--mid { fill: color-mix(in srgb, var(--home-line-deep) 20%, var(--home-mist)); }
-.home-hero__ridge--near { fill: color-mix(in srgb, var(--home-ink) 26%, var(--home-mist)); }
+/* The nearest ground is the next section's own colour, so the hero does not
+   end at an edge: the land runs straight on into the page below. */
+.home-hero__ridge--near { fill: var(--home-paper); }
 [data-theme="dark"] .home-hero__ridge--far { fill: color-mix(in srgb, var(--home-line) 10%, var(--home-mist)); }
 [data-theme="dark"] .home-hero__ridge--mid { fill: color-mix(in srgb, var(--home-line) 16%, var(--home-mist)); }
-[data-theme="dark"] .home-hero__ridge--near { fill: color-mix(in srgb, var(--home-line) 24%, var(--home-mist)); }
 
 /* The see-through range behind the name: two snow-capped peaks framing it,
    a nearer range with pines, a sun, three clouds and a dotted trail climbing
@@ -2371,6 +2372,39 @@ html:not([data-course="data"]) .home-person .home-person__helmet img {
 @keyframes home-cloud-drift {
   from { transform: translateX(-40px); }
   to { transform: translateX(60px); }
+}
+
+/* The dotted trail carries on out of the range, down to the next heading. */
+.home-tour { padding-top: 0; display: flow-root; } /* flow-root: only the trail rises, not the section */
+/* Pulled up into the hero's ground, so the path starts on the hills. */
+.home-tour__trail {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: calc(-1 * clamp(28px, 5vh, 48px)) !important;
+  width: 60px;
+  height: clamp(96px, 14vh, 150px);
+  margin: 0 auto clamp(1rem, 3vh, 1.75rem);
+  overflow: visible;
+}
+.home-tour__trail path {
+  fill: none;
+  stroke: var(--home-line-deep);
+  stroke-opacity: 0.6;
+  stroke-width: 3.5;
+  stroke-dasharray: 1 11;
+  stroke-linecap: round;
+}
+.home-tour__trail circle {
+  fill: var(--home-paper);
+  stroke: var(--home-line-deep);
+  stroke-opacity: 0.65;
+  stroke-width: 3;
+}
+.home-tour__trail circle:last-of-type {
+  fill: var(--home-mark);
+  fill-opacity: 0.85;
+  stroke: none;
 }
 
 /* The trail below introduces itself. */

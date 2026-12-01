@@ -863,12 +863,176 @@ function makeEscapable(cm, label) {
     });
   }
 
+
+  /* ── Size: full screen, and two drag handles ─────────────────────────────
+     Full screen fills the browser window with the editor card (Esc or the
+     button again to leave). The handle between code and output sets the
+     code's share of the width; the handle along the bottom sets the card's
+     height. Both handles are separators a keyboard can move with the arrow
+     keys, and both sizes are kept on this device only. */
+  const LAYOUT_KEY = 'pypath-sandbox-layout';
+  const MIN_HEIGHT = 360;
+  const MAX_HEIGHT = 2000;
+  const MIN_SPLIT = 25;
+  const MAX_SPLIT = 80;
+
+  function readLayout() {
+    try {
+      const v = JSON.parse(localStorage.getItem(LAYOUT_KEY) || '{}');
+      return v && typeof v === 'object' ? v : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function writeLayout(patch) {
+    try {
+      localStorage.setItem(LAYOUT_KEY, JSON.stringify(Object.assign(readLayout(), patch)));
+    } catch (e) { /* private window: sizes just are not remembered */ }
+  }
+
+  function refreshEditor() {
+    if (editor) requestAnimationFrame(() => editor.refresh());
+  }
+
+  function setupLayoutControls() {
+    const ide = document.querySelector('.sandbox-ide');
+    const workspace = document.querySelector('.sandbox-workspace');
+    const split = document.querySelector('.sandbox-split');
+    const grow = document.querySelector('.sandbox-grow');
+    const fullBtn = $('fullscreen-btn');
+    if (!ide || !workspace) return;
+
+    const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+
+    function setSplit(pct, save) {
+      const v = Math.round(clamp(pct, MIN_SPLIT, MAX_SPLIT));
+      ide.style.setProperty('--sb-split', v + '%');
+      if (split) split.setAttribute('aria-valuenow', String(v));
+      if (save) writeLayout({ split: v });
+      refreshEditor();
+    }
+
+    function setHeight(px, save) {
+      const v = Math.round(clamp(px, MIN_HEIGHT, MAX_HEIGHT));
+      workspace.style.setProperty('--sb-h', v + 'px');
+      if (grow) grow.setAttribute('aria-valuenow', String(v));
+      if (save) writeLayout({ height: v });
+      refreshEditor();
+    }
+
+    const saved = readLayout();
+    if (typeof saved.split === 'number') setSplit(saved.split, false);
+    if (typeof saved.height === 'number') setHeight(saved.height, false);
+    else if (grow) grow.setAttribute('aria-valuenow', String(Math.round(ide.getBoundingClientRect().height)));
+
+    // Drag with a pointer: capture it so a fast drag does not lose the handle.
+    function drag(handle, onMove) {
+      if (!handle) return;
+      handle.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        handle.setPointerCapture(e.pointerId);
+        document.body.classList.add('sandbox-dragging');
+        const start = { x: e.clientX, y: e.clientY, rect: ide.getBoundingClientRect() };
+        const move = (ev) => onMove(ev, start);
+        const up = (ev) => {
+          handle.releasePointerCapture(ev.pointerId);
+          handle.removeEventListener('pointermove', move);
+          handle.removeEventListener('pointerup', up);
+          handle.removeEventListener('pointercancel', up);
+          document.body.classList.remove('sandbox-dragging');
+          onMove(ev, start, true);
+        };
+        handle.addEventListener('pointermove', move);
+        handle.addEventListener('pointerup', up);
+        handle.addEventListener('pointercancel', up);
+      });
+    }
+
+    drag(split, (e, start, done) => {
+      const pct = ((e.clientX - start.rect.left) / start.rect.width) * 100;
+      setSplit(pct, !!done);
+    });
+    drag(grow, (e, start, done) => {
+      setHeight(start.rect.height + (e.clientY - start.y), !!done);
+    });
+
+    if (split) {
+      split.addEventListener('keydown', (e) => {
+        const now = Number(split.getAttribute('aria-valuenow')) || 58;
+        const step = e.shiftKey ? 10 : 2;
+        let next = null;
+        if (e.key === 'ArrowLeft') next = now - step;
+        else if (e.key === 'ArrowRight') next = now + step;
+        else if (e.key === 'Home') next = MIN_SPLIT;
+        else if (e.key === 'End') next = MAX_SPLIT;
+        if (next === null) return;
+        e.preventDefault();
+        setSplit(next, true);
+      });
+      split.addEventListener('dblclick', () => {
+        ide.style.removeProperty('--sb-split');
+        split.setAttribute('aria-valuenow', '58');
+        writeLayout({ split: null });
+        refreshEditor();
+      });
+    }
+    if (grow) {
+      grow.addEventListener('keydown', (e) => {
+        const now = Number(grow.getAttribute('aria-valuenow')) || ide.getBoundingClientRect().height;
+        const step = e.shiftKey ? 120 : 40;
+        let next = null;
+        if (e.key === 'ArrowUp') next = now - step;
+        else if (e.key === 'ArrowDown') next = now + step;
+        if (next === null) return;
+        e.preventDefault();
+        setHeight(next, true);
+      });
+      grow.addEventListener('dblclick', () => {
+        workspace.style.removeProperty('--sb-h');
+        writeLayout({ height: null });
+        grow.setAttribute('aria-valuenow', String(Math.round(ide.getBoundingClientRect().height)));
+        refreshEditor();
+      });
+    }
+
+    function setFull(on) {
+      ide.classList.toggle('is-full', on);
+      document.body.classList.toggle('sandbox-full', on);
+      if (fullBtn) {
+        fullBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        fullBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+        fullBtn.title = on ? 'Exit full screen (Esc)' : 'Full screen (Esc to exit)';
+      }
+      refreshEditor();
+    }
+    fullBtn?.addEventListener('click', () => setFull(!ide.classList.contains('is-full')));
+    // Esc leaves full screen. Inside the editor, Esc already means "leave the
+    // editor" (so a keyboard is never trapped there), so that comes first and
+    // a second Esc leaves full screen; an open export menu also closes first.
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !ide.classList.contains('is-full')) return;
+      if (e.target && e.target.closest && e.target.closest('.CodeMirror')) return;
+      const menu = $('sandbox-export-panel');
+      if (menu && !menu.hidden) return;
+      setFull(false);
+      fullBtn?.focus();
+    });
+
+    if (window.ResizeObserver) {
+      const wrap = $('sandbox-editor-wrap');
+      if (wrap) new ResizeObserver(refreshEditor).observe(wrap);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     if (!document.body.classList.contains('page-sandbox')) return;
 
     waitForEditor(40);
     loadProjects();
     setupToolbarIcons();
+    setupLayoutControls();
 
     $('new-project-btn')?.addEventListener('click', createNewProject);
     $('save-btn')?.addEventListener('click', () => saveCurrentProject(true));

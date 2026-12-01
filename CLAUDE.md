@@ -289,7 +289,11 @@ Full bleed: "PyPath" large and centred in the sky, one line ("Two courses.
 One winding trail through Python.") and two buttons, over a see-through
 mountain range (`.home-hero__range`: snow-capped peaks framing the name,
 pines, a sun, drifting clouds, birds, a dotted trail up to a flag) and a
-ridge line across the bottom of the window. The text-only version was "too
+ridge line across the bottom of the window. The nearest ridge is filled with
+`--home-paper`, the next section's own colour, and a dotted trail
+(`.home-tour__trail`) starts on those hills and winds down to the "See PyPath"
+heading, so the hero has no bottom edge; keep the two the same colour. The
+text-only version was "too
 bland"; the owner asked for transparent mountains and more visuals. Every
 layer is a flat fill at low opacity (no gradients). On phones the sun, birds
 and trail are hidden because they land on the buttons. The floating island
@@ -304,16 +308,28 @@ panels, three plain text-only heroes ("too bland"), and the floating island
 itself. Do not redesign the hero unless asked. `tests/home-hero.test.js`
 holds the structure; `node tests/browser/hero.mjs` measures fit.
 
-## The sandbox is one dark IDE card
+## The sandbox is one IDE card that follows the site theme
 
 `sandbox.html`: projects and "Start from an example" on the left, then a card
 with the toolbar across the top and the editor and console side by side (the
-console drops under the code below 1100px). The editor and console are dark
-in both site themes; that styling is scoped to `.page-sandbox .cm-s-pypath`,
-so lesson editors keep the shared light/dark theme. The styles are in
-`assets/css/sandbox.css`, loaded by `sandbox.html` only (it was in
-`pypath-fast.css` and pushed the classroom page over the perf budget's CSS
-limit); the page padding is in `pypath-theme.css`. Examples live in `EXAMPLES` in
+console drops under the code at 980px and below). **The editor is light in
+light mode and dark in dark mode** -- the owner asked for that after a
+dark-in-both-themes version. Its palette is the `--sb-*` variables at the top
+of `assets/css/sandbox.css`, one set per theme; change a colour there, not in
+a rule. That styling is scoped to `.page-sandbox .cm-s-pypath`, so lesson
+editors keep the shared pypath theme.
+
+The card can be resized and made full screen (`setupLayoutControls()` in
+`assets/js/sandbox.js`): a handle between code and output, a handle along the
+bottom, both keyboard-operable separators whose sizes are kept in
+`localStorage` (`pypath-sandbox-layout`, device-only), and a full-screen
+button. Full screen has to lift `main` above the header (main sits at
+z-index 1) and clear the reveal's `will-change: transform` on the workspace,
+which otherwise becomes the box the fixed card fills.
+
+`sandbox.css` is loaded by `sandbox.html` only (it was in `pypath-fast.css`
+and pushed the classroom page over the perf budget's CSS limit); the page
+padding is in `pypath-theme.css`. Examples live in `EXAMPLES` in
 `assets/js/sandbox.js` and must not call `input()`, which has nothing to read
 from in the browser.
 

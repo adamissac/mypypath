@@ -29,22 +29,68 @@
 /* ═══════════════════════════════════════════════════════════
    SANDBOX — a real IDE on the page
    ═══════════════════════════════════════════════════════════
-   Projects on the left, then one dark editor card: a toolbar across the top,
-   the code and the console side by side beneath it, so a run's output is on
-   screen next to the code that made it instead of below the fold. The editor
-   and console are dark in both themes, the way a code editor usually is; the
-   page around them follows the site theme. No gradients (site rule). Every
-   token colour is checked against --sb-code at 4.5:1 or better. */
+   Projects on the left, then one editor card: a toolbar across the top, the
+   code and the console side by side beneath it, so a run's output is on
+   screen next to the code that made it instead of below the fold. The card
+   follows the site theme, light or dark, like the rest of the page (the owner
+   asked for that). No gradients (site rule). Every token colour is checked
+   against its own theme's --sb-code at 4.5:1 or better. */
 
+/* Light: a white editor on the page's own blues. */
 .page-sandbox {
-  --sb-code: #0f1d2a;      /* editor and gutter */
-  --sb-bar: #0b1722;       /* toolbar, tab strip */
-  --sb-console: #0a141d;   /* console */
-  --sb-edge: #22384b;      /* hairlines inside the card */
+  --sb-code: #ffffff;      /* editor and gutter */
+  --sb-bar: #f3f8fb;       /* toolbar */
+  --sb-console: #f7fafc;   /* console */
+  --sb-edge: #d7e4ec;      /* hairlines inside the card */
+  --sb-text: #10273a;
+  --sb-strong: #0b1c2a;
+  --sb-dim: #4f6b80;       /* 5.6:1 on white */
+  --sb-accent: #0369a1;    /* cursor, focus, console accents; 5.6:1 on --sb-console */
+  --sb-run: var(--pp-ink, #0c4566);
+  --sb-run-ink: #ffffff;
+  --sb-run-hover: var(--pp-ink-soft, #165a7a);
+  --sb-ok: #047857;  --sb-ok-bg: color-mix(in srgb, #10b981 13%, transparent);
+  --sb-warn: #b45309; --sb-warn-bg: color-mix(in srgb, #f59e0b 15%, transparent);
+  --sb-err: #b91c1c;  --sb-err-bg: color-mix(in srgb, #ef4444 7%, transparent);
+  --sb-shadow: 0 24px 60px -32px color-mix(in srgb, var(--pp-ink) 35%, transparent);
+  /* Python tokens */
+  --sb-kw: #0369a1;
+  --sb-builtin: #6d28d9;
+  --sb-def: #a16207;
+  --sb-str: #15803d;
+  --sb-num: #c2410c;
+  --sb-op: #1d4ed8;
+  --sb-prop: #0e7490;
+  --sb-meta: #be185d;
+  --sb-bracket: #334155;
+}
+
+/* Dark: the same card at night. */
+[data-theme="dark"] .page-sandbox {
+  --sb-code: #0f1d2a;
+  --sb-bar: #0b1722;
+  --sb-console: #0a141d;
+  --sb-edge: #22384b;
   --sb-text: #e2ecf4;
-  --sb-dim: #93a9bc;       /* 6.6:1 on --sb-code */
+  --sb-strong: #ffffff;
+  --sb-dim: #93a9bc;       /* 6.6:1 on #0f1d2a */
   --sb-accent: #38bdf8;
-  --sb-accent-ink: #04263a;
+  --sb-run: #38bdf8;
+  --sb-run-ink: #04263a;
+  --sb-run-hover: #7dd3fc;
+  --sb-ok: #6ee7b7;  --sb-ok-bg: color-mix(in srgb, #10b981 16%, transparent);
+  --sb-warn: #fcd34d; --sb-warn-bg: color-mix(in srgb, #f59e0b 16%, transparent);
+  --sb-err: #fca5a5;  --sb-err-bg: color-mix(in srgb, #f87171 9%, transparent);
+  --sb-shadow: 0 24px 60px -28px rgb(0 0 0 / 55%);
+  --sb-kw: #7dd3fc;
+  --sb-builtin: #c4b5fd;
+  --sb-def: #fcd34d;
+  --sb-str: #86efac;
+  --sb-num: #fdba74;
+  --sb-op: #93c5fd;
+  --sb-prop: #a5f3fc;
+  --sb-meta: #f9a8d4;
+  --sb-bracket: #cbd5e1;
 }
 
 .page-sandbox .sandbox-page {
@@ -123,7 +169,8 @@
   display: grid;
   grid-template-columns: minmax(210px, 250px) minmax(0, 1fr);
   gap: clamp(12px, 1.6vw, 20px);
-  height: clamp(560px, calc(100svh - var(--header-height, 72px) - 190px), 940px);
+  /* --sb-h is the height the reader dragged the card to (sandbox.js). */
+  height: var(--sb-h, clamp(560px, calc(100svh - var(--header-height, 72px) - 190px), 940px));
   align-items: stretch;
 }
 
@@ -289,17 +336,19 @@
 /* ── The IDE card ───────────────────────────────────────────────── */
 .page-sandbox .sandbox-ide {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
+  /* --sb-split is the code's share of the width, set by the drag handle. */
+  grid-template-columns: minmax(240px, var(--sb-split, 58%)) 24px minmax(240px, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas:
-    "bar bar"
-    "editor console";
+    "bar bar bar"
+    "editor split console"
+    "grow grow grow";
   min-height: 0;
   height: 100%;
   border-radius: 18px;
   border: 1px solid var(--sb-edge);
   background: var(--sb-code);
-  box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--pp-ink) 55%, transparent), var(--shadow);
+  box-shadow: var(--sb-shadow), var(--shadow);
   overflow: hidden;
   color: var(--sb-text);
 }
@@ -360,12 +409,12 @@
 }
 .page-sandbox .project-status:empty { display: none; }
 .page-sandbox .project-status.saved {
-  color: #6ee7b7;
-  background: color-mix(in srgb, #10b981 16%, transparent);
+  color: var(--sb-ok);
+  background: var(--sb-ok-bg);
 }
 .page-sandbox .project-status.unsaved {
-  color: #fcd34d;
-  background: color-mix(in srgb, #f59e0b 16%, transparent);
+  color: var(--sb-warn);
+  background: var(--sb-warn-bg);
 }
 
 /* Toolbar buttons: one height, one radius; Run is the one bright thing. */
@@ -399,7 +448,7 @@
 .page-sandbox .sandbox-ide-actions .btn:hover {
   background: color-mix(in srgb, var(--sb-text) 8%, transparent);
   border-color: color-mix(in srgb, var(--sb-text) 28%, transparent);
-  color: #fff;
+  color: var(--sb-strong);
   transform: none;
 }
 .page-sandbox .sandbox-ide-actions .btn:active { transform: scale(0.97); }
@@ -409,19 +458,19 @@
 }
 .page-sandbox .sandbox-ide-actions .sandbox-run-btn {
   padding: 0 18px;
-  border-color: var(--sb-accent);
-  background: var(--sb-accent);
-  color: var(--sb-accent-ink);
+  border-color: var(--sb-run);
+  background: var(--sb-run);
+  color: var(--sb-run-ink);
 }
 .page-sandbox .sandbox-ide-actions .sandbox-run-btn:hover {
-  border-color: #7dd3fc;
-  background: #7dd3fc;
-  color: var(--sb-accent-ink);
+  border-color: var(--sb-run-hover);
+  background: var(--sb-run-hover);
+  color: var(--sb-run-ink);
 }
 .page-sandbox .sandbox-ide-actions .sandbox-delete-btn:hover {
-  border-color: color-mix(in srgb, #f87171 55%, transparent);
-  background: color-mix(in srgb, #f87171 12%, transparent);
-  color: #fecaca;
+  border-color: color-mix(in srgb, var(--sb-err) 55%, transparent);
+  background: var(--sb-err-bg);
+  color: var(--sb-err);
 }
 
 /* Save + export split control. Save stays a plain button so the muscle-memory
@@ -547,8 +596,8 @@
   background: var(--sb-code);
 }
 
-/* The sandbox's editor is dark in both themes. Lesson editors keep the
-   shared light/dark pypath theme; this is scoped to the sandbox page. */
+/* The sandbox's editor palette, light or dark with the site theme. Scoped
+   to the sandbox page; lesson editors keep the shared pypath theme. */
 .page-sandbox .cm-s-pypath.CodeMirror { background: var(--sb-code); color: var(--sb-text); }
 .page-sandbox .cm-s-pypath .CodeMirror-gutters { background: var(--sb-code); border-right: 1px solid var(--sb-edge); }
 .page-sandbox .cm-s-pypath .CodeMirror-linenumber { color: var(--sb-dim); padding: 0 10px 0 14px; }
@@ -557,20 +606,20 @@
 .page-sandbox .cm-s-pypath.CodeMirror-focused .CodeMirror-selected { background: color-mix(in srgb, var(--sb-accent) 26%, transparent); }
 .page-sandbox .cm-s-pypath .CodeMirror-lines { padding: 14px 0; }
 .page-sandbox .cm-s-pypath .CodeMirror-line { padding-left: 14px; }
-.page-sandbox .cm-s-pypath .cm-keyword { color: #7dd3fc; font-weight: 600; }
-.page-sandbox .cm-s-pypath .cm-builtin { color: #c4b5fd; }
-.page-sandbox .cm-s-pypath .cm-def { color: #fcd34d; }
+.page-sandbox .cm-s-pypath .cm-keyword { color: var(--sb-kw); font-weight: 600; }
+.page-sandbox .cm-s-pypath .cm-builtin { color: var(--sb-builtin); }
+.page-sandbox .cm-s-pypath .cm-def { color: var(--sb-def); }
 .page-sandbox .cm-s-pypath .cm-string,
-.page-sandbox .cm-s-pypath .cm-string-2 { color: #86efac; }
-.page-sandbox .cm-s-pypath .cm-number { color: #fdba74; }
+.page-sandbox .cm-s-pypath .cm-string-2 { color: var(--sb-str); }
+.page-sandbox .cm-s-pypath .cm-number { color: var(--sb-num); }
 .page-sandbox .cm-s-pypath .cm-comment { color: var(--sb-dim); font-style: italic; }
-.page-sandbox .cm-s-pypath .cm-operator { color: #93c5fd; }
+.page-sandbox .cm-s-pypath .cm-operator { color: var(--sb-op); }
 .page-sandbox .cm-s-pypath .cm-variable,
 .page-sandbox .cm-s-pypath .cm-variable-2 { color: var(--sb-text); }
-.page-sandbox .cm-s-pypath .cm-property { color: #a5f3fc; }
-.page-sandbox .cm-s-pypath .cm-meta { color: #f9a8d4; }
-.page-sandbox .cm-s-pypath .cm-bracket { color: #cbd5e1; }
-.page-sandbox .cm-s-pypath .CodeMirror-matchingbracket { color: #fff !important; background: color-mix(in srgb, var(--sb-accent) 22%, transparent); }
+.page-sandbox .cm-s-pypath .cm-property { color: var(--sb-prop); }
+.page-sandbox .cm-s-pypath .cm-meta { color: var(--sb-meta); }
+.page-sandbox .cm-s-pypath .cm-bracket { color: var(--sb-bracket); }
+.page-sandbox .cm-s-pypath .CodeMirror-matchingbracket { color: var(--sb-strong) !important; background: color-mix(in srgb, var(--sb-accent) 22%, transparent); }
 
 /* ── Console ────────────────────────────────────────────────────── */
 .page-sandbox .sandbox-output-wrap {
@@ -581,7 +630,7 @@
   min-height: 0;
   margin: 0 !important;
   border: none !important;
-  border-left: 1px solid var(--sb-edge) !important;
+  border-left: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   background: var(--sb-console) !important;
@@ -634,7 +683,7 @@
 .page-sandbox .sandbox-output-head .btn:hover {
   background: color-mix(in srgb, var(--sb-text) 8%, transparent);
   border-color: color-mix(in srgb, var(--sb-text) 28%, transparent);
-  color: #fff;
+  color: var(--sb-strong);
   transform: none;
 }
 .page-sandbox .sandbox-output-head .btn:focus-visible { outline: 2px solid var(--sb-accent); outline-offset: 2px; }
@@ -686,22 +735,22 @@
 .page-sandbox .output-line.error {
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid color-mix(in srgb, #f87171 35%, transparent);
-  background: color-mix(in srgb, #f87171 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sb-err) 35%, transparent);
+  background: var(--sb-err-bg);
 }
 .page-sandbox .output-line.error .output-text,
 .page-sandbox .output-line.error .output-label,
 [data-theme="dark"] .page-sandbox .output-line.error .output-text,
 [data-theme="dark"] .page-sandbox .output-line.error .output-label {
-  color: #fca5a5;
+  color: var(--sb-err);
 }
 .page-sandbox .sandbox-output-wrap.output-container { height: auto; max-height: none; }
-/* The "Booting Python" panel the loader writes into the console, recoloured
-   for the dark console (its own colours are for a light card). */
+/* The "Booting Python" panel the loader writes into the console, in the
+   console's own palette. */
 .page-sandbox .pp-boot-console { color: var(--sb-text); background: transparent; }
 .page-sandbox .pp-boot-console .pp-ok,
 .page-sandbox .pp-boot-console .pp-ready { color: var(--sb-accent); }
-.page-sandbox .pp-boot-console .pp-err { color: #fca5a5; }
+.page-sandbox .pp-boot-console .pp-err { color: var(--sb-err); }
 .page-sandbox .pp-boot-retry {
   min-height: 34px;
   padding: 0 14px;
@@ -712,7 +761,7 @@
 }
 .page-sandbox .pp-boot-retry:hover {
   background: color-mix(in srgb, var(--sb-accent) 14%, transparent);
-  color: #bae6fd;
+  color: var(--sb-strong);
 }
 
 /* A fresh result settles in rather than snapping. */
@@ -726,14 +775,114 @@
   to { opacity: 1; transform: none; }
 }
 
+/* ── Size controls ──────────────────────────────────────────────── */
+/* The handle between code and output: drag sideways, arrow keys, or
+   double-click to put it back. */
+.page-sandbox .sandbox-split {
+  grid-area: split;
+  position: relative;
+  cursor: col-resize;
+  touch-action: none;
+  background: var(--sb-console);
+}
+.page-sandbox .sandbox-split::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--sb-edge);
+  transition: background-color 160ms ease, width 160ms ease;
+  transform: translateX(-50%);
+}
+.page-sandbox .sandbox-split::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--sb-dim);
+  opacity: 0.55;
+  transform: translate(-50%, -50%);
+  transition: opacity 160ms ease, background-color 160ms ease;
+}
+.page-sandbox .sandbox-split:hover::before,
+.page-sandbox .sandbox-split:focus-visible::before { width: 2px; background: var(--sb-accent); }
+.page-sandbox .sandbox-split:hover::after,
+.page-sandbox .sandbox-split:focus-visible::after { opacity: 1; background: var(--sb-accent); }
+.page-sandbox .sandbox-split:focus-visible { outline: none; }
+
+/* The handle along the bottom: drag down for a taller editor. */
+.page-sandbox .sandbox-grow {
+  grid-area: grow;
+  display: grid;
+  place-items: center;
+  height: 24px;  /* the WCAG 2.2 minimum target; the grip inside stays small */
+  border-top: 1px solid var(--sb-edge);
+  background: var(--sb-bar);
+  cursor: row-resize;
+  touch-action: none;
+}
+.page-sandbox .sandbox-grow-grip {
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--sb-dim);
+  opacity: 0.55;
+  transition: opacity 160ms ease, background-color 160ms ease, width 200ms ease;
+}
+.page-sandbox .sandbox-grow:hover .sandbox-grow-grip,
+.page-sandbox .sandbox-grow:focus-visible .sandbox-grow-grip { opacity: 1; width: 64px; background: var(--sb-accent); }
+.page-sandbox .sandbox-grow:focus-visible { outline: 2px solid var(--sb-accent); outline-offset: -2px; }
+
+body.sandbox-dragging { cursor: grabbing; user-select: none; }
+body.sandbox-dragging .sandbox-ide * { transition: none !important; }
+
+/* Full screen: the card fills the browser window over the page. */
+.page-sandbox .sandbox-ide-actions .sandbox-full-btn { width: 38px; padding: 0; }
+.page-sandbox .sandbox-full-icon--close,
+.page-sandbox .sandbox-full-btn[aria-pressed="true"] .sandbox-full-icon--open { display: none; }
+.page-sandbox .sandbox-full-btn[aria-pressed="true"] .sandbox-full-icon--close { display: block; }
+.page-sandbox .sandbox-ide.is-full {
+  position: fixed;
+  inset: 0;
+  /* Above the header (800) and toasts (900), below dialogs (1000). */
+  z-index: 960;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.page-sandbox .sandbox-ide.is-full .sandbox-grow { display: none; }
+body.sandbox-full { overflow: hidden; }
+/* The reveal sets will-change: transform on the workspace, which makes it the
+   box a fixed child is placed in; full screen has to be placed in the window. */
+body.sandbox-full .sandbox-workspace { will-change: auto !important; transform: none !important; }
+/* <main> sits at z-index 1 under the header (800); while full screen it is
+   lifted so the card inside it can cover the header too. */
+body.sandbox-full main.sandbox-page { z-index: 960; }
+body.sandbox-full .toast-container { z-index: 970; }
+@media (prefers-reduced-motion: no-preference) {
+  .page-sandbox .sandbox-ide.is-full { animation: sb-full-in 220ms var(--ease-out); }
+}
+@keyframes sb-full-in {
+  from { opacity: 0.6; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
 /* ── Narrower windows ───────────────────────────────────────────── */
 /* At 980px and below the console moves under the code. */
 @media (max-width: 980px) {
   .page-sandbox .sandbox-ide {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(300px, 1fr) minmax(180px, 0.6fr);
-    grid-template-areas: "bar" "editor" "console";
+    grid-template-rows: auto minmax(300px, 1fr) minmax(180px, 0.6fr) auto;
+    grid-template-areas: "bar" "editor" "console" "grow";
   }
+  .page-sandbox .sandbox-split { display: none; }
   .page-sandbox .sandbox-output-wrap {
     border-left: 0 !important;
     border-top: 1px solid var(--sb-edge) !important;
@@ -746,7 +895,7 @@
     height: auto;
   }
   .page-sandbox .sandbox-projects { order: 2; }
-  .page-sandbox .sandbox-ide { height: auto; min-height: 640px; }
+  .page-sandbox .sandbox-ide { height: var(--sb-h, auto); min-height: min(640px, var(--sb-h, 640px)); }
   .page-sandbox .sandbox-head {
     flex-direction: column;
     align-items: flex-start;
