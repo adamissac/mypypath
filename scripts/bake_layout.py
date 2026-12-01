@@ -704,6 +704,11 @@ def version_course_assets(html: str) -> str:
                 # its markup (the example list needs both).
                 'assets/css/sandbox.css',
                 'assets/js/sandbox.js',
+                # The student page's own scripts, changed with its markup: an
+                # unversioned copy can be served for a day after a deploy
+                # (stale-while-revalidate) against the new layout.
+                'assets/js/student-work.js',
+                'assets/js/practice-next.js',
                 # Shared refinement for the everyday student pages (sign in,
                 # progress, account, quiz, unit test, settings).
                 'assets/css/app.css',
