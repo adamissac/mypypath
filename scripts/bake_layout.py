@@ -275,7 +275,9 @@ def inject_theme_init(html: str) -> str:
 
 def replace_header(html: str, path: Path) -> str:
     kind = page_kind(path)
-    show_progress = kind == 'home'
+    # The home header used to carry a thin "course progress" bar under it; the
+    # owner asked for it to go, so no page gets one now.
+    show_progress = False
     new_header = header_html(path, show_progress)
     return re.sub(
         # Leading whitespace is part of the match: the replacement carries its
