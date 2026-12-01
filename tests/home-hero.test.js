@@ -15,6 +15,15 @@ describe('the home hero', () => {
   it('is the name over the range, with no floating island or stops', () => {
     expect(hero.classList.contains('home-hero--scene')).toBe(true);
     expect(hero.querySelector('.home-hero__ridges')).not.toBeNull();
+    // The see-through range behind the name is decoration only: hidden from
+    // assistive tech, and no links or text inside it.
+    const range = hero.querySelector('svg.home-hero__range');
+    expect(range).not.toBeNull();
+    expect(range.getAttribute('aria-hidden')).toBe('true');
+    expect(range.querySelectorAll('.home-hero__peak')).toHaveLength(3);
+    expect(range.querySelector('.home-hero__snow')).not.toBeNull();
+    expect(range.querySelector('.home-hero__pines')).not.toBeNull();
+    expect(range.querySelector('a, text')).toBeNull();
     expect(html).not.toMatch(/home-summit|home-stops|summit-3d\.js|hero-stops:begin/);
   });
 

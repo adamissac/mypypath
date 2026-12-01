@@ -285,11 +285,16 @@ courses come from `scripts/unit-icons.cjs`.
 
 ## The home hero is the name over the range
 
-Full bleed and quiet: "PyPath" large and centred in the sky, one line ("Two
-courses. One winding trail through Python.") and two buttons, and a ridge
-line across the bottom of the window. The owner asked for the floating
-island to go, so there is no artwork, no stop links and no `summit-3d.js`
-on the home page; the trail below is the map. `summit-art.svg` is still
+Full bleed: "PyPath" large and centred in the sky, one line ("Two courses.
+One winding trail through Python.") and two buttons, over a see-through
+mountain range (`.home-hero__range`: snow-capped peaks framing the name,
+pines, a sun, drifting clouds, birds, a dotted trail up to a flag) and a
+ridge line across the bottom of the window. The text-only version was "too
+bland"; the owner asked for transparent mountains and more visuals. Every
+layer is a flat fill at low opacity (no gradients). On phones the sun, birds
+and trail are hidden because they land on the buttons. The floating island
+is gone at the owner's request, so there are no stop links and no
+`summit-3d.js` on the home page; the trail below is the map. `summit-art.svg` is still
 used on the sign-in pages.
 
 The owner tried and turned down, in order: words beside the mountain, words

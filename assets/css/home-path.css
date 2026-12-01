@@ -2275,9 +2275,9 @@ html:not([data-course="data"]) .home-person .home-person__helmet img {
 /* ═══════════════════════════════════════════════════════════
    HERO — the name over the range
    ═══════════════════════════════════════════════════════════
-   Full bleed and quiet: PyPath large and centred in the sky, one line and
-   two buttons under it, and a ridge line running the full width of the
-   window along the bottom. No floating island (the owner asked for it to
+   PyPath large and centred in the sky, one line and two buttons under it,
+   over a see-through mountain range and a ridge line running the full width
+   of the window along the bottom. No floating island (the owner asked for it to
    go; the trail below is the map). Scoped to .home-hero--scene and written
    with that class doubled up so it outranks the earlier hero layers above
    without !important. No gradients: the site bans them
@@ -2329,6 +2329,50 @@ html:not([data-course="data"]) .home-person .home-person__helmet img {
 [data-theme="dark"] .home-hero__ridge--mid { fill: color-mix(in srgb, var(--home-line) 16%, var(--home-mist)); }
 [data-theme="dark"] .home-hero__ridge--near { fill: color-mix(in srgb, var(--home-line) 24%, var(--home-mist)); }
 
+/* The see-through range behind the name: two snow-capped peaks framing it,
+   a nearer range with pines, a sun, three clouds and a dotted trail climbing
+   to a flag. Every layer is a flat fill at low opacity, so the shapes overlap
+   into depth without a gradient and the words stay on a pale sky. */
+.home-hero.home-hero--scene .home-hero__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.home-hero__peak--far { fill: var(--home-line); fill-opacity: 0.09; }
+.home-hero__peak--mid { fill: var(--home-line-deep); fill-opacity: 0.11; }
+.home-hero__peak--near { fill: var(--home-ink); fill-opacity: 0.09; }
+.home-hero__snow { fill: var(--home-paper); fill-opacity: 0.9; }
+.home-hero__snow--mid { fill-opacity: 0.75; }
+.home-hero__pines { fill: var(--home-ink); fill-opacity: 0.16; }
+.home-hero__sun { fill: var(--home-mark-hot); fill-opacity: 0.2; }
+.home-hero__sun-ring { fill: none; stroke: var(--home-mark-hot); stroke-opacity: 0.22; stroke-width: 2; stroke-dasharray: 2 12; stroke-linecap: round; }
+.home-hero__cloud { fill: #fff; opacity: 0.85; }
+.home-hero__birds { fill: none; stroke: var(--home-ink); stroke-opacity: 0.35; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.home-hero__trail { fill: none; stroke: var(--home-line-deep); stroke-opacity: 0.55; stroke-width: 3.5; stroke-dasharray: 1 11; stroke-linecap: round; }
+.home-hero__trail-stop { fill: var(--home-paper); stroke: var(--home-line-deep); stroke-opacity: 0.6; stroke-width: 3; }
+.home-hero__flag-pole { stroke: var(--home-ink); stroke-opacity: 0.45; stroke-width: 3; stroke-linecap: round; }
+.home-hero__flag { fill: var(--home-mark); fill-opacity: 0.75; }
+[data-theme="dark"] .home-hero__peak--far { fill-opacity: 0.1; }
+[data-theme="dark"] .home-hero__peak--mid { fill-opacity: 0.12; }
+[data-theme="dark"] .home-hero__peak--near { fill: var(--home-line); fill-opacity: 0.1; }
+[data-theme="dark"] .home-hero__snow { fill: var(--home-ink); fill-opacity: 0.4; }
+[data-theme="dark"] .home-hero__snow--mid { fill-opacity: 0.3; }
+[data-theme="dark"] .home-hero__pines { fill: var(--home-line); fill-opacity: 0.16; }
+[data-theme="dark"] .home-hero__cloud { fill: var(--home-ink); opacity: 0.08; }
+
+/* The clouds drift, slowly, and only for visitors who have not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero__cloud { animation: home-cloud-drift 46s ease-in-out infinite alternate; }
+  .home-hero__cloud--b { animation-duration: 58s; animation-delay: -20s; }
+  .home-hero__cloud--c { animation-duration: 52s; animation-delay: -9s; }
+}
+@keyframes home-cloud-drift {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(60px); }
+}
+
 /* The trail below introduces itself. */
 .home-hero.home-hero--scene .home-hero__scrollhint { display: none; }
 
@@ -2338,4 +2382,9 @@ html:not([data-course="data"]) .home-person .home-person__helmet img {
   /* "PyPath" in Syne runs about 5.8em with its side bearings, so 15vw keeps it inside 320px. */
   .home-hero.home-hero--scene .home-brand { font-size: clamp(2.4rem, 15vw, 6rem); }
   .home-hero.home-hero--scene .home-hero__ridges { height: 120px; }
+  /* Scaled down and anchored low so both snowy peaks still frame a narrow screen. */
+  .home-hero.home-hero--scene .home-hero__range { inset: auto 0 0 0; height: 62%; }
+  /* On a narrow screen these land on the buttons or off the edge. */
+  .home-hero__sun, .home-hero__sun-ring, .home-hero__birds,
+  .home-hero__trail, .home-hero__trail-stop, .home-hero__flag-pole, .home-hero__flag { display: none; }
 }
