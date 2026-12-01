@@ -19,9 +19,9 @@
     <link rel="stylesheet" href="/assets/css/auth.css?v=e7cf52ff8b" />
     <link rel="stylesheet" href="/assets/css/gate.css?v=cce9b151ad" />
     <link rel="stylesheet" href="/assets/css/lesson-progress.css?v=738cdedecd" />
-    <link rel="stylesheet" href="/assets/css/progress.css?v=43c11b5508" />
+    <link rel="stylesheet" href="/assets/css/progress.css?v=ee778a8f9a" />
     <link rel="stylesheet" href="/assets/css/frame.css?v=e0d3915b5b" />
-    <link rel="stylesheet" href="/assets/css/app.css?v=3aedfb8156" />
+    <link rel="stylesheet" href="/assets/css/app.css?v=90874379f0" />
 
 <script defer src="/assets/js/theme.js"></script>
     <script defer src="/assets/js/icons.js"></script>
@@ -153,7 +153,42 @@
         <p class="noscript-notice">Your progress needs JavaScript to load.</p>
       </noscript>
       <!-- noscript:end -->
-      <h1>My progress</h1>
+      <!-- At a glance: who you are, your class, the next thing to do, and three
+           numbers. Filled by progress-page.js (greeting, next lesson, units,
+           lessons) and student-work.js (class name, work due) through the
+           pypath:class-work event. -->
+      <header class="me-hero ak-frame ak-frame-hero/hero">
+        <div class="me-hero__intro">
+          <p class="me-hero__class" data-me-class hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span data-me-class-name></span>
+          </p>
+          <h1 data-me-greeting>My progress</h1>
+          <p class="me-hero__lead" data-me-lead>Where you are in the course, and what to do next.</p>
+        </div>
+
+        <a class="me-next route" id="progress-resume" href="/units/unit-1.html">
+          <span class="me-next__label" data-me-next-label>Start here</span>
+          <span class="me-next__unit" data-me-next-unit>Unit 1</span>
+          <span class="me-next__lesson" data-me-next-lesson>Your first lesson</span>
+          <span class="me-next__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+
+        <ul class="me-stats" aria-label="At a glance">
+          <li class="me-stat me-stat--due" data-me-due-stat hidden>
+            <span class="me-stat__n" data-me-due>0</span>
+            <span class="me-stat__label">class work due</span>
+          </li>
+          <li class="me-stat">
+            <span class="me-stat__n"><span id="progress-count">0</span><span class="me-stat__of">/10</span></span>
+            <span class="me-stat__label">Foundations units done</span>
+          </li>
+          <li class="me-stat">
+            <span class="me-stat__n" data-me-lessons>0</span>
+            <span class="me-stat__label">lessons passed</span>
+          </li>
+        </ul>
+      </header>
 
       <!-- Shown by role-nav.js for teacher accounts. This page counts the
            signed-in account's own units, which for a teacher is not the number
@@ -175,87 +210,122 @@
            <a href="/signup.html" class="route">Create an account</a> to sync it everywhere.</p>
       </div>
 
-      <!-- What the class has asked for. Hidden for anyone not in a class:
-           a learner working alone owes nobody anything, and an empty panel
-           saying so would be a permanent apology for a feature they are not
-           using. Rendered by student-work.js. -->
-      <section class="sw ak-frame ak-frame-card/card" data-sw aria-labelledby="sw-h" hidden>
-        <h2 id="sw-h">Work set by <span data-sw-class>your class</span></h2>
+      <!-- Jump links to each part of the page. A link stays hidden while its
+           section is hidden (progress-page.js), so it never points at nothing. -->
+      <nav class="me-jump" aria-label="On this page">
+        <a href="#sw-h" class="me-jump__link" data-me-jump="work" hidden>Class work <span class="me-jump__n" data-me-jump-due hidden></span></a>
+        <a href="#courses-h" class="me-jump__link">Your courses</a>
+        <a href="#pn-h" class="me-jump__link" data-me-jump="practice" hidden>Practice next</a>
+      </nav>
 
-        <p class="sw-clear" data-sw-empty hidden>
-          Nothing outstanding. Everything your teacher has set is done.
-        </p>
+      <div class="me-grid">
+        <div class="me-main">
+          <!-- What the class has asked for. Hidden for anyone not in a class:
+               a learner working alone owes nobody anything, and an empty panel
+               saying so would be a permanent apology for a feature they are not
+               using. Rendered by student-work.js. -->
+          <section class="sw ak-frame ak-frame-card/card" data-sw aria-labelledby="sw-h" hidden>
+            <div class="me-section-head">
+              <h2 id="sw-h">Class work</h2>
+              <p class="me-section-sub">Set by <span data-sw-class>your class</span></p>
+            </div>
 
-        <p class="sw-clear" data-sw-none hidden>
-          Your teacher has not set any work yet. When they do, it appears here
-          with what it covers and when it is due.
-        </p>
+            <p class="sw-clear" data-sw-empty hidden>
+              Nothing outstanding. Everything your teacher has set is done.
+            </p>
 
-        <!-- A failure to READ the work is a different fact from having none,
-             and a student who is told "nothing outstanding" when the truth is
-             "we could not reach the database" will miss the work. -->
-        <!-- The term is over. The work stays visible because it is still the
-             record of what was set, but it is not outstanding any more and
-             saying nothing would leave a student chasing a deadline that no
-             longer exists. -->
-        <p class="sw-closed" data-sw-closed hidden>
-          This class has been closed by your teacher. What is listed below is
-          the record of what was set — there is nothing left to hand in.
-        </p>
+            <p class="sw-clear" data-sw-none hidden>
+              Your teacher has not set any work yet. When they do, it appears here
+              with what it covers and when it is due.
+            </p>
 
-        <p class="sw-error" data-sw-error role="alert" hidden>
-          We could not load the work your teacher has set. This is a problem at
-          our end, not yours — check your connection and reload. Anything that
-          is due is still due.
-        </p>
+            <!-- The term is over. The work stays visible because it is still the
+                 record of what was set, but it is not outstanding any more and
+                 saying nothing would leave a student chasing a deadline that no
+                 longer exists. -->
+            <p class="sw-closed" data-sw-closed hidden>
+              This class has been closed by your teacher. What is listed below is
+              the record of what was set — there is nothing left to hand in.
+            </p>
 
-        <ul class="sw-list" data-sw-list></ul>
+            <!-- A failure to READ the work is a different fact from having none,
+                 and a student who is told "nothing outstanding" when the truth is
+                 "we could not reach the database" will miss the work. -->
+            <p class="sw-error" data-sw-error role="alert" hidden>
+              We could not load the work your teacher has set. This is a problem at
+              our end, not yours — check your connection and reload. Anything that
+              is due is still due.
+            </p>
 
-        <p class="sw-how" data-sw-how hidden></p>
-      </section>
+            <ul class="sw-list" data-sw-list></ul>
 
-      <!-- What to practise next, from this learner's own practice on this
-           device. Rendered by practice-next.js from the adaptive engine's
-           frozen model; hidden if the model cannot load. A suggestion, never a
-           mark: no percentages are shown, and the panel says where the
-           evidence comes from. -->
-      <section class="pn ak-frame ak-frame-card/card" data-practice-next aria-labelledby="pn-h" hidden>
-        <h2 id="pn-h">Practice next</h2>
-        <p class="pn-lead">Picked from your own practice in this browser: what you have got
-           right, what has not landed yet, and what each skill builds on. Suggestions,
-           not marks.</p>
-        <ol class="pn-list" data-pn-list></ol>
-        <details class="pn-how">
-          <summary>How these are chosen</summary>
-          <p>A model estimates how likely you are to get a question on each skill right,
-             from your attempts so far. These are skills whose foundations you have in
-             place but have not got secure yet, pitched at questions you should get right
-             more often than not. Skills you secured a while ago come back now and then
-             so they stick. It only knows what you did in this browser.</p>
-        </details>
-      </section>
+            <!-- Finished work, folded away: it is the record, not the to-do. -->
+            <details class="sw-done" data-sw-done hidden>
+              <summary><span>Finished work</span> <span class="sw-done__n" data-sw-done-n></span></summary>
+              <ul class="sw-list sw-list--done" data-sw-done-list></ul>
+            </details>
 
-      <section id="progress-body" class="ak-frame ak-frame-card/card">
-        <h2>Python Foundations</h2>
-      <p class="progress-headline"><span id="progress-count">0</span> of 10 units complete</p>
-        <div class="progress-global" role="progressbar" aria-label="Course progress"
-             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="bar"></div>
+            <details class="sw-how" data-sw-how hidden>
+              <summary>How "done" and "late" are decided</summary>
+              <p data-sw-how-text></p>
+            </details>
+          </section>
+
+          <section id="progress-body" class="me-courses ak-frame ak-frame-card/card" aria-labelledby="courses-h">
+            <div class="me-section-head">
+              <h2 id="courses-h">Your courses</h2>
+            </div>
+
+            <!-- A div, not an article: gate.js badges any article holding a unit
+                 link as a locked card. -->
+            <div class="me-course">
+              <div class="me-course__head">
+                <h3 class="me-course__title">Python Foundations</h3>
+                <p class="progress-headline"><span data-me-units>0</span> of 10 units complete</p>
+              </div>
+              <div class="progress-global" role="progressbar" aria-label="Course progress"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="bar"></div>
+              </div>
+              <ol class="progress-units" id="progress-units"></ol>
+            </div>
+
+            <!-- Filled by progress-page.js when a second course is deployed. Hidden
+                 rather than empty, so a one-course deploy shows nothing at all
+                 instead of a heading with no list under it. -->
+            <section class="progress-course me-course" id="progress-data-course" hidden></section>
+
+            <div class="lesson-finish" id="progress-certificate" hidden>
+              <h2>All ten units complete</h2>
+              <p>You reached the summit. Your certificate is ready to print or save as a PDF.</p>
+              <a class="btn btn-primary route" href="/certificate.html">Get your certificate</a>
+            </div>
+          </section>
         </div>
-        <ul class="progress-units" id="progress-units"></ul>
-        <p><a class="btn btn-primary route" id="progress-resume" href="/units/unit-1.html">Resume</a></p>
 
-        <!-- Filled by progress-page.js when a second course is deployed. Hidden
-             rather than empty, so a one-course deploy shows nothing at all
-             instead of a heading with no list under it. -->
-        <section class="progress-course" id="progress-data-course" hidden></section>
-
-        <div class="lesson-finish" id="progress-certificate" hidden>
-          <h2>All ten units complete</h2>
-          <p>You reached the summit. Your certificate is ready to print or save as a PDF.</p>
-          <a class="btn btn-primary route" href="/certificate.html">Get your certificate</a>
-        </div>
-      </section>
+        <aside class="me-side" aria-label="Practice">
+          <!-- What to practise next, from this learner's own practice on this
+               device. Rendered by practice-next.js from the adaptive engine's
+               frozen model; hidden if the model cannot load. A suggestion, never a
+               mark: no percentages are shown, and the panel says where the
+               evidence comes from. -->
+          <section class="pn ak-frame ak-frame-card/card" data-practice-next aria-labelledby="pn-h" hidden>
+            <div class="me-section-head">
+              <h2 id="pn-h">Practice next</h2>
+              <p class="me-section-sub">Picked from your own practice in this browser. Suggestions, not marks.</p>
+            </div>
+            <ol class="pn-list" data-pn-list></ol>
+            <details class="pn-how">
+              <summary>How these are chosen</summary>
+              <p>A model estimates how likely you are to get a question on each skill right,
+                 from your attempts so far. These are skills whose foundations you have in
+                 place but have not got secure yet, pitched at questions you should get right
+                 more often than not. Skills you secured a while ago come back now and then
+                 so they stick. It only knows what you did in this browser.</p>
+            </details>
+          </section>
+        </aside>
+      </div>
     </main>
     <footer class="site-footer">
       <div class="container">
@@ -280,7 +350,7 @@
         </div>
       </div>
     </footer>
-    <script defer src="/assets/js/progress-page.js?v=d47c023c8b"></script>
+    <script defer src="/assets/js/progress-page.js?v=1ee3694f01"></script>
     <script defer src="/assets/js/recommend.js"></script>
     <script defer src="/assets/js/practice-next.js"></script>
   </body>

@@ -333,6 +333,34 @@ padding is in `pypath-theme.css`. Examples live in `EXAMPLES` in
 `assets/js/sandbox.js` and must not call `input()`, which has nothing to read
 from in the browser.
 
+## The student page (/progress.html, "My class") reads top to bottom
+
+Who you are and your class; the one next thing (a big "Continue" card naming
+the next lesson); three numbers (class work due, Foundations units done,
+lessons passed); jump links; then Class work and Your courses, with Practice
+next in a side column on a wide window. The owner called the old version
+"hard to understand, confusing, bland".
+
+- **Three scripts fill it.** `progress-page.js` does the greeting (from the
+  account's display name; a leading title like "Ms" keeps the whole name),
+  the continue card, the unit tiles and both courses. `student-work.js` does
+  Class work and tells the top of the page what it found through a
+  `pypath:class-work` event (`inClass`, `className`, `outstanding`,
+  `overdue`, `closed`, `error`). `practice-next.js` is unchanged.
+- **Class work lists what is owed;** finished work folds into "Finished work"
+  (`[data-sw-done]`), open by default only for a closed class, which also
+  gets no Start buttons. Each card's one button goes to the first part not
+  yet done.
+- **Styles are all in `assets/css/progress.css`,** which only this page loads.
+  `app.css` keeps just the shared student-page rules (main padding, h1, pill
+  buttons). The band is the page's one ink surface.
+- **Do not wrap the course block in `<article>`.** `gate.js` badges any
+  article holding a unit link as a locked card ("Account required").
+- To see it as a real student: `npm run emulators`, `npm run seed`, sign in as
+  `student04@pypath.test` / `pypath123`. `node scripts/verify-student-paths.mjs`
+  walks the four class states; add `FIREBASE_FROM_NODE_MODULES=1` where
+  gstatic.com is blocked.
+
 ## Motion: small, and only where something changed because you did it
 
 - A choice slides: `core.js` puts one `.glide-pill` behind the chosen option

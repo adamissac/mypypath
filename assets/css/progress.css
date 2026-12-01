@@ -1,240 +1,432 @@
-/* PyPath — the /progress.html dashboard. Linked only from that page. */
+/* PyPath — /progress.html, a student's own page ("My class" in the nav for a
+   student in a class, "My progress" otherwise). Linked only from that page.
 
-.progress-page { max-width: 44rem; padding-block: 2.5rem 4rem; }
+   Read top to bottom it answers, in order: who am I and what class am I in;
+   what is the one thing to do next; what has my teacher set; where am I in
+   each course; what should I practise. The top band carries the first two and
+   three numbers, the rest are cards beneath it with the practice list in a
+   side column on a wide window.
+
+   Padding and radius of the cards and tiles come from their ak-frame classes
+   (frame.css); nothing here sets them on a frame. No gradients (site rule):
+   depth is flat tints. */
+
+.progress-page {
+  --me-band: #0c4566;
+  --me-band-ink: #ffffff;
+  --me-band-soft: #cfe6f3;
+  --me-ok: #15803d;
+  --me-ok-bg: #dcfce7;
+  --me-late: #b91c1c;
+  --me-late-bg: #fee2e2;
+  --me-warn: #92400e;
+  --me-warn-bg: #fef3c7;
+  --me-sky: #0369a1;
+  --me-sky-bg: #e0f2fe;
+  max-width: 76rem;
+  padding-block: 2rem 4rem;
+}
+[data-theme="dark"] .progress-page {
+  --me-band: #0f2a3d;
+  --me-band-soft: #b5d3e4;
+  --me-ok: #86efac;
+  --me-ok-bg: color-mix(in srgb, #22c55e 18%, transparent);
+  --me-late: #fca5a5;
+  --me-late-bg: color-mix(in srgb, #ef4444 18%, transparent);
+  --me-warn: #fcd34d;
+  --me-warn-bg: color-mix(in srgb, #f59e0b 18%, transparent);
+  --me-sky: #7dd3fc;
+  --me-sky-bg: color-mix(in srgb, #38bdf8 16%, transparent);
+}
+
+/* ------------------------------------------------------------- the band */
+
+.me-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  grid-template-areas:
+    "intro next"
+    "stats stats";
+  gap: 1.5rem 2rem;
+  overflow: hidden;
+  margin: 0 0 1.25rem;
+  background-color: var(--me-band);
+  /* A ridge line along the bottom of the band: the site's own mountain motif,
+     flat white at low opacity. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L120 70 L210 100 L330 40 L450 95 L560 60 L690 110 L820 50 L940 95 L1060 65 L1200 105 V160 H0Z' fill='%23ffffff' fill-opacity='.07'/%3E%3Cpath d='M0 140 L160 105 L300 130 L460 95 L620 135 L780 100 L950 132 L1100 108 L1200 128 V160 H0Z' fill='%23ffffff' fill-opacity='.06'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 45%;
+  color: var(--me-band-ink);
+}
+[data-theme="dark"] .me-hero { border: 1px solid #22384b; }
+
+/* ak-frame sets margin to zero; this outranks it (CLAUDE.md, ak-frame notes). */
+.page-progress .me-hero { margin-bottom: 1rem; }
+
+.me-hero__intro { grid-area: intro; align-self: center; min-width: 0; }
+
+.me-hero__class {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0 0 .9rem;
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #ffffff 14%, transparent);
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--me-band-ink);
+}
+.me-hero__class[hidden] { display: none; }
+
+.page-progress .me-hero h1 {
+  margin: 0;
+  color: var(--me-band-ink);
+}
+.me-hero__lead {
+  margin: .6rem 0 0;
+  max-width: 34rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--me-band-soft);
+}
+
+/* The one thing to do next: the biggest target on the page. */
+.me-next {
+  grid-area: next;
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: .25rem;
+  min-height: 9rem;
+  padding: 1.25rem 4.25rem 1.25rem 1.35rem;
+  border-radius: 1.1rem;
+  background: #ffffff;
+  color: #0c4566;
+  text-decoration: none;
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 55%);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
+}
+[data-theme="dark"] .me-next { background: #e8f4fb; color: #0b2c42; }
+.me-next:hover { transform: translateY(-2px); box-shadow: 0 24px 46px -22px rgb(0 0 0 / 60%); }
+.me-next:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 3px; }
+.me-next__label {
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #0369a1;
+}
+.me-next__unit { font-size: .92rem; font-weight: 700; color: #3f6680; }
+.me-next__lesson {
+  font-family: var(--pp-display, inherit);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.me-next__go {
+  position: absolute;
+  top: 50%;
+  right: 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: #0c4566;
+  color: #ffffff;
+  transform: translateY(-50%);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.me-next:hover .me-next__go { transform: translate(3px, -50%); }
+
+/* Three numbers. */
+.me-stats {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.me-stat {
+  display: grid;
+  gap: .15rem;
+  padding: .85rem 1rem;
+  border-radius: .9rem;
+  background: color-mix(in srgb, #ffffff 11%, var(--me-band));
+  border: 1px solid color-mix(in srgb, #ffffff 16%, transparent);
+}
+.me-stat[hidden] { display: none; }
+.me-stat__n,
+.page-progress .me-stat__n #progress-count {
+  color: var(--me-band-ink);
+  font-family: var(--pp-body, inherit);
+}
+.me-stat__n {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.me-stat__of { font-size: 1.05rem; font-weight: 700; color: var(--me-band-soft); }
+.me-stat__label { font-size: .88rem; font-weight: 600; color: var(--me-band-soft); }
+.me-stat--due.is-overdue {
+  background: color-mix(in srgb, #ef4444 22%, transparent);
+  border-color: color-mix(in srgb, #fca5a5 45%, transparent);
+}
+
+/* -------------------------------------------------- notes under the band */
 
 .progress-page #progress-guest p {
+  margin: 0 0 1.25rem;
   padding: .85rem 1rem;
   border: 1px solid var(--border, #cbd5e1);
-  border-radius: .6rem;
+  border-radius: .8rem;
   background: var(--bg-elevated, #f1f5f9);
   color: var(--muted, #475569);
 }
 
-.progress-headline {
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin-bottom: .5rem;
-}
+/* ------------------------------------------------------------- jump links */
 
-.progress-page .progress-global {
-  height: .55rem;
-  border-radius: 999px;
-  overflow: hidden;
-  background: var(--bg-elevated, #e2e8f0);
-  border: 1px solid var(--border, #cbd5e1);
-}
-
-.progress-page .progress-global .bar {
-  height: 100%;
-  border-radius: inherit;
-  background: var(--accent, #38bdf8);
-  transition: width .35s ease;
-}
-
-.progress-units {
-  list-style: none;
-  margin: 1.75rem 0;
-  padding: 0;
-  display: grid;
+.me-jump {
+  display: flex;
+  flex-wrap: wrap;
   gap: .5rem;
+  margin: 0 0 1.25rem;
 }
-
-/* Two columns -- name and percentage -- with the bar and the detail line
-   spanning both underneath. Previously a flex row holding "Complete" or
-   "Not started"; a learner eight lessons into a ten-lesson unit was told
-   "Not started", which was both wrong and the most discouraging thing the
-   page could have said to the person who had done the most unfinished work. */
-.progress-unit {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: baseline;
-  column-gap: 1rem;
-  padding: .7rem .9rem;
-  border: 1px solid var(--border, #cbd5e1);
-  border-radius: .55rem;
-  background: var(--panel, #fff);
-}
-
-.progress-unit__meter {
-  grid-column: 1 / -1;
-  height: .4rem;
-  margin: .4rem 0 .3rem;
+.me-jump__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border, #d0e4ef);
   border-radius: 999px;
-  overflow: hidden;
-  background: var(--bg-elevated, #f1f5f9);
-  border: 1px solid var(--border, #cbd5e1);
-}
-
-.progress-unit__meter .bar {
-  height: 100%;
-  width: 0;
-  background: var(--primary, #0ea5e9);
-  transition: width .3s ease;
-}
-
-.progress-unit.completed .progress-unit__meter .bar {
-  background: var(--success, #16a34a);
-}
-
-.progress-unit__detail {
-  grid-column: 1 / -1;
-  font-size: .78rem;
-  color: var(--muted, #475569);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .progress-unit__meter .bar { transition: none; }
-}
-
-.progress-unit a { font-weight: 600; text-decoration: none; }
-.progress-unit a:hover { text-decoration: underline; }
-
-.progress-unit__status {
-  font-size: .95rem;
+  background: var(--panel, #ffffff);
+  color: var(--pp-ink, #0c4566);
+  font-size: .92rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-strong, #0f172a);
-  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
-
-.progress-unit.completed .progress-unit__status { color: var(--success, #16a34a); }
-
-.progress-unit.completed {
-  border-color: color-mix(in srgb, var(--accent, #38bdf8) 45%, var(--border, #cbd5e1));
+.me-jump__link[hidden] { display: none; }
+.me-jump__link:hover { border-color: var(--pp-line, #0ea5e9); background: var(--me-sky-bg); }
+.me-jump__n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.45rem;
+  height: 1.45rem;
+  padding: 0 .35rem;
+  border-radius: 999px;
+  background: var(--pp-ink, #0c4566);
+  color: var(--pp-mist, #ffffff);
+  font-size: .78rem;
+  font-weight: 800;
 }
+.me-jump__n[hidden] { display: none; }
 
-.progress-unit.completed .progress-unit__status {
-  color: var(--accent, #38bdf8);
-  font-weight: 600;
+/* -------------------------------------------------------- the two columns */
+
+.me-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
+  gap: 1.25rem;
+  align-items: start;
 }
+.me-main { display: grid; gap: 1.25rem; min-width: 0; }
+.me-side { min-width: 0; }
+.me-grid:has(> .me-side > .pn[hidden]) { grid-template-columns: minmax(0, 1fr); }
 
-@media (prefers-reduced-motion: reduce) {
-  .progress-page .progress-global .bar { transition: none; }
+.progress-page .sw,
+.progress-page .pn,
+.progress-page .me-courses {
+  margin: 0;
+  border: 1px solid var(--border, #d0e4ef);
+  background: var(--panel, #ffffff);
+  box-shadow: 0 1px 2px rgb(12 69 102 / 4%);
+  scroll-margin-top: calc(var(--header-height, 72px) + 1rem);
 }
+.progress-page .pn { position: sticky; top: calc(var(--header-height, 72px) + 1rem); }
 
-/* ------------------------------------------------- work set by your class */
-
-/* Above the unit list on purpose: what is owed to someone else outranks how
-   far along you are, and a student opening this page during a lesson is
-   usually here for the first question, not the second. */
-.sw {
-  margin: 0 0 2rem;
-  padding: 1.1rem 1.2rem;
-  border: 1px solid var(--border, #cbd5e1);
-  border-radius: .9rem;
-  background: var(--panel, #fff);
-  box-shadow: var(--shadow, 0 4px 20px rgba(12, 69, 102, .07));
+.me-section-head { margin: 0 0 1rem; }
+.page-progress .me-section-head h2 {
+  margin: 0;
+  font-family: var(--pp-display, inherit);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--pp-ink, #0c4566);
 }
+.me-section-sub { margin: .2rem 0 0; font-size: .92rem; color: var(--muted, #4a7390); }
 
-.sw h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+/* --------------------------------------------------------- class work */
 
 /* Nothing due is good news, and reads as good news rather than as a panel
    that failed to load. */
 .sw-clear {
-  margin: 0;
+  margin: 0 0 .75rem;
   padding: .85rem 1rem;
-  border-left: 3px solid var(--primary, #0ea5e9);
-  border-radius: .1rem .6rem .6rem .1rem;
-  background: color-mix(in srgb, var(--primary, #0ea5e9) 7%, var(--panel, #fff));
-  color: var(--text, #334155);
-  font-size: .92rem;
+  border-radius: .8rem;
+  background: var(--me-ok-bg);
+  color: var(--me-ok);
+  font-weight: 600;
+  font-size: .95rem;
 }
 
-.sw-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+.sw-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .75rem; }
 
+/* One assignment: a calendar block, the body, and the one button. */
 .sw-item {
-  padding: .85rem .95rem;
-  border: 1px solid var(--border, #cbd5e1);
-  border-left: 3px solid var(--border, #cbd5e1);
-  border-radius: .6rem;
-  background: color-mix(in srgb, var(--bg-elevated, #f1f5f9) 45%, var(--panel, #fff));
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+  border: 1px solid var(--border, #d0e4ef);
+  background: var(--panel, #ffffff);
+  transition: border-color 160ms ease, box-shadow 200ms ease;
 }
+.sw-item:hover { border-color: color-mix(in srgb, var(--pp-line, #0ea5e9) 45%, var(--border, #d0e4ef)); }
 
-/* The edge says how urgent without being the only thing that says it: the
-   state below is always spelled out in a word. */
-.sw-item--overdue { border-left-color: #dc2626; }
-.sw-item--not-due { border-left-color: var(--primary-ink, #0ea5e9); }
-.sw-item--done-on-time { border-left-color: #16a34a; }
-.sw-item--done-late { border-left-color: #d97706; }
-.sw-item--expired { border-left-color: var(--muted, #475569); }
+.sw-date {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  height: 3.75rem;
+  border-radius: .8rem;
+  background: var(--me-sky-bg);
+  color: var(--me-sky);
+  line-height: 1;
+}
+.sw-date__mon { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.sw-date__day { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sw-item--overdue .sw-date { background: var(--me-late-bg); color: var(--me-late); }
+.sw-item--done-on-time .sw-date,
+.sw-item--done-late .sw-date,
+.sw-item--expired .sw-date { background: var(--bg-elevated, #f1f5f9); color: var(--muted, #4a7390); }
 
+.sw-item__body { min-width: 0; }
 .sw-item__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .35rem .9rem;
+  align-items: center;
+  gap: .35rem .65rem;
 }
-
-.sw-item__title { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text-strong, #0f172a); }
-
+.page-progress .sw-item__title,
+.page-progress .pn-item__title {
+  font-family: var(--pp-body, inherit);
+  letter-spacing: -.005em;
+}
+.sw-item__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: var(--text-strong, #0f172a);
+}
 .sw-item__state {
   display: inline-flex;
-  align-items: baseline;
-  gap: .3rem;
+  align-items: center;
   margin: 0;
-  padding: .15rem .55rem;
+  padding: .15rem .6rem;
   border-radius: 999px;
-  font-size: .78rem;
+  font-size: .8rem;
   font-weight: 700;
-  background: var(--bg-elevated, #f1f5f9);
-  color: var(--text, #334155);
+  white-space: nowrap;
+  background: var(--me-sky-bg);
+  color: var(--me-sky);
 }
-
-/* Mark as well as colour, the same rule the mastery grid follows. */
 .sw-item__mark { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.sw-item--overdue .sw-item__state { background: var(--me-late-bg); color: var(--me-late); }
+.sw-item--done-on-time .sw-item__state { background: var(--me-ok-bg); color: var(--me-ok); }
+.sw-item--done-late .sw-item__state { background: var(--me-warn-bg); color: var(--me-warn); }
+.sw-item--expired .sw-item__state { background: var(--bg-elevated, #f1f5f9); color: var(--muted, #475569); }
 
-.sw-item--overdue .sw-item__state { color: #7f1d1d; background: #fee2e2; }
-.sw-item--done-on-time .sw-item__state { color: #14532d; background: #dcfce7; }
-.sw-item--done-late .sw-item__state { color: #92400e; background: #fef3c7; }
+.sw-item__due { margin: .3rem 0 .65rem; font-size: .9rem; color: var(--muted, #4a7390); }
+.sw-item--overdue .sw-item__due { color: var(--me-late); font-weight: 600; }
 
-[data-theme="dark"] .sw-item--overdue .sw-item__state { color: #fecaca; background: #451a1a; }
-[data-theme="dark"] .sw-item--done-on-time .sw-item__state { color: #bbf7d0; background: #14361f; }
-[data-theme="dark"] .sw-item--done-late .sw-item__state { color: #fde68a; background: #4a3410; }
-
-.sw-item__due {
-  margin: .3rem 0 .5rem;
-  font-size: .85rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted, #475569);
+/* The parts, as chips that go where each one is done. */
+.sw-parts { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.sw-part__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.25rem;
+  padding: 0 .8rem 0 .4rem;
+  border: 1px solid var(--border, #d0e4ef);
+  border-radius: 999px;
+  background: var(--panel, #ffffff);
+  color: var(--pp-ink, #0c4566);
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
-
-/* What was actually asked for, by name, each one a way in. A student who has
-   to work out which lesson "unit 3" meant has been given a puzzle. */
-.sw-parts { margin: 0; padding: 0; list-style: none; display: grid; gap: .2rem; }
-
-.sw-part { display: flex; align-items: baseline; gap: .45rem; font-size: .88rem; }
+.sw-part__link:hover { border-color: var(--pp-line, #0ea5e9); background: var(--me-sky-bg); }
 .sw-part__mark {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color: var(--muted, #475569);
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--pp-ink, #0c4566) 28%, transparent);
 }
-.sw-part.is-done .sw-part__mark { color: #16a34a; }
-.sw-part.is-done .sw-part__link { color: var(--muted, #475569); }
-.sw-part__link { color: var(--primary-ink, #0284c7); }
+.sw-part__mark svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sw-part.is-done .sw-part__link { color: var(--muted, #4a7390); }
+.sw-part.is-done .sw-part__mark { border-color: var(--me-ok); background: var(--me-ok); color: var(--panel, #ffffff); }
 
-.sw-item__note, .sw-how {
-  margin: .5rem 0 0;
-  font-size: .82rem;
-  line-height: 1.5;
-  color: var(--muted, #475569);
+.sw-item__go { align-self: center; white-space: nowrap; }
+
+.sw-item__note { margin: .6rem 0 0; font-size: .85rem; line-height: 1.5; color: var(--muted, #475569); }
+
+/* Finished work and the "how is this decided" note: folded away. */
+.sw-done,
+.sw-how {
+  margin: .9rem 0 0;
+  border-top: 1px solid var(--border, #d0e4ef);
+  padding-top: .75rem;
 }
-
-.sw-how { margin-top: .85rem; }
-
-@media (max-width: 30rem) {
-  .sw-item__head { flex-direction: column; align-items: flex-start; }
+.sw-done[hidden], .sw-how[hidden] { display: none; }
+.sw-done > summary,
+.sw-how > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2rem;
+  cursor: pointer;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--pp-ink, #0c4566);
 }
+.sw-how > summary { font-weight: 600; color: var(--muted, #4a7390); font-size: .88rem; }
+.sw-done__n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: var(--me-ok-bg);
+  color: var(--me-ok);
+  font-size: .78rem;
+  font-weight: 800;
+}
+.sw-list--done { margin-top: .75rem; }
+.sw-list--done .sw-item { background: var(--bg-elevated, #f7fafc); }
+.sw-how p { margin: .5rem 0 0; font-size: .88rem; line-height: 1.55; color: var(--muted, #475569); }
 
 /* A read failure, said out loud. The panel used to vanish, which told a
    student "your teacher has set you nothing" when the truth was "we could not
    reach the database". */
 .sw-error {
-  margin: 0.75rem 0;
-  padding: 0.85rem 1rem;
+  margin: .75rem 0;
+  padding: .85rem 1rem;
   border: 1px solid var(--border);
   border-left: 4px solid #b91c1c;
-  border-radius: 0.4rem;
-  background: var(--bg-elevated, #fff5f5);
+  border-radius: .6rem;
+  background: var(--me-late-bg);
   color: var(--text);
   line-height: 1.6;
 }
@@ -243,107 +435,242 @@
    class simply ended -- but distinct enough that a student does not read the
    list below it as work they still owe. */
 .sw-closed {
-  margin: 0 0 0.75rem;
-  padding: 0.7rem 0.95rem;
+  margin: 0 0 .75rem;
+  padding: .7rem .95rem;
   border-left: 3px solid var(--border);
+  border-radius: .4rem;
   background: var(--bg-elevated, #f8fafc);
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: .95rem;
   line-height: 1.6;
 }
 
-/* ------------------------------------------------------------ practice next */
+/* ---------------------------------------------------------------- courses */
 
-/* The same card as "Work set by your class", so the two read as one family:
-   what is owed first, then what would help. Numbered because it is a ranked
-   order, and never a percentage, because a number beside your work reads as a
-   mark and this is a suggestion. */
-.pn {
-  margin: 0 0 2rem;
-  padding: 1.1rem 1.2rem;
-  border: 1px solid var(--border, #cbd5e1);
-  border-radius: .9rem;
-  background: var(--panel, #fff);
-  box-shadow: var(--shadow, 0 4px 20px rgba(12, 69, 102, .07));
-}
-
-.pn h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
-
-.pn-lead {
-  margin: 0 0 .9rem;
-  font-size: .9rem;
-  line-height: 1.5;
-  color: var(--muted, #475569);
-}
-
-.pn-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
-
-.pn-item {
-  padding: .8rem .95rem;
-  border: 1px solid var(--border, #cbd5e1);
-  border-left: 3px solid var(--primary-ink, #0284c7);
-  border-radius: .6rem;
-  background: color-mix(in srgb, var(--bg-elevated, #f1f5f9) 45%, var(--panel, #fff));
-}
-
-.pn-item--review { border-left-color: #7c3aed; }
-.pn-item--start, .pn-item--relaxed { border-left-color: var(--muted, #475569); }
-
-.pn-item__head {
+.me-course + .me-course { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border, #d0e4ef); }
+.me-course__head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: .35rem .7rem;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin: 0 0 .6rem;
+}
+.page-progress .me-course__title {
+  margin: 0;
+  font-family: var(--pp-body, inherit);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--pp-ink, #0c4566);
+}
+.progress-headline { margin: 0; font-size: .95rem; font-weight: 600; color: var(--muted, #4a7390); }
+
+.progress-page .progress-global {
+  height: .6rem;
+  margin: 0 0 1.1rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-elevated, #e2e8f0);
+}
+.progress-page .progress-global .bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pp-line, #0ea5e9);
+  transition: width .5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.pn-item__n {
-  flex: none;
-  min-width: 1.6rem;
-  height: 1.6rem;
-  display: inline-grid;
+/* The units as stops on a trail: a tick once finished, the current one
+   marked "You're here", the rest numbered. */
+.progress-units {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.progress-unit {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: .7rem;
+  border: 1px solid var(--border, #d0e4ef);
+  background: var(--panel, #ffffff);
+  transition: border-color 160ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.progress-unit:hover { border-color: var(--pp-line, #0ea5e9); transform: translateY(-1px); }
+
+.progress-unit__badge {
+  display: grid;
   place-items: center;
-  border-radius: 999px;
-  font-size: .8rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--pp-ink, #0c4566) 22%, transparent);
+  color: var(--muted, #4a7390);
+  font-size: .95rem;
+  font-weight: 800;
+}
+.progress-unit__badge svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.progress-unit__link {
+  display: grid;
+  min-width: 0;
+  color: var(--muted, #4a7390);
+  font-size: .82rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  background: var(--bg-elevated, #f1f5f9);
+  text-decoration: none;
+}
+.progress-unit__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.progress-unit__link:focus-visible { outline: none; }
+.progress-unit:has(.progress-unit__link:focus-visible) { outline: 3px solid var(--pp-line, #0ea5e9); outline-offset: 2px; }
+.progress-unit__name {
+  overflow: hidden;
   color: var(--text-strong, #0f172a);
+  font-size: .98rem;
+  font-weight: 750;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.pn-item__title { margin: 0; flex: 1 1 14rem; font-size: 1rem; font-weight: 700; }
-.pn-item__link { color: var(--text-strong, #0f172a); text-decoration: underline; text-underline-offset: .15em; }
-.pn-item__link:hover { color: var(--primary-ink, #0284c7); }
+.progress-unit__status {
+  font-size: .92rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted, #4a7390);
+  white-space: nowrap;
+}
 
-.pn-item__kind {
-  padding: .12rem .5rem;
+.progress-unit__meter {
+  grid-column: 1 / -1;
+  height: .4rem;
+  margin: .75rem 0 .4rem;
   border-radius: 999px;
-  font-size: .75rem;
-  font-weight: 700;
-  background: var(--bg-elevated, #f1f5f9);
-  color: var(--text, #334155);
+  overflow: hidden;
+  background: var(--bg-elevated, #eef4f8);
 }
-
-.pn-item__skill {
-  margin: .35rem 0 .15rem 2.3rem;
+.progress-unit__meter .bar {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--pp-line, #0ea5e9);
+  transition: width .5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.progress-unit__detail {
+  grid-column: 1 / -1;
   font-size: .8rem;
-  font-weight: 700;
-  letter-spacing: .01em;
-  color: var(--primary-ink, #0369a1);
+  line-height: 1.4;
+  color: var(--muted, #4a7390);
 }
 
-.pn-item__why { margin: 0 0 0 2.3rem; font-size: .9rem; line-height: 1.5; color: var(--text, #334155); }
+/* Finished */
+.progress-unit.completed {
+  border-color: color-mix(in srgb, #16a34a 40%, var(--border, #d0e4ef));
+  background: color-mix(in srgb, #16a34a 5%, var(--panel, #ffffff));
+}
+.progress-unit.completed .progress-unit__badge { border-color: #16a34a; background: #16a34a; color: #ffffff; }
+.progress-unit.completed .progress-unit__status { color: var(--me-ok); }
+.progress-unit.completed .progress-unit__meter .bar { background: #16a34a; }
 
-.pn-how { margin: .8rem 0 0; font-size: .85rem; color: var(--muted, #475569); }
-.pn-how summary { cursor: pointer; font-weight: 600; }
+/* Started */
+.progress-unit.is-started .progress-unit__badge { border-color: var(--pp-line, #0ea5e9); color: var(--me-sky); }
+
+/* You are here */
+.progress-unit.is-current {
+  border: 2px solid var(--pp-line, #0ea5e9);
+  box-shadow: 0 10px 24px -18px rgb(14 165 233 / 70%);
+}
+.progress-unit.is-current .progress-unit__badge { border-color: var(--pp-ink, #0c4566); background: var(--pp-ink, #0c4566); color: var(--pp-mist, #ffffff); }
+.progress-unit__here {
+  position: absolute;
+  top: -.7rem;
+  left: 1rem;
+  padding: .1rem .55rem;
+  border-radius: 999px;
+  background: var(--pp-line, #0ea5e9);
+  color: #04263a;
+  font-size: .75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.progress-page .lesson-finish { margin-top: 1.5rem; }
+
+/* ----------------------------------------------------------- practice next */
+
+/* Numbered because it is a ranked order, and never a percentage, because a
+   number beside your work reads as a mark and this is a suggestion. */
+.pn-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+.pn-item {
+  border: 1px solid var(--border, #d0e4ef);
+  background: var(--bg-elevated, #f7fafc);
+  transition: border-color 160ms ease;
+}
+.pn-item:hover { border-color: var(--pp-line, #0ea5e9); }
+.pn-item__head { display: flex; align-items: flex-start; gap: .6rem; }
+.pn-item__n {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--pp-ink, #0c4566);
+  color: var(--pp-mist, #ffffff);
+  font-size: .82rem;
+  font-weight: 800;
+}
+.pn-item__title { flex: 1 1 0; min-width: 0; margin: 0; font-size: .95rem; font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
+.pn-item__link { color: var(--text-strong, #0f172a); text-decoration: none; }
+.pn-item__link:hover { color: var(--me-sky); text-decoration: underline; text-underline-offset: .15em; }
+.pn-item__kind { display: none; }
+.pn-item__skill {
+  margin: .35rem 0 0 2.35rem;
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--me-sky);
+}
+.pn-item__skill::after { content: " · " attr(data-kind); font-weight: 600; color: var(--muted, #4a7390); }
+.pn-item__why { margin: .3rem 0 0 2.35rem; font-size: .84rem; line-height: 1.5; color: var(--muted, #4a7390); }
+
+.pn-how { margin: .85rem 0 0; font-size: .85rem; color: var(--muted, #475569); }
+.pn-how summary { cursor: pointer; font-weight: 600; min-height: 2rem; display: inline-flex; align-items: center; }
 .pn-how p { margin: .45rem 0 0; line-height: 1.55; }
 
-/* On a phone the number keeps the title's line: the title may shrink and wrap
-   (a long word like "Environment" otherwise refuses to), and the kind label
-   drops beneath, aligned with the text rather than the number. */
-@media (max-width: 480px) {
-  .pn-item__head { flex-wrap: nowrap; align-items: flex-start; }
-  .pn-item__title { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
-  .pn-item__kind { display: none; }
-  .pn-item__skill::after { content: " · " attr(data-kind); font-weight: 600; color: var(--muted, #475569); }
-  .pn-item__skill, .pn-item__why { margin-left: 2.3rem; }
+/* ------------------------------------------------------------- narrower */
+
+@media (max-width: 980px) {
+  .me-grid { grid-template-columns: minmax(0, 1fr); }
+  .progress-page .pn { position: static; }
+}
+
+@media (max-width: 768px) {
+  .me-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "next" "stats";
+    gap: 1.1rem;
+  }
+  .me-next { min-height: 0; }
+  .me-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .me-stat { padding: .7rem .75rem; }
+  .me-stat__n { font-size: 1.5rem; }
+  .me-stat__label { font-size: .8rem; line-height: 1.3; }
+}
+
+@media (max-width: 640px) {
+  /* On a phone the unit list is ten rows: keep each to a line and its bar,
+     with the detail only on the unit you are in. */
+  .progress-unit:not(.is-current) .progress-unit__detail { display: none; }
+  .progress-unit:not(.is-current) .progress-unit__meter { margin-bottom: 0; }
+  .progress-units { gap: .5rem; }
+  .sw-item { grid-template-columns: 3.25rem minmax(0, 1fr); }
+  .sw-date { height: 3.25rem; }
+  .sw-item__go { grid-column: 1 / -1; justify-self: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-page .progress-global .bar,
+  .progress-unit__meter .bar { transition: none; }
 }

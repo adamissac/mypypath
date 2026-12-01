@@ -93,11 +93,52 @@ function dueWords(dueAt, state, now) {
   return 'Was due ' + Math.abs(days) + ' days ago, ' + date;
 }
 
-/* One row. The parts are listed by name because "Unit 3" and "Loops and
-   conditionals" are what a student was told to do, and a path is not. */
-function row(assignment, status, now) {
-  const item = el('li', 'sw-item ak-frame ak-frame-tile/tile sw-item--' + status.state);
+const OPEN = (state) => state === 'overdue' || state === 'not-due';
 
+/* Where a part of an assignment lives. A quiz part is the one that needs the
+   assignment's own id in the URL, because unlike a unit or a lesson it has no
+   page of its own to link to -- and an assignment a student cannot reach is
+   the failure dcc32f6 already fixed once. */
+function partHref(part) {
+  return part.kind === 'quiz'
+    ? '/quiz.html?a=' + encodeURIComponent(part.assignmentId)
+    : part.kind === 'unit' ? '/units/unit-' + part.unit + '.html' : part.path;
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function tick() {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', 'M5 12.5l4.2 4.2L19 7');
+  svg.appendChild(path);
+  return svg;
+}
+
+/* One assignment as a card: a calendar block with the due date on the left,
+   then the title and its state, when it is due, and its parts as chips that
+   link to where each one is done. Open work ends in one button that goes to
+   the first part not yet done. The parts are listed by name because "Unit 3"
+   and "Loops and conditionals" are what a student was told to do, and a path
+   is not. */
+function row(assignment, status, now, closed) {
+  const item = el('li', 'sw-item ak-frame ak-frame-tile/tile sw-item--' + status.state);
+  const dueAt = CORE.toMillis(assignment.dueAt);
+
+  const date = el('div', 'sw-date');
+  date.setAttribute('aria-hidden', 'true');
+  if (dueAt) {
+    const d = new Date(dueAt);
+    date.appendChild(el('span', 'sw-date__mon', d.toLocaleDateString(undefined, { month: 'short' })));
+    date.appendChild(el('span', 'sw-date__day', String(d.getDate())));
+  } else {
+    date.appendChild(el('span', 'sw-date__day', '—'));
+  }
+  item.appendChild(date);
+
+  const body = el('div', 'sw-item__body');
   const head = el('div', 'sw-item__head');
   head.appendChild(el('h3', 'sw-item__title', assignment.title));
 
@@ -110,46 +151,60 @@ function row(assignment, status, now) {
     + (status.state === 'done-late' && status.daysLate
       ? ' by ' + status.daysLate + (status.daysLate === 1 ? ' day' : ' days') : '')));
   head.appendChild(state);
-  item.appendChild(head);
+  body.appendChild(head);
 
-  item.appendChild(el('p', 'sw-item__due', dueWords(CORE.toMillis(assignment.dueAt),
-    status.state, now)));
+  body.appendChild(el('p', 'sw-item__due', dueWords(dueAt, status.state, now)));
 
   const parts = el('ul', 'sw-parts');
   for (const part of status.parts || []) {
     const li = el('li', 'sw-part' + (part.done ? ' is-done' : ''));
-    li.appendChild(el('span', 'sw-part__mark', part.done ? '+' : '·'));
-    const link = el('a', 'sw-part__link route',
-      part.title + (part.done ? '' : ''));
-    /* Where each part actually is. A quiz part is the one that needs the
-       assignment's own id in the URL, because unlike a unit or a lesson it has
-       no page of its own to link to -- and an assignment a student cannot
-       reach is the failure dcc32f6 already fixed once. */
-    link.href = part.kind === 'quiz'
-      ? '/quiz.html?a=' + encodeURIComponent(part.assignmentId)
-      : part.kind === 'unit' ? '/units/unit-' + part.unit + '.html' : part.path;
+    const link = el('a', 'sw-part__link route');
+    link.href = partHref(part);
+    const mark = el('span', 'sw-part__mark');
+    if (part.done) mark.appendChild(tick());
+    link.appendChild(mark);
+    link.appendChild(el('span', null, part.title));
+    link.appendChild(el('span', 'visually-hidden', part.done ? ' — done' : ' — not done yet'));
     li.appendChild(link);
-    li.appendChild(el('span', 'visually-hidden', part.done ? ' — done' : ' — not done yet'));
     parts.appendChild(li);
   }
-  item.appendChild(parts);
+  body.appendChild(parts);
 
   // Said here as well as on the quiz page, so a student is not sent to a page
   // only to be told it is shut.
   if (assignment.quiz && assignment.closed === true) {
-    item.appendChild(el('p', 'sw-item__note',
+    body.appendChild(el('p', 'sw-item__note',
       'Your teacher has closed this quiz for now. Anything you already handed '
       + 'in still counts.'));
   }
 
   if (status.state === 'expired') {
-    item.appendChild(el('p', 'sw-item__note',
+    body.appendChild(el('p', 'sw-item__note',
       'This was due long enough ago that the activity records it would be '
       + 'checked against have been deleted. That is not the same as nobody '
       + 'having done it, so nothing is shown either way.'));
   }
+  item.appendChild(body);
+
+  // One clear next step for work still owed: the first part not yet done.
+  // Not for a closed class either: the term is over and nothing can be handed in.
+  const next = OPEN(status.state) && !closed && !(assignment.quiz && assignment.closed === true)
+    ? (status.parts || []).find((part) => !part.done) : null;
+  if (next) {
+    const started = (status.parts || []).some((part) => part.done);
+    const go = el('a', 'btn btn-primary sw-item__go route', started ? 'Continue' : 'Start');
+    go.href = partHref(next);
+    go.setAttribute('aria-label', (started ? 'Continue ' : 'Start ') + assignment.title);
+    item.appendChild(go);
+  }
 
   return item;
+}
+
+/* Tells the top of the page what this panel found, so the class name and the
+   count of work due sit in the summary a student reads first. */
+function announce(detail) {
+  document.dispatchEvent(new CustomEvent('pypath:class-work', { detail }));
 }
 
 /* Where a completion time comes from, said once. The teacher's side already
@@ -192,8 +247,18 @@ async function paint(uid, classId) {
       return CORE.toMillis(x.a.dueAt) - CORE.toMillis(y.a.dueAt);
     });
 
+  // Owed work in the main list; finished (and too-old-to-check) work folded
+  // into "Finished work" underneath, so the list a student reads is a to-do.
+  const doneList = $('[data-sw-done-list]');
+  const closed = !!(klass && klass.archived);
+  const open = rows.filter((r) => OPEN(r.status.state));
+  const finished = rows.filter((r) => !OPEN(r.status.state));
   list.innerHTML = '';
-  for (const { a, status } of rows) list.appendChild(row(a, status, now));
+  if (doneList) doneList.innerHTML = '';
+  for (const { a, status } of open) list.appendChild(row(a, status, now, closed));
+  for (const { a, status } of finished) {
+    (doneList || list).appendChild(row(a, status, now, closed));
+  }
 
   const outstanding = rows.filter(
     (r) => r.status.state === 'overdue' || r.status.state === 'not-due').length;
@@ -209,19 +274,35 @@ async function paint(uid, classId) {
      view would lose a student their own history -- but "nothing outstanding"
      would be the wrong reassurance and an overdue count would be a deadline
      that no longer exists. So it says which it is. */
-  const closed = !!(klass && klass.archived);
   show($('[data-sw-closed]'), closed && rows.length > 0);
 
   show(none, rows.length === 0);
   show(empty, !closed && rows.length > 0 && outstanding === 0);
-  show(list, rows.length > 0);
+  show(list, open.length > 0 || !doneList);
+  const done = $('[data-sw-done]');
+  if (done && doneList) {
+    const n = $('[data-sw-done-n]');
+    if (n) n.textContent = String(finished.length);
+    show(done, finished.length > 0);
+    // For a closed class the list is the record, so it starts open.
+    done.open = closed;
+  }
   show(section, true);
 
   const note = $('[data-sw-how]');
   if (note) {
-    note.textContent = HOW_LATE_IS_DECIDED;
+    const text = note.querySelector('[data-sw-how-text]') || note;
+    text.textContent = HOW_LATE_IS_DECIDED;
     show(note, rows.length > 0);
   }
+
+  announce({
+    inClass: true,
+    className: klass && klass.name ? klass.name : '',
+    outstanding: closed ? 0 : outstanding,
+    overdue: closed ? 0 : rows.filter((r) => r.status.state === 'overdue').length,
+    closed,
+  });
 }
 
 async function boot(user) {
@@ -229,6 +310,7 @@ async function boot(user) {
   if (!section || !CORE) return;
   if (!user) {
     show(section, false);
+    announce({ inClass: false });
     return;
   }
   let classId = currentClassId();
@@ -237,6 +319,7 @@ async function boot(user) {
     // Not in a class is not a failure and gets no empty state. A learner
     // working alone has nothing owed to anyone.
     show(section, false);
+    announce({ inClass: false });
     return;
   }
   /* THE POINTER CAN OUTLIVE THE ENROLMENT.
@@ -258,6 +341,7 @@ async function boot(user) {
   const stillIn = await isEnrolled(classId, user.uid).catch(() => true);
   if (!stillIn) {
     show(section, false);
+    announce({ inClass: false });
     return;
   }
 
@@ -283,6 +367,8 @@ async function boot(user) {
     show($('[data-sw-none]'), false);
     show($('[data-sw-how]'), false);
     show($('[data-sw-error]'), true);
+    show($('[data-sw-done]'), false);
+    announce({ inClass: true, error: true });
   }
 }
 

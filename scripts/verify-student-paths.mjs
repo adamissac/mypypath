@@ -97,6 +97,24 @@ const STATE = `(() => {
   };
 })()`;
 
+/* Where gstatic.com cannot be reached (a sandboxed machine), serve the SDK
+   from node_modules/firebase instead: FIREBASE_FROM_NODE_MODULES=1. Every
+   version the page asks for re-exports the one installed, so there is a
+   single module instance. */
+async function firebaseFromNodeModules(ctx) {
+  const { readFileSync } = await import('node:fs');
+  const { version } = JSON.parse(readFileSync('node_modules/firebase/package.json', 'utf8'));
+  await ctx.route(/https:\/\/www\.gstatic\.com\/firebasejs\/([0-9.]+)\/([a-z-]+\.js)/, (route) => {
+    const [, ver, file] = route.request().url().match(/firebasejs\/([0-9.]+)\/([a-z-]+\.js)$/);
+    if (ver !== version) {
+      return route.fulfill({ contentType: 'application/javascript',
+        body: `export * from "https://www.gstatic.com/firebasejs/${version}/${file}";` });
+    }
+    return route.fulfill({ contentType: 'application/javascript',
+      body: readFileSync(`node_modules/firebase/${file}`) });
+  });
+}
+
 async function run() {
   const server = await serve();
   const browser = await chromium.launch();
@@ -125,6 +143,10 @@ async function run() {
 
   async function look(email, label) {
     const ctx = await browser.newContext();
+    // The language chooser opens over every page for a first visit and takes
+    // the clicks this script makes; a returning visitor has already chosen.
+    await ctx.addInitScript(() => { try { localStorage.setItem('pypath.locale', 'en'); } catch (e) { /* none */ } });
+    if (process.env.FIREBASE_FROM_NODE_MODULES) await firebaseFromNodeModules(ctx);
     const p = await ctx.newPage();
     await signIn(p, email);
     const prog = await ctx.newPage();

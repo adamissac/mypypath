@@ -180,85 +180,10 @@
 
 /* ---------------------------------------------------------- My progress */
 
-/* Wider, and in two columns where there is room: the work your teacher set
-   beside what to practise next, then the course itself, its units as a grid
-   of cards rather than a long single column. */
-.page-progress .progress-page {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  align-items: start;
-  max-width: 72rem;
-}
-.page-progress .progress-page > * { grid-column: 1 / -1; min-width: 0; }
-.page-progress .progress-page > .sw:not([hidden]) { grid-column: 1; }
-.page-progress .progress-page > .pn:not([hidden]) { grid-column: 2; }
-/* Either panel alone takes the full width rather than half a row. */
-.page-progress .progress-page:has(> .sw[hidden]) > .pn,
-.page-progress .progress-page:has(> .pn[hidden]) > .sw { grid-column: 1 / -1; }
-.page-progress .progress-page > h1 { margin-bottom: 0; }
+/* The page's own layout and components are in assets/css/progress.css, which
+   only that page loads. Only the shared rules above (main padding, the h1,
+   pill buttons) apply to it from here. */
 
-.page-progress .sw,
-.page-progress .pn,
-.page-progress #progress-body {
-  /* Padding and radius: ak-frame-card/card in the markup. */
-  margin: 0;
-  border: 1px solid var(--border, #d0e4ef);
-  background: var(--panel, #ffffff);
-  box-shadow: none;
-}
-.page-progress .sw h2,
-.page-progress .pn h2,
-.page-progress #progress-body > h2 {
-  margin: 0 0 .5rem;
-  font-family: var(--pp-display, inherit);
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--pp-ink, var(--app-ink));
-}
-
-/* The course card: the count as the headline figure. */
-.page-progress .progress-headline {
-  margin: 0 0 .75rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--muted, #4a7390);
-}
-/* The body face: the display face's zero reads as a flat oval at this size. */
-.page-progress #progress-count {
-  font-family: var(--pp-body, inherit);
-  font-size: 2.4rem;
-  font-weight: 800;
-  line-height: 1;
-  color: var(--pp-ink, var(--app-ink));
-}
-.page-progress .progress-global { height: .7rem; border-radius: 999px; }
-
-.page-progress .progress-units {
-  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
-  gap: .9rem;
-}
-.page-progress .progress-unit {
-  /* Padding and radius: ak-frame-tile/tile, set by progress-page.js. */
-  background: var(--panel, #ffffff);
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-.page-progress .progress-unit:hover { border-color: var(--app-sky); }
-.page-progress .progress-unit__meter { height: .5rem; }
-.page-progress .progress-unit.completed {
-  border-color: color-mix(in srgb, #16a34a 45%, var(--border, #d0e4ef));
-  background: color-mix(in srgb, #16a34a 6%, var(--panel, #ffffff));
-}
-
-@media (max-width: 900px) {
-  .page-progress .progress-page { grid-template-columns: minmax(0, 1fr); }
-  .page-progress .progress-page > .sw:not([hidden]),
-  .page-progress .progress-page > .pn:not([hidden]) { grid-column: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .page-progress .progress-unit { transition: none; }
-}
 
 /* -------------------------------------------------------------- Account */
 
