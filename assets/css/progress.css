@@ -57,7 +57,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L120 70 L210 100 L330 40 L450 95 L560 60 L690 110 L820 50 L940 95 L1060 65 L1200 105 V160 H0Z' fill='%23ffffff' fill-opacity='.07'/%3E%3Cpath d='M0 140 L160 105 L300 130 L460 95 L620 135 L780 100 L950 132 L1100 108 L1200 128 V160 H0Z' fill='%23ffffff' fill-opacity='.06'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: bottom center;
-  background-size: 100% 45%;
+  background-size: 100% 4.5rem;
   color: var(--me-band-ink);
 }
 [data-theme="dark"] .me-hero { border: 1px solid #22384b; }
@@ -234,7 +234,7 @@
 
 .me-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem);
   gap: 1.25rem;
   align-items: start;
 }
@@ -253,7 +253,26 @@
 }
 .progress-page .pn { position: sticky; top: calc(var(--header-height, 72px) + 1rem); }
 
-.me-section-head { margin: 0 0 1rem; }
+/* Heading, a short line under it, and an icon beside both, so the three
+   sections are told apart at a glance. */
+.me-section-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: .75rem;
+  align-items: center;
+  margin: 0 0 1rem;
+}
+.me-section-head > :not(.me-section-icon) { grid-column: 2; }
+.me-section-icon {
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: .8rem;
+  background: var(--me-sky-bg);
+  color: var(--me-sky);
+}
 .page-progress .me-section-head h2 {
   margin: 0;
   font-family: var(--pp-display, inherit);
@@ -335,11 +354,11 @@
   border-radius: 999px;
   font-size: .8rem;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.35;
   background: var(--me-sky-bg);
   color: var(--me-sky);
 }
-.sw-item__mark { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.sw-item__mark { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin-right: .3rem; }
 .sw-item--overdue .sw-item__state { background: var(--me-late-bg); color: var(--me-late); }
 .sw-item--done-on-time .sw-item__state { background: var(--me-ok-bg); color: var(--me-ok); }
 .sw-item--done-late .sw-item__state { background: var(--me-warn-bg); color: var(--me-warn); }
@@ -414,7 +433,8 @@
   font-weight: 800;
 }
 .sw-list--done { margin-top: .75rem; }
-.sw-list--done .sw-item { background: var(--bg-elevated, #f7fafc); }
+/* Finished cards stay white so their grey date blocks still read as blocks. */
+.sw-list--done .sw-item { background: var(--panel, #ffffff); }
 .sw-how p { margin: .5rem 0 0; font-size: .88rem; line-height: 1.55; color: var(--muted, #475569); }
 
 /* A read failure, said out loud. The panel used to vanish, which told a
@@ -484,7 +504,7 @@
    marked "You're here", the rest numbered. */
 .progress-units {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(13.5rem, 100%), 1fr));
   gap: .75rem;
   margin: 0;
   padding: 0;
@@ -527,12 +547,11 @@
 .progress-unit__link:focus-visible { outline: none; }
 .progress-unit:has(.progress-unit__link:focus-visible) { outline: 3px solid var(--pp-line, #0ea5e9); outline-offset: 2px; }
 .progress-unit__name {
-  overflow: hidden;
   color: var(--text-strong, #0f172a);
   font-size: .98rem;
   font-weight: 750;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .progress-unit__status {
@@ -584,9 +603,10 @@
 }
 .progress-unit.is-current .progress-unit__badge { border-color: var(--pp-ink, #0c4566); background: var(--pp-ink, #0c4566); color: var(--pp-mist, #ffffff); }
 .progress-unit__here {
-  position: absolute;
-  top: -.7rem;
-  left: 1rem;
+  grid-column: 1 / -1;
+  order: -1;
+  justify-self: start;
+  margin: 0 0 .6rem;
   padding: .1rem .55rem;
   border-radius: 999px;
   background: var(--pp-line, #0ea5e9);
@@ -657,6 +677,23 @@
   .me-stat { padding: .7rem .75rem; }
   .me-stat__n { font-size: 1.5rem; }
   .me-stat__label { font-size: .8rem; line-height: 1.3; }
+}
+
+/* A phone: the three numbers as a short list, each beside its label, rather
+   than three boxes too narrow for "Foundations". */
+@media (max-width: 640px) {
+  .me-stats { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  .me-stat {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: .75rem;
+    padding: .55rem .85rem;
+  }
+  .me-stat__n { font-size: 1.4rem; }
+  .me-stat__label { font-size: .9rem; }
+  .me-next { padding-right: 3.75rem; }
+  .me-next__label { letter-spacing: .04em; }
+  .me-next__lesson { font-size: 1.1rem; }
 }
 
 @media (max-width: 640px) {

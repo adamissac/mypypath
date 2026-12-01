@@ -63,7 +63,22 @@
   function render(section, art, recs) {
     var list = section.querySelector('[data-pn-list]');
     list.innerHTML = '';
-    recs.slice(0, SHOW).forEach(function (r, i) {
+    /* One card per lesson. The engine can rank an exercise and a quiz
+       question from the same lesson separately, which printed the same title
+       two or three times in a row; the kinds are merged onto one card and
+       the lesson keeps its best (first) place. */
+    var byLesson = [];
+    var seen = {};
+    recs.forEach(function (r) {
+      if (seen[r.lesson]) {
+        if (seen[r.lesson].kinds.indexOf(kindLabel(r.kind)) === -1) seen[r.lesson].kinds.push(kindLabel(r.kind));
+        return;
+      }
+      seen[r.lesson] = { r: r, kinds: [kindLabel(r.kind)] };
+      byLesson.push(seen[r.lesson]);
+    });
+    byLesson.slice(0, SHOW).forEach(function (entry, i) {
+      var r = entry.r;
       var li = el('li', 'pn-item ak-frame ak-frame-tile/tile pn-item--' + r.reason_code);
       var head = el('div', 'pn-item__head');
       head.appendChild(el('span', 'pn-item__n', String(i + 1)));
@@ -72,10 +87,10 @@
       link.href = r.lesson;
       title.appendChild(link);
       head.appendChild(title);
-      head.appendChild(el('span', 'pn-item__kind', kindLabel(r.kind)));
+      head.appendChild(el('span', 'pn-item__kind', entry.kinds.join(' · ')));
       li.appendChild(head);
       var skill = el('p', 'pn-item__skill', r.skill_name);
-      skill.setAttribute('data-kind', kindLabel(r.kind));
+      skill.setAttribute('data-kind', entry.kinds.join(' · '));
       li.appendChild(skill);
       li.appendChild(el('p', 'pn-item__why', r.reason));
       list.appendChild(li);

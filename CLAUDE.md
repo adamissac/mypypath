@@ -346,7 +346,12 @@ next in a side column on a wide window. The owner called the old version
   the continue card, the unit tiles and both courses. `student-work.js` does
   Class work and tells the top of the page what it found through a
   `pypath:class-work` event (`inClass`, `className`, `outstanding`,
-  `overdue`, `closed`, `error`). `practice-next.js` is unchanged.
+  `overdue`, `closed`, `error`). `practice-next.js` shows one card per
+  lesson: the engine can rank an exercise and a quiz question from the same
+  lesson separately, and the page used to print that title three times.
+- **Checked at 11 widths, 320 to 1920.** Unit names wrap rather than truncate,
+  the phone shows the three numbers as a list, and the phone breakpoint is
+  640px (the scale in `tests/css-breakpoints.test.js`).
 - **Class work lists what is owed;** finished work folds into "Finished work"
   (`[data-sw-done]`), open by default only for a closed class, which also
   gets no Start buttons. Each card's one button goes to the first part not
