@@ -21,6 +21,7 @@ const { collection, getDocs, query, orderBy, limit, startAfter, documentId } =
 
 const ADMIN = window.PyPathAdmin;
 const ACT = window.PyPathActivity;
+const ROLES = window.PyPathRoles;
 const TOTAL_UNITS = 10;
 
 const state = {
@@ -28,6 +29,8 @@ const state = {
   sort: 'lastSeenAt',
   dir: -1,
   query: '',
+  // 'all', 'teacher' or 'student'. The table and the CSV both honour it.
+  role: 'all',
   // The last document of the last page, handed straight back to startAfter().
   // Ordering is by document id: every user document has one, where a field
   // like lastLoginAt is missing on accounts created before sync.js wrote it --
@@ -67,6 +70,7 @@ function toRow(id, data) {
     uid: id,
     email: data.email || '',
     name: data.displayName || '',
+    role: ROLES.normalizeRole(data.role),
     emailVerified: !!data.emailVerified,
     createdAt: Number(data.createdAt) || 0,
     lastSeenAt: Number(data.lastSeenAt) || Number(data.lastLoginAt) || 0,
@@ -87,6 +91,14 @@ function matches(row, query) {
   return row.email.toLowerCase().includes(q)
     || row.name.toLowerCase().includes(q)
     || row.uid.toLowerCase().includes(q);
+}
+
+function roleMatches(row) {
+  return state.role === 'all' || row.role === state.role;
+}
+
+function filtered() {
+  return state.rows.filter((r) => roleMatches(r) && matches(r, state.query));
 }
 
 function sorted(rows) {
@@ -133,6 +145,7 @@ function rowHtml(row) {
           : ''
       }</span>
     </td>
+    <td>${esc(row.role === 'teacher' ? 'Teacher' : 'Student')}</td>
     <td>${esc(fmtDate(row.createdAt))}</td>
     <td>${esc(fmtDate(row.lastSeenAt))}</td>
     <td class="admin-num" title="${row.seconds} seconds">${esc(ACT.formatDuration(row.seconds))}</td>
@@ -157,7 +170,7 @@ function emptyHtml() {
   const message = state.complete
     ? 'No learners match that search.'
     : 'No match among the accounts loaded so far. Load the rest to search everyone.';
-  return `<tr><td colspan="7" class="admin-empty">${message}</td></tr>`;
+  return `<tr><td colspan="8" class="admin-empty">${message}</td></tr>`;
 }
 
 function paintCoverage() {
@@ -179,7 +192,7 @@ function paintCoverage() {
 }
 
 function render() {
-  const visible = sorted(state.rows.filter((r) => matches(r, state.query)));
+  const visible = sorted(filtered());
 
   const body = qs('[data-admin-rows]');
   if (body) {
@@ -212,7 +225,7 @@ function render() {
 function toCsv(rows) {
   const unitHeads = Array.from({ length: TOTAL_UNITS }, (_, i) => 'test_unit_' + (i + 1));
   const head = [
-    'uid', 'email', 'name', 'created', 'last_seen', 'seconds', 'hours',
+    'uid', 'email', 'name', 'role', 'created', 'last_seen', 'seconds', 'hours',
     'units_completed', 'tests_passed', 'tests_attempted', ...unitHeads, 'certificate',
   ];
   const cell = (v) => {
@@ -220,7 +233,7 @@ function toCsv(rows) {
     return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   };
   const lines = rows.map((r) => [
-    r.uid, r.email, r.name,
+    r.uid, r.email, r.name, r.role,
     r.createdAt ? new Date(r.createdAt).toISOString() : '',
     r.lastSeenAt ? new Date(r.lastSeenAt).toISOString() : '',
     r.seconds, ACT.toHours(r.seconds), r.units,
@@ -300,6 +313,14 @@ function wire() {
     });
   }
 
+  const role = qs('[data-admin-role]');
+  if (role) {
+    role.addEventListener('change', () => {
+      state.role = role.value;
+      render();
+    });
+  }
+
   document.querySelectorAll('[data-admin-refresh]').forEach((btn) => {
     btn.addEventListener('click', load);
   });
@@ -321,11 +342,12 @@ function wire() {
         if (!done) return;
       }
 
-      const blob = new Blob([toCsv(sorted(state.rows))], { type: 'text/csv' });
+      const blob = new Blob([toCsv(sorted(state.rows.filter(roleMatches)))], { type: 'text/csv' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'pypath-learners-' + ACT.dayKey(Date.now()) + '.csv';
+      const label = state.role === 'all' ? 'learners' : state.role + 's';
+      a.download = 'pypath-' + label + '-' + ACT.dayKey(Date.now()) + '.csv';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
