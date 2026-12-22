@@ -51,7 +51,7 @@
     <script type="module" src="/assets/js/role-nav.js"></script>
     <script type="module" src="/assets/js/activity.js"></script>
     <script type="module" src="/assets/js/auth-ui.js"></script>
-    <script type="module" src="/assets/js/admin-page.js?v=c419615281"></script>
+    <script type="module" src="/assets/js/admin-page.js?v=fd922ca39e"></script>
     <script data-i18n-bootstrap>
       (function () {
         function loadLocaleRuntime() {
@@ -163,6 +163,12 @@
             <label class="visually-hidden" for="admin-search">Search learners</label>
             <input class="admin-search" id="admin-search" type="search"
                    placeholder="Search name, email, uid" data-admin-search>
+            <label class="visually-hidden" for="admin-role">Filter by role</label>
+            <select class="admin-search" id="admin-role" data-admin-role>
+              <option value="all">All roles</option>
+              <option value="teacher">Teachers</option>
+              <option value="student">Students</option>
+            </select>
             <button type="button" class="btn btn-ghost" data-admin-refresh>Refresh</button>
             <button type="button" class="btn btn-primary" data-admin-csv>Export CSV</button>
           </div>
@@ -192,6 +198,7 @@
             <thead>
               <tr>
                 <th scope="col"><button type="button" data-admin-sort="email">Learner</button></th>
+                <th scope="col"><button type="button" data-admin-sort="role">Role</button></th>
                 <th scope="col"><button type="button" data-admin-sort="createdAt">Joined</button></th>
                 <th scope="col"><button type="button" data-admin-sort="lastSeenAt">Last active</button></th>
                 <th scope="col"><button type="button" data-admin-sort="seconds">Time on platform</button></th>
