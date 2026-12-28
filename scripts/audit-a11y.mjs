@@ -109,6 +109,10 @@ const TARGET_SIZE_PROBE = `(() => {
               ' [role=radio], [role=tab], [role=switch], [tabindex]:not([tabindex="-1"])';
   const nodes = [...document.querySelectorAll(sel)].filter((el) => {
     if (el.disabled || el.closest('[inert], [aria-hidden="true"]')) return false;
+    // CodeMirror captures keystrokes in a clipped textarea. Its layout box
+    // extends outside the wrapper, but none of it is a pointer target.
+    if (el.matches('.CodeMirror textarea') && el.parentElement.clientHeight === 0 &&
+        getComputedStyle(el.parentElement).overflowY === 'hidden') return false;
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return false;
     const r = el.getBoundingClientRect();

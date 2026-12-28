@@ -151,7 +151,7 @@ class SkillState:
     def decayed(self, at: int) -> Tuple[float, float]:
         if self.dat == 0:
             return 0.0, 0.0
-        f = math.exp(-((at - self.dat) / 86400000.0) / CONFIG["decay_days"])
+        f = math.exp(-(max(0, at - self.dat) / 86400000.0) / CONFIG["decay_days"])
         return self.dsucc * f, self.dfail * f
 
 
