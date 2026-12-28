@@ -125,7 +125,7 @@
 
   function decayed(config, st, at) {
     if (st.dat === 0) return [0.0, 0.0];
-    var f = Math.exp(-((at - st.dat) / 86400000.0) / config.decay_days);
+    var f = Math.exp(-(Math.max(0, at - st.dat) / 86400000.0) / config.decay_days);
     return [st.dsucc * f, st.dfail * f];
   }
 

@@ -101,3 +101,12 @@ describe('recommend.js on its own', () => {
     }
   });
 });
+
+it('keeps mastery stable if the clock moves behind the last attempt', () => {
+  const events = cases.flatMap(c => c.input.events || []);
+  const state = R.replay(art, events);
+  const [skill, stats] = [...state.skills].find(([, s]) => s.dat > 0);
+  const current = R.mastery(art, state, skill, stats.dat);
+  expect(R.mastery(art, state, skill, stats.dat - 86400000)).toBe(current);
+  expect(R.mastery(art, state, skill, 1)).toBe(current);
+});

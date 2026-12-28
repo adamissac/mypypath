@@ -59,3 +59,11 @@ def test_duration_buckets_and_error_groups():
     assert model_core.error_group("IndentationError") == "syntax"
     assert model_core.error_group("KeyError") == "type"
     assert model_core.error_group("RecursionError") == "other"
+
+
+def test_clock_rollback_never_amplifies_attempts():
+    skill = model_core.SkillState()
+    skill.dat = 2_000_000_000_000
+    skill.dsucc, skill.dfail = 2, 1
+    assert skill.decayed(skill.dat - 86400000) == (2, 1)
+    assert skill.decayed(1) == (2, 1)
